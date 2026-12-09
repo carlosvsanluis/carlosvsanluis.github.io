@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entra&icirc;nement oral</title>
+<title>French Speaking Practice</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/app.js"></script>
 <script src="../assets/coach.js"></script>
@@ -11,91 +11,230 @@
 <body>
 <div class="wrap">
 <nav id="nav"></nav>
-<h1>Entra&icirc;nement &mdash; prendre la parole en fran&ccedil;ais</h1>
-<p class="lead">10 minutes par jour : une r&eacute;ponse improvis&eacute;e, enregistr&eacute;e, r&eacute;&eacute;cout&eacute;e une fois. Votre d&eacute;bit et vos &laquo; euh / du coup / voil&agrave; &raquo;
-sont gard&eacute;s dans ce navigateur pour suivre vos progr&egrave;s.</p>
-<p class="small">&#127468;&#127463; Tip: the transcript is also a pronunciation test. If the recogniser writes the wrong word, the listener probably heard it too.</p>
+<h1><span lang="fr">Entraînement</span> &mdash; speaking up in French</h1>
+<p class="lead">This page trains you to speak IN French, with French people: at work, in meetings, in the hard moments.
+10 minutes a day: one impromptu answer in French, recorded, listened back once. Your speed and your French fillers
+(<i lang="fr">euh, du coup, voilà</i>) are kept in this browser so you can watch them improve.</p>
+<p class="small">&#127468;&#127463; Tip: the transcript is also a pronunciation test. If the recogniser writes the wrong word, a French listener probably heard it too.</p>
 
-<h2>1. Improvisation</h2>
+<h2>Improvisation</h2>
 <div class="card" style="margin-bottom:10px">
-<div class="row"><button class="btn" id="draw">&#127922; Nouvelle question</button>
-<select id="cat" class="field" style="width:auto"><option value="all">Tous les sujets</option><option value="work">Travail</option><option value="explain">Expliquer simplement</option><option value="opinion">Donner son avis</option><option value="hard">Moment délicat</option></select></div>
-<p style="font-size:1.2rem;font-weight:600;margin:12px 0 4px"><span id="qtext"></span> <span id="qsay"></span></p>
+<div class="row"><button class="btn" id="draw">&#127922; New question</button>
+<select id="cat" class="field" style="width:auto"><option value="all">All topics</option><option value="work">Work</option><option value="explain">Explain simply</option><option value="opinion">Give your opinion</option><option value="hard">Hard moment</option></select></div>
+<p style="font-size:1.2rem;font-weight:600;margin:12px 0 4px"><span id="qtext" lang="fr"></span> <span id="qsay"></span></p>
+<p class="small" id="qen"></p>
 <p class="small" id="qframe"></p>
 </div>
-<p class="small">Lisez la question &rarr; 10 secondes pour trouver votre phrase principale &rarr; D&eacute;marrer &rarr; r&eacute;pondez &rarr; concluez proprement.</p>
+<p class="small">Read the question &rarr; 10 seconds to find your main sentence &rarr; Start &rarr; answer in French &rarr; finish cleanly.</p>
 <div id="lab"></div>
 
-<h2>2. Le d&eacute;fi d'une phrase</h2>
-<div class="quiz">
-<p class="small">R&eacute;sumez le sujet en <b>une phrase de 20 mots maximum</b>, compr&eacute;hensible par un manager non informaticien.</p>
-<p><b id="ostopic"></b> <button class="btn ghost" id="osnew">Un autre</button></p>
-<textarea id="os" style="min-height:60px" placeholder="Votre phrase"></textarea>
-<div id="osout" class="small" style="margin-top:6px"></div>
+<h3>Phrases that buy you time and sound structured</h3>
+<div class="table-wrap"><table>
+<tr><th>Say this (French)</th><th>Meaning</th><th>When</th></tr>
+<tr><td><span data-speak lang="fr">C'est une bonne question.</span></td><td>That's a good question.</td><td>Gives you 2 seconds. Use it once, not every time.</td></tr>
+<tr><td><span data-speak lang="fr">Je vois deux points.</span></td><td>I see two points.</td><td>Announces a plan: very French, sounds organised.</td></tr>
+<tr><td><span data-speak lang="fr">Pour aller à l'essentiel&hellip;</span></td><td>To get to the point&hellip;</td><td>When you want to give the conclusion first.</td></tr>
+<tr><td><span data-speak lang="fr">D'abord&hellip; ensuite&hellip; enfin&hellip;</span></td><td>First&hellip; then&hellip; finally&hellip;</td><td>Signposts. French listeners expect them.</td></tr>
+<tr><td><span data-speak lang="fr">Si je résume&hellip;</span></td><td>If I sum up&hellip;</td><td>Your clean ending.</td></tr>
+<tr><td><span data-speak lang="fr">Je reviens vers vous là-dessus.</span></td><td>I'll get back to you on that.</td><td>When you don't know: honest and professional.</td></tr>
+</table></div>
+
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this</b>
+<p>French school trains speaking as a formal exercise: the <i lang="fr">exposé</i> in class, oral exams in the <i lang="fr">classes prépas</i>
+(the <i lang="fr">khôlles</i>) and, since the 2021 baccalauréat reform, the <i lang="fr">Grand oral</i>, a 20-minute oral exam at the end of school.
+The lesson everyone learns: a good answer has a visible structure, and you announce it.</p>
+<ul>
+<li><b>France:</b> a structured, well-phrased answer is a sign of intelligence. Taking a moment to frame the question
+(<i lang="fr">« Je vois deux points »</i>) is respected, not seen as slow. Reasoning is valued: Erin Meyer (<i>The Culture Map</i>) calls France
+&ldquo;principles-first&rdquo; &mdash; explain the why before the what.</li>
+<li><b>UK:</b> people often open with light self-deprecation or understatement (&ldquo;I'm no expert, but&hellip;&rdquo;) and keep it modest.
+Translated literally into French, this can make you sound unsure or under-prepared.</li>
+<li><b>US:</b> get to the point fast, with energy and positive words (&ldquo;great&rdquo;, &ldquo;awesome&rdquo;).
+In French, the same enthusiasm (<i lang="fr">« c'est génial ! »</i> at every turn) can come across as naive or not quite sincere.</li>
+</ul>
+<p><b>What to do in a French meeting:</b> take 2 seconds, announce your structure, give your reasons, finish with a summary sentence.
+Don't apologise for your French: say it once if needed (<i lang="fr">« Je cherche mes mots »</i>) and carry on. Keep compliments measured:
+<i lang="fr">« c'est bien »</i> or <i lang="fr">« c'est pas mal »</i> is real praise in France.</p>
 </div>
 
-<h2>3. Quel cadre choisir ?</h2>
+<h3>Hard moments: say it in French</h3>
+<div class="table-wrap"><table>
+<tr><th>Say this (French)</th><th>Meaning</th><th>Note</th></tr>
+<tr><td><span data-speak lang="fr">Je ne suis pas d'accord.</span></td><td>I don't agree.</td><td>Direct, but normal in a French meeting. Not rude.</td></tr>
+<tr><td><span data-speak lang="fr">Je vois les choses un peu différemment.</span></td><td>I see things a bit differently.</td><td>Softer version, good with a senior manager.</td></tr>
+<tr><td><span data-speak lang="fr">Sur le fond, je suis d'accord, mais sur la méthode, non.</span></td><td>On the substance I agree, but not on the method.</td><td>Separates the idea from the person.</td></tr>
+<tr><td><span data-speak lang="fr">Ce n'est pas possible cette semaine. En revanche, je peux le faire lundi.</span></td><td>That's not possible this week. However, I can do it on Monday.</td><td>Saying no + an alternative.</td></tr>
+<tr><td><span data-speak lang="fr">Je me suis trompé. Voici ce que je propose.</span></td><td>I got it wrong. Here's what I propose.</td><td>Own the mistake, then move to the fix.</td></tr>
+<tr><td><span data-speak lang="fr">Je tiens à préciser que ce n'était pas de mon fait.</span></td><td>I'd like to make clear that it wasn't my doing.</td><td>Calm, factual, in public.</td></tr>
+</table></div>
+
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this</b>
+<p>In France, open debate about ideas is part of intellectual life: the school <i lang="fr">dissertation</i> and philosophy class teach you to
+argue against a position. Erin Meyer places France among the cultures most comfortable with open disagreement: you can attack an idea
+in a meeting and have lunch with its author afterwards. At the same time, France is more hierarchical: Hofstede's power-distance score is
+68 for France, against 35 for the UK and 40 for the US.</p>
+<ul>
+<li><b>France:</b> disagreement is direct and seen as engagement. A first <i lang="fr">« non »</i> or <i lang="fr">« ce n'est pas possible »</i>
+is often the start of a discussion, not the end. But a director's decision, once taken, is rarely challenged in public.</li>
+<li><b>UK:</b> disagreement is wrapped in politeness and understatement. &ldquo;I'm not sure that's quite right&rdquo; often means
+&ldquo;that's wrong&rdquo;. A French listener may take it literally and miss your point.</li>
+<li><b>US:</b> fairly direct, but framed positively (&ldquo;Great idea &mdash; one thing we could improve&hellip;&rdquo;). In France, the positive
+wrapper can be heard as filler, and only the criticism is remembered &mdash; or the criticism is missed.</li>
+</ul>
+<p><b>What to do as an anglophone:</b> say <i lang="fr">« je ne suis pas d'accord »</i> plainly, then give one reason. Don't take a sharp
+<i lang="fr">« non »</i> personally; ask <i lang="fr">« Qu'est-ce qui bloque ? »</i> (What's the blocker?). With a director: use
+<i lang="fr">vous</i>, disagree in a private meeting rather than in front of the team, and always come with an alternative.</p>
+</div>
+
+<h2>One-sentence challenge</h2>
+<div class="quiz">
+<p class="small">Summarise the topic <b>in French</b>, in <b>one sentence of 20 words or fewer</b> that a non-IT manager would understand.</p>
+<p><b id="ostopic" lang="fr"></b> <span class="small" id="osen"></span> <button class="btn ghost" id="osnew">Another</button></p>
+<textarea id="os" lang="fr" style="min-height:60px" placeholder="Your sentence, in French"></textarea>
+<div id="osout" class="small" style="margin-top:6px"></div>
+</div>
+<p class="small">Useful openers: <span data-speak lang="fr">En une phrase&nbsp;:</span> (in one sentence) &middot;
+<span data-speak lang="fr">En résumé&hellip;</span> (in short&hellip;) &middot; <span data-speak lang="fr">Concrètement, ça sert à&hellip;</span> (in practice, it's used to&hellip;)</p>
+
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this</b>
+<p>French culture prizes clarity in principle &mdash; Boileau's famous line <i lang="fr">« Ce que l'on conçoit bien s'énonce clairement »</i>
+(what is well understood is clearly expressed) is learnt at school. The <i lang="fr">esprit de synthèse</i> (the ability to summarise)
+appears in many French job ads, and the <i lang="fr">note de synthèse</i> is a classic exercise in French civil-service exams.
+In practice, though, French speech and writing often start with context and build up to the point.</p>
+<ul>
+<li><b>France:</b> a short answer is fine, but a <i>too</i> short answer can look like you haven't thought it through. Expect a follow-up
+<i lang="fr">« Pourquoi ? »</i>: it is interest, not doubt. French IT speech is also full of anglicisms (<i lang="fr">la prod, déployer,
+le build</i>) that a non-IT manager may not know.</li>
+<li><b>UK:</b> the Plain English tradition (and the Plain English Campaign, since 1979) pushes short words and short sentences.</li>
+<li><b>US:</b> the &ldquo;elevator pitch&rdquo; and BLUF (bottom line up front) culture: the sentence <i>is</i> the message.</li>
+</ul>
+<p><b>What to do:</b> give your one sentence first, then be ready with one reason and one example in French. That satisfies both the
+anglophone need for brevity and the French need for reasoning.</p>
+</div>
+
+<h2>Which frame fits?</h2>
+<div class="table-wrap"><table>
+<tr><th>Frame (French)</th><th>Meaning</th><th>Use it for</th></tr>
+<tr><td><span data-speak lang="fr">Idée, raison, exemple, idée</span></td><td>Point, reason, example, point (PREP)</td><td>Giving your opinion</td></tr>
+<tr><td><span data-speak lang="fr">Quoi ? Et alors ? Et maintenant ?</span></td><td>What? So what? Now what?</td><td>Status updates, incidents</td></tr>
+<tr><td><span data-speak lang="fr">Plan en deux parties</span></td><td>Two-part plan: announce, part I, part II, conclusion</td><td>Formal presentations to French management</td></tr>
+<tr><td><span data-speak lang="fr">Passé, présent, futur</span></td><td>Past, present, future</td><td>Introductions, farewell speeches</td></tr>
+<tr><td><span data-speak lang="fr">Problème, solution, bénéfice</span></td><td>Problem, solution, benefit</td><td>Proposals, pitches</td></tr>
+<tr><td><span data-speak lang="fr">Thèse, antithèse, synthèse</span></td><td>Thesis, antithesis, synthesis</td><td>Debating a choice</td></tr>
+<tr><td><span data-speak lang="fr">L'essentiel d'abord</span></td><td>Key point first + 2 details + deadline</td><td>Teams messages, urgent requests</td></tr>
+</table></div>
 <div id="q-frame"></div>
 
-<h2>Programme de la semaine</h2>
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this</b>
+<p>Every French student writes <i lang="fr">dissertations</i>: introduction with an announced plan, then <i lang="fr">thèse &rarr; antithèse &rarr; synthèse</i>
+(taught for the philosophy exam at the bac). At university and in <i lang="fr">grandes écoles</i> such as Sciences Po, the
+<i lang="fr">plan en deux parties</i> is a well-known tradition, especially in law and political science. French managers grew up with these
+shapes, so they recognise and trust them.</p>
+<ul>
+<li><b>France:</b> &ldquo;principles-first&rdquo; persuasion (Meyer): build the reasoning, consider the counter-argument, then conclude.
+Skipping the <i lang="fr">antithèse</i> can look like you didn't consider the risks.</li>
+<li><b>UK:</b> closer to the anglophone habit of practical examples first, with a recommendation and a short rationale.
+Debating both sides is common at school and university debating societies, but less so in business meetings.</li>
+<li><b>US:</b> the most &ldquo;applications-first&rdquo; on Meyer's scale: recommendation and results up front, theory only if asked.
+A US-style pitch in a French committee can feel thin; a French-style argument in a US meeting can feel slow.</li>
+</ul>
+<p><b>What to do in a French meeting:</b> announce your plan (<i lang="fr">« Je vais aborder deux points : d'abord&hellip;, ensuite&hellip; »</i>),
+mention the main objection yourself, then conclude. For quick messages and emails, &ldquo;key point first&rdquo; works in France too.</p>
+</div>
+
+<h2>Weekly plan</h2>
 <div class="table-wrap"><table>
-<tr><th>Jour</th><th>10&ndash;15 minutes</th></tr>
-<tr><td>Lundi</td><td>Improvisation &times;2 (Travail) &middot; une r&egrave;gle de <a href="rediger.html">R&eacute;diger</a> appliqu&eacute;e &agrave; tous vos messages du jour</td></tr>
-<tr><td>Mardi</td><td>Prompteur &agrave; 130 mots/min sur <a href="sexprimer.html">S'exprimer</a> &middot; virelangues</td></tr>
-<tr><td>Mercredi</td><td>Improvisation &times;2 (Expliquer simplement) &middot; d&eacute;fi d'une phrase</td></tr>
-<tr><td>Jeudi</td><td>Une carte de <a href="psychologie.html">Psychologie</a>, &agrave; utiliser dans une vraie conversation</td></tr>
-<tr><td>Vendredi</td><td>Improvisation (Moment d&eacute;licat) &middot; d&eacute;tecteur de lourdeurs sur un mail envoy&eacute; cette semaine</td></tr>
-<tr><td>Week-end</td><td>Une vid&eacute;o ou un chapitre de <a href="recommandations.html">Livres, vid&eacute;os, films</a></td></tr>
+<tr><th>Day</th><th>10&ndash;15 minutes</th></tr>
+<tr><td>Monday</td><td>Improvisation &times;2 (Work) &middot; one rule from <a href="rediger.html"><span lang="fr">Rédiger</span></a> (writing) applied to every message today</td></tr>
+<tr><td>Tuesday</td><td>Teleprompter at 130 words/min on <a href="sexprimer.html"><span lang="fr">S'exprimer</span></a> (speaking) &middot; tongue twisters</td></tr>
+<tr><td>Wednesday</td><td>Improvisation &times;2 (Explain simply) &middot; one-sentence challenge</td></tr>
+<tr><td>Thursday</td><td>One card from <a href="psychologie.html"><span lang="fr">Psychologie</span></a>, used in a real conversation today</td></tr>
+<tr><td>Friday</td><td>Improvisation (Hard moment) &middot; clutter detector on one email you sent this week</td></tr>
+<tr><td>Weekend</td><td>One video or chapter from <a href="recommandations.html">Books, videos, films</a></td></tr>
 </table></div>
 </div>
 
 <script>
 L.nav("fr", "entrainement.html");
 var F = "fr-FR";
-var FRAMES = ["Idée → Raison → Exemple → Idée", "Quoi ? → Et alors ? → Et maintenant ?", "Plan en deux parties : annonce → I → II → conclusion",
-  "Passé → Présent → Futur", "Problème → Solution → Bénéfice", "Thèse → Antithèse → Synthèse", "L'essentiel d'abord + 2 détails + échéance"];
+var FRAMES = [["Idée → Raison → Exemple → Idée", "Point → Reason → Example → Point"],
+  ["Quoi ? → Et alors ? → Et maintenant ?", "What? → So what? → Now what?"],
+  ["Plan en deux parties : annonce → I → II → conclusion", "Two-part plan: announce → I → II → conclusion"],
+  ["Passé → Présent → Futur", "Past → Present → Future"],
+  ["Problème → Solution → Bénéfice", "Problem → Solution → Benefit"],
+  ["Thèse → Antithèse → Synthèse", "Thesis → Antithesis → Synthesis"],
+  ["L'essentiel d'abord + 2 détails + échéance", "Key point first + 2 details + deadline"]];
 var Q = {
-  work: [["Faites un point d'avancement d'une minute sur votre projet principal.", 1], ["Convainquez votre manager de financer un outil.", 4], ["Une livraison a échoué cette nuit. Informez l'équipe.", 1],
-    ["Présentez-vous et votre rôle à un nouveau collègue.", 3], ["Racontez un problème que vous avez résolu ce mois-ci.", 3], ["Proposez une amélioration du traitement des tickets.", 2]],
-  explain: [["Expliquez ce qu'est un rôle de sécurité à un commercial.", 0], ["Expliquez la différence entre développement, recette et production.", 2], ["Expliquez pourquoi on ne livre pas le vendredi.", 0],
-    ["Expliquez ce qu'est le cloud à votre grand-mère.", 3], ["Expliquez pourquoi une sauvegarde doit être testée.", 4], ["Expliquez ce qu'est un flux automatisé.", 4]],
-  opinion: [["Le télétravail est-il meilleur que le bureau ?", 5], ["Faut-il limiter les réunions à 30 minutes ?", 0], ["Qu'est-ce qui fait un bon manager ?", 0],
-    ["L'IA est-elle une chance pour les développeurs débutants ?", 5], ["Faut-il tutoyer ses collègues ?", 0], ["La pause déjeuner française est-elle trop longue ?", 5]],
-  hard: [["Un collègue vous accuse en public d'une panne qui n'est pas de votre fait. Répondez.", 1], ["Dites non à une demande urgente d'un directeur.", 6],
-    ["Annoncez à un utilisateur que sa fonctionnalité ne sera pas développée.", 6], ["Vous avez fait une erreur qui a coûté une journée à l'équipe. Dites-le.", 1],
-    ["Exprimez votre désaccord avec le plan de votre manager en réunion.", 0], ["Un fournisseur rate une échéance pour la troisième fois. Appelez-le.", 1]]
+  work: [["Faites un point d'avancement d'une minute sur votre projet principal.", 1, "Give a one-minute status update on your main project."],
+    ["Convainquez votre manager de financer un outil.", 4, "Convince your manager to fund a tool."],
+    ["Une livraison a échoué cette nuit. Informez l'équipe.", 1, "A release failed last night. Tell the team."],
+    ["Présentez-vous et votre rôle à un nouveau collègue.", 3, "Introduce yourself and your role to a new colleague."],
+    ["Racontez un problème que vous avez résolu ce mois-ci.", 3, "Describe a problem you solved this month."],
+    ["Proposez une amélioration du traitement des tickets.", 2, "Propose an improvement to how tickets are handled."]],
+  explain: [["Expliquez ce qu'est un rôle de sécurité à un commercial.", 0, "Explain what a security role is to a salesperson."],
+    ["Expliquez la différence entre développement, recette et production.", 2, "Explain the difference between development, UAT (recette) and production."],
+    ["Expliquez pourquoi on ne livre pas le vendredi.", 0, "Explain why we don't release on Fridays."],
+    ["Expliquez ce qu'est le cloud à votre grand-mère.", 3, "Explain what the cloud is to your grandmother."],
+    ["Expliquez pourquoi une sauvegarde doit être testée.", 4, "Explain why a backup must be tested."],
+    ["Expliquez ce qu'est un flux automatisé.", 4, "Explain what an automated flow is."]],
+  opinion: [["Le télétravail est-il meilleur que le bureau ?", 5, "Is remote work better than the office?"],
+    ["Faut-il limiter les réunions à 30 minutes ?", 0, "Should meetings be limited to 30 minutes?"],
+    ["Qu'est-ce qui fait un bon manager ?", 0, "What makes a good manager?"],
+    ["L'IA est-elle une chance pour les développeurs débutants ?", 5, "Is AI an opportunity for junior developers?"],
+    ["Faut-il tutoyer ses collègues ?", 0, "Should you use 'tu' with your colleagues?"],
+    ["La pause déjeuner française est-elle trop longue ?", 5, "Is the French lunch break too long?"]],
+  hard: [["Un collègue vous accuse en public d'une panne qui n'est pas de votre fait. Répondez.", 1, "A colleague publicly blames you for an outage that wasn't your fault. Respond."],
+    ["Dites non à une demande urgente d'un directeur.", 6, "Say no to an urgent request from a director."],
+    ["Annoncez à un utilisateur que sa fonctionnalité ne sera pas développée.", 6, "Tell a user their feature won't be built."],
+    ["Vous avez fait une erreur qui a coûté une journée à l'équipe. Dites-le.", 1, "You made a mistake that cost the team a day. Say so."],
+    ["Exprimez votre désaccord avec le plan de votre manager en réunion.", 0, "Disagree with your manager's plan in a meeting."],
+    ["Un fournisseur rate une échéance pour la troisième fois. Appelez-le.", 1, "A supplier misses a deadline for the third time. Call them."]]
 };
 function draw() {
   var c = document.getElementById("cat").value, pool = [];
   Object.keys(Q).forEach(function (k) { if (c === "all" || c === k) pool = pool.concat(Q[k]); });
-  var q = pool[Math.floor(Math.random() * pool.length)];
+  var q = pool[Math.floor(Math.random() * pool.length)], fr = FRAMES[q[1]];
   document.getElementById("qtext").textContent = q[0];
   document.getElementById("qsay").innerHTML = L.sayBtn(q[0], F);
-  document.getElementById("qframe").innerHTML = "Cadre conseillé : <b>" + FRAMES[q[1]] + "</b>";
+  document.getElementById("qen").textContent = "→ " + q[2];
+  document.getElementById("qframe").innerHTML = "Suggested frame: <b lang=\"fr\">" + L.esc(fr[0]) + "</b> (" + L.esc(fr[1]) + ")";
 }
 document.getElementById("draw").onclick = draw; document.getElementById("cat").onchange = draw; draw();
-C.speakLab("lab", { lang: "fr-FR" });
+C.speakLab("lab", { lang: "fr-FR", ui: "en" });
 
-var OS = ["Ce qu'est Dataverse", "Pourquoi on a un environnement de recette", "À quoi sert un rôle de sécurité", "Pourquoi il faut tester les sauvegardes",
-  "Ce que fait un flux automatisé", "Pourquoi on ne partage pas son mot de passe", "Ce qu'est une chaîne de déploiement", "Pourquoi la documentation fait économiser de l'argent"];
-function osNew() { document.getElementById("ostopic").textContent = OS[Math.floor(Math.random() * OS.length)]; document.getElementById("os").value = ""; document.getElementById("osout").textContent = ""; }
+var OS = [["Ce qu'est Dataverse", "What Dataverse is"], ["Pourquoi on a un environnement de recette", "Why we have a test (UAT) environment"],
+  ["À quoi sert un rôle de sécurité", "What a security role is for"], ["Pourquoi il faut tester les sauvegardes", "Why backups must be tested"],
+  ["Ce que fait un flux automatisé", "What an automated flow does"], ["Pourquoi on ne partage pas son mot de passe", "Why you don't share your password"],
+  ["Ce qu'est une chaîne de déploiement", "What a deployment pipeline is"], ["Pourquoi la documentation fait économiser de l'argent", "Why documentation saves money"]];
+function osNew() {
+  var o = OS[Math.floor(Math.random() * OS.length)];
+  document.getElementById("ostopic").textContent = o[0]; document.getElementById("osen").textContent = "→ " + o[1];
+  document.getElementById("os").value = ""; document.getElementById("osout").textContent = "";
+}
 document.getElementById("osnew").onclick = osNew; osNew();
 document.getElementById("os").oninput = function () {
   var t = this.value.trim(), n = t ? t.split(/\s+/).length : 0;
   var jargon = t.match(/(?<![\p{L}])(API|CRM|Dataverse|pipeline|environnement|instance|tenant|entité|schéma|déploy\p{L}*|paramétr\p{L}*|workflow)(?![\p{L}])/giu) || [];
   var sents = (t.match(/[.!?](\s|$)/g) || []).length;
-  document.getElementById("osout").innerHTML = n + " mots" + (n > 20 ? " — trop long, coupez." : n ? " — bien." : "") + (sents > 1 ? " Deux phrases ? N'en gardez qu'une." : "") +
-    (jargon.length ? " Jargon qu'un manager peut ne pas connaître : <b>" + L.esc(jargon.join(", ")) + "</b>." : "") + (t ? " " + L.sayBtn(t, F, "écouter") : "");
+  document.getElementById("osout").innerHTML = n + " words" + (n > 20 ? " — too long, cut it." : n ? " — good." : "") + (sents > 1 ? " Two sentences? Keep only one." : "") +
+    (jargon.length ? " Jargon a manager may not know: <b lang=\"fr\">" + L.esc(jargon.join(", ")) + "</b>." : "") + (t ? " " + L.sayBtn(t, F, "hear it") : "");
 };
 
-L.quiz({ id: "q-frame", title: "Choisir le cadre", kind: "mc", questions: [
-  { q: "Votre manager vous croise : « Où en est la migration ? »", choices: ["Quoi ? Et alors ? Et maintenant ?", "Thèse – Antithèse – Synthèse", "Plan en deux parties"], a: 0, why: "Faits → impact → suite." },
-  { q: "En réunion : « Que pensez-vous de changer d'outil ? »", choices: ["Idée – Raison – Exemple – Idée", "Passé – Présent – Futur", "L'essentiel d'abord"], a: 0 },
-  { q: "Vous présentez une analyse à un comité français.", choices: ["Plan en deux parties", "Quoi ? Et alors ?", "Problème – Solution – Bénéfice"], a: 0, why: "Le classique français : annoncer le plan, deux parties, conclure." },
-  { q: "Un message Teams : vous avez besoin d'un accord avant 15 h.", choices: ["L'essentiel d'abord", "Thèse – Antithèse – Synthèse", "Passé – Présent – Futur"], a: 0 },
-  { q: "On vous demande de débattre d'un choix d'organisation.", choices: ["Thèse – Antithèse – Synthèse", "L'essentiel d'abord", "Quoi ? Et alors ?"], a: 0 },
-  { q: "« Dites quelques mots sur l'équipe » lors d'un pot de départ.", choices: ["Passé – Présent – Futur", "Plan en deux parties", "L'essentiel d'abord"], a: 0 },
-  { q: "Vous proposez d'automatiser une tâche.", choices: ["Problème – Solution – Bénéfice", "Thèse – Antithèse – Synthèse", "Quoi ? Et alors ?"], a: 0 }
+L.quiz({ id: "q-frame", title: "Pick the frame", kind: "mc", questions: [
+  { q: "Your manager stops you in the corridor: <i lang=\"fr\">« Où en est la migration ? »</i> (How's the migration going?)", say: "Où en est la migration ?",
+    choices: ["Quoi ? Et alors ? Et maintenant ? (What / So what / Now what)", "Thèse – Antithèse – Synthèse (Thesis – Antithesis – Synthesis)", "Plan en deux parties (Two-part plan)"], a: 0, why: "Facts → impact → next step." },
+  { q: "In a meeting: <i lang=\"fr\">« Que pensez-vous de changer d'outil ? »</i> (What do you think about changing tools?)", say: "Que pensez-vous de changer d'outil ?",
+    choices: ["Idée – Raison – Exemple – Idée (Point – Reason – Example – Point)", "Passé – Présent – Futur (Past – Present – Future)", "L'essentiel d'abord (Key point first)"], a: 0, why: "An opinion: point, reason, example, back to the point." },
+  { q: "You present an analysis to a French management committee.",
+    choices: ["Plan en deux parties (Two-part plan)", "Quoi ? Et alors ? (What / So what)", "Problème – Solution – Bénéfice (Problem – Solution – Benefit)"], a: 0, why: "The French classic: announce the plan, two parts, conclude." },
+  { q: "A Teams message: you need approval before 3 p.m. (<i lang=\"fr\">avant 15 h</i>).",
+    choices: ["L'essentiel d'abord (Key point first)", "Thèse – Antithèse – Synthèse (Thesis – Antithesis – Synthesis)", "Passé – Présent – Futur (Past – Present – Future)"], a: 0, why: "The request first, details after. Busy French managers like this too." },
+  { q: "You are asked to debate a choice of organisation.",
+    choices: ["Thèse – Antithèse – Synthèse (Thesis – Antithesis – Synthesis)", "L'essentiel d'abord (Key point first)", "Quoi ? Et alors ? (What / So what)"], a: 0, why: "Both sides, then your conclusion: what French colleagues expect in a debate." },
+  { q: "At a leaving do (<i lang=\"fr\">pot de départ</i>): <i lang=\"fr\">« Dites quelques mots sur l'équipe »</i> (Say a few words about the team).", say: "Dites quelques mots sur l'équipe.",
+    choices: ["Passé – Présent – Futur (Past – Present – Future)", "Plan en deux parties (Two-part plan)", "L'essentiel d'abord (Key point first)"], a: 0 },
+  { q: "You propose automating a task.",
+    choices: ["Problème – Solution – Bénéfice (Problem – Solution – Benefit)", "Thèse – Antithèse – Synthèse (Thesis – Antithesis – Synthesis)", "Quoi ? Et alors ? (What / So what)"], a: 0 }
 ] });
 </script>
 </body>

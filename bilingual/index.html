@@ -10,6 +10,7 @@
 </head>
 <body>
 <div class="wrap">
+<nav id="nav"></nav>
 <div class="home-hero">
   <div>
     <span class="sticker">🦜 Bilingual · FR / EN</span>
@@ -49,6 +50,7 @@
 <div class="tip"><b>No French voice?</b> Windows Settings → Time &amp; language → Speech → Add voices → Français (France). Microsoft Edge also has online “Natural” voices without installing anything.</div>
 </div>
 <script>
+L.nav(null, null);
 (function () {
   var n = { fr: 11, en: 9 };
   document.querySelectorAll("[data-progress]").forEach(function (p) {

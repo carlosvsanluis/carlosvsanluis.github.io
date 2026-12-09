@@ -1,70 +1,140 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R&eacute;diger clairement</title>
+<title>Writing clear French</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/app.js"></script>
 </head>
 <body>
 <div class="wrap">
 <nav id="nav"></nav>
-<h1>2. R&eacute;diger &mdash; des phrases qui portent</h1>
-<p class="lead">Une phrase claire se construit. Ces r&egrave;gles valent pour un message Teams, un mail, une documentation ou une phrase dite &agrave; l'oral :
-le cerveau de celui qui &eacute;coute ne garde qu'une id&eacute;e &agrave; la fois.</p>
+<h1><span lang="fr">R&eacute;diger</span> &mdash; writing clear French</h1>
+<p class="lead">This page teaches you how to write <b>in French, for French readers</b>: Teams messages, emails, ticket comments, documentation.
+The explanations are in English; the examples are in French, with &#128264; audio and an English translation.</p>
 
-<div class="tip"><b>&#127467;&#127479; Culture :</b> l'&eacute;crit professionnel fran&ccedil;ais est plus formel que l'anglais. Les formules de politesse
-(&laquo; Bonjour Madame, &raquo;, &laquo; Bien cordialement &raquo;) sont attendues : ne les supprimez pas. Ce qu'il faut couper, c'est le <b>remplissage
-au milieu</b> : &laquo; au niveau de &raquo;, &laquo; dans le cadre de &raquo;, &laquo; proc&eacute;der &agrave; &raquo;. Voir les formules sur la page <a href="expressions.html">Expressions</a>.</div>
+<div class="tip"><b>The short version:</b> keep the polite formulas at the start and the end of a French email &mdash; they are expected.
+Cut the padding in the middle: <span lang="fr"><i>au niveau de</i>, <i>dans le cadre de</i>, <i>proc&eacute;der &agrave;</i></span>.
+More set phrases on the <a href="expressions.html">Expressions</a> page.</div>
 
-<h2>Dix r&egrave;gles, avant &rarr; apr&egrave;s</h2>
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this</b>
+<p>Written French at work is <b>more formal than written English</b>. Three reasons:</p>
+<ul>
+<li><b>School.</b> French pupils are trained for years in the <i lang="fr">dissertation</i> (a structured essay with a plan announced in advance) and the
+<i lang="fr">explication de texte</i> (close reading of literary style). Good writing is judged on structure and on an elevated style. The philosophy essay in the
+<i lang="fr">baccalaur&eacute;at</i> is a national ritual. Managers who came through the <i lang="fr">classes pr&eacute;paratoires</i> and <i lang="fr">grandes &eacute;coles</i> were rewarded for exactly this style.</li>
+<li><b>The written word carries authority.</b> France has a long tradition of a centralised state and administrative writing. A well-formed email signals competence and respect for hierarchy.</li>
+<li><b>The language is protected.</b> The Acad&eacute;mie fran&ccedil;aise (since 1635) and the idea of a &laquo; bon usage &raquo; make many French people self-conscious about writing &laquo; properly &raquo;.</li>
+</ul>
+<p><b>&#127468;&#127463; UK:</b> the Plain English Campaign (since 1979) pushed official writing towards short, plain sentences; British emails are short but softened with politeness and understatement.
+<b>&#127482;&#127480; US:</b> the Plain Writing Act (2010) requires plain language in federal documents; US business emails are the most direct and informal of the three.
+France has its own simplification efforts for administrative language, but the formal register still dominates.</p>
+<p><b>What to do:</b> be formal at the edges (greeting, closing, <i lang="fr">vous</i>), clear in the middle. A short, polite, well-structured French email is read as competent, not as rude.</p>
+</div>
+
+<h2>Ten rules, before &rarr; after</h2>
+<p>Each card shows a heavy French sentence (&#10007;) and a clearer version (&#10003;) you can listen to.</p>
 <div id="rules"></div>
 
-<h2>D&eacute;tecteur de lourdeurs</h2>
-<p>Collez un mail, un commentaire de ticket ou un texte &agrave; dire. Il surligne les <span class="hl-filler">mots de remplissage et tournures lourdes</span>,
-les <span class="hl-hedge">pr&eacute;cautions</span>, les <span class="hl-passive">passifs possibles</span> et les <span class="hl-long">phrases de plus de 25 mots</span>.</p>
-<textarea id="src" style="min-height:140px">Je me permets de revenir vers vous afin de vous informer que, dans le cadre de la mise en production, il a été procédé à une vérification au niveau de la base de données. Suite à cette vérification, il me semble qu'il serait peut-être judicieux de prendre une décision concernant la date. N'hésitez pas à revenir vers moi.</textarea>
-<div class="quiz-actions"><button class="btn" id="go">Analyser</button></div>
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why French sentences get long and full of nouns</b>
+<p><b>Nouns over verbs.</b> The classic comparison of the two languages (Vinay &amp; Darbelnet, <i>Stylistique compar&eacute;e du fran&ccedil;ais et de l'anglais</i>, 1958) notes that French prefers
+nouns where English prefers verbs. So <span lang="fr"><i>proc&eacute;der &agrave; la v&eacute;rification</i></span> (&laquo; proceed to the verification &raquo;) sounds normal, even serious, to a French reader.
+In English it sounds like bureaucracy.</p>
+<p><b>Long sentences = careful thinking.</b> French schooling values nuance and connecting ideas (<span lang="fr"><i>or, donc, toutefois, en effet</i></span>). Erin Meyer
+(<i>The Culture Map</i>, 2014) describes France as <b>principles-first</b>: explain the reasoning, then conclude. The US is the most <b>applications-first</b>
+(conclusion and action first); the UK sits closer to the US than to France.</p>
+<p><b>&laquo; Au niveau de &raquo;</b> literally means &laquo; at the level of &raquo;. In meetings it has become a filler for &laquo; about / regarding / in &raquo;. Language purists,
+including the Acad&eacute;mie fran&ccedil;aise, regularly criticise its overuse. You will hear it everywhere: understand it, but use a precise word yourself.</p>
+<p><b>What to do:</b> for a French reader you may keep one line of context before the request &mdash; a pure &laquo; American &raquo; one-line email can feel abrupt.
+But put the request in the first paragraph, and prefer verbs. French IT teams, used to Teams and Jira, appreciate it.</p>
+</div>
+
+<h2>Clutter detector</h2>
+<p>Paste a French email, a ticket comment or a text you have to say. It highlights <span class="hl-filler">filler words and heavy phrases</span>,
+<span class="hl-hedge">hedges</span>, <span class="hl-passive">possible passives</span> and <span class="hl-long">sentences over 25 words</span>.
+Hover a highlighted phrase to see a shorter French alternative.</p>
+<textarea id="src" lang="fr" style="min-height:140px">Je me permets de revenir vers vous afin de vous informer que, dans le cadre de la mise en production, il a été procédé à une vérification au niveau de la base de données. Suite à cette vérification, il me semble qu'il serait peut-être judicieux de prendre une décision concernant la date. N'hésitez pas à revenir vers moi.</textarea>
+<p class="small">The example means: &laquo; I'm getting back to you to let you know that, as part of the go-live, a check was carried out on the database. Following this check,
+it seems to me it might perhaps be wise to make a decision about the date. Don't hesitate to get back to me. &raquo; &mdash; 54 words for &laquo; We checked the database. Can we fix the date? &raquo;</p>
+<div class="quiz-actions"><button class="btn" id="go">Analyse</button></div>
 <div id="stats"></div>
-<div id="out" class="transcript" style="line-height:1.8"></div>
+<div id="out" class="transcript" lang="fr" style="line-height:1.8"></div>
 <div id="tips" class="small" style="margin-top:8px"></div>
 
-<h2>Exercices de r&eacute;&eacute;criture</h2>
-<p>&Eacute;crivez votre version, puis comparez. Visez moins de mots et un sujet qui agit.</p>
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Hedging: politeness formula, not doubt</b>
+<p>French written hedges (<span lang="fr"><i>je me permets de&hellip;, il me semble que&hellip;, il serait peut-&ecirc;tre judicieux de&hellip;</i></span>) are mostly
+<b>ritual politeness</b>, especially towards a manager or a client. They show respect for the hierarchy; they rarely mean the writer is unsure.</p>
+<p><b>&#127468;&#127463; UK:</b> British hedging (&laquo; I was just wondering if&hellip; &raquo;, &laquo; it might be worth considering&hellip; &raquo;) is <b>indirectness</b>: the real message is
+often stronger than the words. Erin Meyer places the UK among the most indirect cultures for negative feedback, using <i>downgraders</i> such as &laquo; a bit &raquo;, &laquo; slightly &raquo;.
+<b>&#127482;&#127480; US:</b> fewer hedges, more positive framing (&laquo; Great work &mdash; one thing to improve&hellip; &raquo;).
+<b>&#127467;&#127479; France:</b> in a meeting, French colleagues disagree openly (Meyer places France on the &laquo; confrontational &raquo; side: debate is seen as healthy)
+and negative feedback is often more direct than in the UK, with <i>upgraders</i> such as <span lang="fr"><i>absolument, totalement</i></span>.</p>
+<p><b>What to do:</b> one polite formula per email is enough. Do not translate British understatement word for word: &laquo; it's a bit of an issue &raquo; becomes
+<span lang="fr"><i>c'est un probl&egrave;me</i></span>. A French reader takes your words at face value.</p>
+</div>
+
+<h2>Rewrite drills</h2>
+<p>Write your own French version, then compare. Aim for fewer words and a subject that acts.</p>
 <div id="drills"></div>
 
-<h2>Glossaire</h2>
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Tu, vous and the tone of a request</b>
+<p>In English, &laquo; you &raquo; hides the relationship. In French, you must choose: <span lang="fr"><b>vous</b></span> (formal, or plural) or <span lang="fr"><b>tu</b></span>
+(familiar). Many French IT teams and start-ups use <i lang="fr">tu</i> between colleagues; clients, senior managers and older or more traditional
+companies often stay on <i lang="fr">vous</i>. The general rule: start with <i lang="fr">vous</i> and switch when the other person uses <i lang="fr">tu</i> or proposes it
+(<span lang="fr"><i>on peut se tutoyer ?</i></span>).</p>
+<p>A direct request is not rude in French if the frame is polite: <span lang="fr"><i>Bonjour Julien, peux-tu regarder le ticket 4821 d'ici jeudi ? Merci !</i></span>
+is perfectly normal. The over-apologetic British style (&laquo; Sorry to bother you, I know you're swamped, but&hellip; &raquo;) translated into French sounds unsure.</p>
+</div>
+
+<h2>Email formulas: opening and closing</h2>
+<p>These are expected in French. Leaving them out reads as cold, even between colleagues.</p>
+<div class="table-wrap"><table id="mail"></table></div>
+
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the &laquo; Bonjour &raquo; matters</b>
+<p>In France, <span lang="fr"><b>Bonjour</b></span> is the entry ticket to any interaction &mdash; in a shop, in a lift, in an email or a Teams message. Asking a question
+without it is noticed. Closings are coded too: <span lang="fr"><i>Bien cordialement</i></span> is the safe default; <span lang="fr"><i>Cordialement</i></span> alone can sound curt,
+especially after a disagreement. Long formal letter closings (<span lang="fr"><i>Je vous prie d'agr&eacute;er&hellip;</i></span>) are for official letters
+(administration, landlord, bank, resignation), not for emails.</p>
+<p><b>&#127468;&#127463; UK:</b> &laquo; Hi X, &raquo; and &laquo; Kind regards / Best wishes &raquo;, with &laquo; Dear &raquo; kept for formal mail.
+<b>&#127482;&#127480; US:</b> often just the first name, or nothing, and &laquo; Thanks, &raquo; or &laquo; Best, &raquo;. French emails keep the frame even when the content is short.</p>
+<p><b>What to do:</b> always <span lang="fr"><i>Bonjour + name,</i></span> &rarr; request &rarr; <span lang="fr"><i>Merci</i></span> or <span lang="fr"><i>Bonne journ&eacute;e</i></span> &rarr;
+<span lang="fr"><i>Bien cordialement</i></span>. In a Teams chat, <span lang="fr"><i>Bonjour</i></span> (or <span lang="fr"><i>Salut</i></span> with <i lang="fr">tu</i>) and <span lang="fr"><i>Merci !</i></span> are enough.</p>
+</div>
+
+<h2>Glossary</h2>
 <div class="table-wrap"><table id="glo"></table></div>
 </div>
 
 <script>
 L.nav("fr", "rediger.html");
 var F = "fr-FR";
+// [rule, explanation, before (FR), after (FR), after in English]
 var RULES = [
-  ["L'essentiel en tête", "La conclusion ou la demande dans la première phrase.", "Après analyse des journaux de cette nuit et discussion avec l'équipe, il nous semble que la synchronisation devrait être relancée.", "Relançons la synchronisation : les journaux montrent qu'elle s'est arrêtée à mi-chemin."],
-  ["Une idée par phrase", "15 à 20 mots en moyenne. Deux idées ? Deux phrases.", "L'import a échoué parce que la référence de connexion manquait car elle avait été supprimée de la solution lors du nettoyage de la semaine dernière.", "L'import a échoué : une référence de connexion manquait. Elle a été supprimée lors du nettoyage de la semaine dernière."],
-  ["Un sujet qui agit (voix active)", "Le passif cache qui a fait quoi.", "Des erreurs ont été commises et les données ont été écrasées.", "Le script a écrasé les données."],
-  ["Des verbes, pas des noms", "« Procéder à la vérification » → « vérifier ». Le français administratif adore les noms.", "Nous allons procéder à la réalisation d'une analyse d'impact avant la prise de décision.", "Nous analyserons l'impact avant de décider."],
-  ["Supprimer « au niveau de »", "L'expression la plus surutilisée des réunions françaises. Remplacez-la par une préposition précise.", "Au niveau de la base de données, on a un problème au niveau des performances.", "La base de données est lente."],
-  ["Moins de précautions", "« Je me permets juste de… peut-être… éventuellement » : une politesse suffit.", "Je me permettrais juste éventuellement de suggérer qu'on pourrait peut-être décaler un peu la date.", "Je propose de décaler la date."],
-  ["Du concret", "Des chiffres, des noms, des exemples.", "Des problèmes significatifs de performance impactent les utilisateurs.", "Les formulaires mettent 12 secondes à s'ouvrir pour 300 commerciaux."],
-  ["Le connu avant le nouveau", "Commencez par ce que le lecteur connaît, finissez par l'information nouvelle.", "Une nouvelle règle de validation, c'est ce qu'on a ajouté sur le formulaire Compte.", "Sur le formulaire Compte, nous avons ajouté une nouvelle règle de validation."],
-  ["Des listes parallèles", "Même forme grammaticale pour chaque élément.", "Le plan : tester l'import, ensuite le déploiement et puis on documente.", "Le plan : tester l'import, déployer, documenter."],
-  ["Varier le rythme", "Plusieurs phrases longues, puis une courte. La courte frappe.", "La migration a duré trois semaines et a nécessité la modification de quarante formulaires et de douze flux, et elle s'est terminée hier.", "La migration a duré trois semaines. Quarante formulaires, douze flux. C'est fini."]
+  ["The main point first", "Put the conclusion or the request in the first sentence.", "Après analyse des journaux de cette nuit et discussion avec l'équipe, il nous semble que la synchronisation devrait être relancée.", "Relançons la synchronisation : les journaux montrent qu'elle s'est arrêtée à mi-chemin.", "Let's restart the sync: the logs show it stopped halfway."],
+  ["One idea per sentence", "15 to 20 words on average. Two ideas? Two sentences.", "L'import a échoué parce que la référence de connexion manquait car elle avait été supprimée de la solution lors du nettoyage de la semaine dernière.", "L'import a échoué : une référence de connexion manquait. Elle a été supprimée lors du nettoyage de la semaine dernière.", "The import failed: a connection reference was missing. It was deleted during last week's clean-up."],
+  ["A subject that acts (active voice)", "The passive hides who did what. French often uses « on » or « nous » instead.", "Des erreurs ont été commises et les données ont été écrasées.", "Le script a écrasé les données.", "The script overwrote the data."],
+  ["Verbs, not nouns", "« Procéder à la vérification » → « vérifier ». Administrative French loves nouns.", "Nous allons procéder à la réalisation d'une analyse d'impact avant la prise de décision.", "Nous analyserons l'impact avant de décider.", "We will analyse the impact before deciding."],
+  ["Drop « au niveau de »", "The most overused phrase in French meetings. Replace it with a precise preposition.", "Au niveau de la base de données, on a un problème au niveau des performances.", "La base de données est lente.", "The database is slow."],
+  ["Fewer hedges", "« Je me permets juste de… peut-être… éventuellement »: one polite formula is enough.", "Je me permettrais juste éventuellement de suggérer qu'on pourrait peut-être décaler un peu la date.", "Je propose de décaler la date.", "I suggest we move the date."],
+  ["Be concrete", "Numbers, names, examples.", "Des problèmes significatifs de performance impactent les utilisateurs.", "Les formulaires mettent 12 secondes à s'ouvrir pour 300 commerciaux.", "Forms take 12 seconds to open for 300 sales reps."],
+  ["Known before new", "Start with what the reader knows; end with the new information.", "Une nouvelle règle de validation, c'est ce qu'on a ajouté sur le formulaire Compte.", "Sur le formulaire Compte, nous avons ajouté une nouvelle règle de validation.", "On the Account form, we added a new validation rule."],
+  ["Parallel lists", "Same grammatical form for every item (here: infinitives).", "Le plan : tester l'import, ensuite le déploiement et puis on documente.", "Le plan : tester l'import, déployer, documenter.", "The plan: test the import, deploy, document."],
+  ["Vary the rhythm", "Several long sentences, then a short one. The short one hits.", "La migration a duré trois semaines et a nécessité la modification de quarante formulaires et de douze flux, et elle s'est terminée hier.", "La migration a duré trois semaines. Quarante formulaires, douze flux. C'est fini.", "The migration took three weeks. Forty forms, twelve flows. It's done."]
 ];
-document.getElementById("rules").innerHTML = RULES.map(function (r, i) {
-  return '<div class="card" style="margin:10px 0"><h3>' + (i + 1) + ". " + r[0] + '</h3><p class="small">' + r[1] + '</p><div class="before-after">' +
-    '<div class="b4">&#10007; ' + L.esc(r[2]) + '</div><div class="af">&#10003; ' + L.esc(r[3]) + " " + L.sayBtn(r[3], F) + "</div></div></div>";
+document.getElementById("rules").innerHTML = RULES.map(function (r) {
+  return '<div class="card" style="margin:10px 0"><h3>' + r[0] + '</h3><p class="small">' + L.esc(r[1]) + '</p><div class="before-after">' +
+    '<div class="b4" lang="fr">&#10007; ' + L.esc(r[2]) + '</div><div class="af"><span lang="fr">&#10003; ' + L.esc(r[3]) + "</span> " + L.sayBtn(r[3], F) +
+    '<div class="small muted">&rarr; ' + L.esc(r[4]) + "</div></div></div></div>";
 }).join("");
 
 // Detector (French). Word boundaries must understand accents, so no \b.
 function re(w, flags) { return new RegExp("(?<![\\p{L}])(" + w + ")(?![\\p{L}])(?![^<]*</span>)", flags || "giu"); }
 var WORDY = [["afin de", "pour"], ["dans le but de", "pour"], ["en raison du fait que", "parce que"], ["du fait que", "parce que"], ["à l'heure actuelle", "aujourd'hui"],
-  ["au jour d'aujourd'hui", "aujourd'hui"], ["à ce jour", "aujourd'hui"], ["au niveau de", "(préposition précise : sur, dans, pour…)"], ["au niveau des", "(préposition précise)"],
-  ["dans le cadre de", "pour / lors de"], ["suite à", "après"], ["en termes de", "pour / en"], ["procéder à", "(le verbe direct)"], ["il a été procédé à", "nous avons + verbe"],
-  ["effectuer une", "(le verbe direct)"], ["prendre une décision", "décider"], ["être en mesure de", "pouvoir"], ["faire en sorte que", "veiller à ce que"],
-  ["il est important de noter que", "(supprimer)"], ["je me permets de revenir vers vous", "(supprimer ou : Je reviens vers vous)"], ["concernant", "sur"], ["à savoir", "(souvent inutile)"]];
+  ["au jour d'aujourd'hui", "aujourd'hui"], ["à ce jour", "aujourd'hui"], ["au niveau de", "(a precise preposition: sur, dans, pour…)"], ["au niveau des", "(a precise preposition)"],
+  ["dans le cadre de", "pour / lors de"], ["suite à", "après"], ["en termes de", "pour / en"], ["procéder à", "(the plain verb)"], ["il a été procédé à", "nous avons + verb"],
+  ["effectuer une", "(the plain verb)"], ["prendre une décision", "décider"], ["être en mesure de", "pouvoir"], ["faire en sorte que", "veiller à ce que"],
+  ["il est important de noter que", "(delete)"], ["je me permets de revenir vers vous", "(delete, or: Je reviens vers vous)"], ["concernant", "sur"], ["à savoir", "(often unnecessary)"]];
 var FILL = ["juste", "vraiment", "très", "assez", "plutôt", "simplement", "rapidement", "en fait", "du coup", "effectivement", "clairement", "absolument", "globalement"];
 var HEDGE = ["je pense", "il me semble", "peut-être", "éventuellement", "a priori", "je me permets", "si possible", "un peu", "je crois", "il serait judicieux", "il conviendrait"];
 document.getElementById("go").onclick = function () {
@@ -78,44 +148,68 @@ document.getElementById("go").onclick = function () {
     FILL.forEach(function (w) { h = h.replace(re(w), function (m) { found.f++; return '<span class="hl-filler">' + m + "</span>"; }); });
     HEDGE.forEach(function (w) { h = h.replace(re(w), function (m) { found.h++; return '<span class="hl-hedge">' + m + "</span>"; }); });
     h = h.replace(re("(?:est|sont|était|étaient|sera|seront|a été|ont été|avait été)\\s+\\p{L}+(?:é|ée|és|ées|is|ise|ises|u|ue|us|ues|t|te|ts|tes)"), function (m) { found.p++; return '<span class="hl-passive">' + m + "</span>"; });
-    if (n > 25) { found.l++; h = '<span class="hl-long" title="' + n + ' mots">' + h + "</span>"; }
+    if (n > 25) { found.l++; h = '<span class="hl-long" title="' + n + ' words">' + h + "</span>"; }
     return h;
   }).join(" ");
   var avg = Math.round(words / sentences.length);
-  document.getElementById("stats").innerHTML = '<div class="stats">' + [[words, "mots"], [sentences.length, "phrases"], [avg, "mots / phrase"], [found.f, "remplissage"], [found.h, "précautions"], [found.p, "passifs possibles"], [found.l, "phrases longues"]]
+  document.getElementById("stats").innerHTML = '<div class="stats">' + [[words, "words"], [sentences.length, "sentences"], [avg, "words / sentence"], [found.f, "filler"], [found.h, "hedges"], [found.p, "possible passives"], [found.l, "long sentences"]]
     .map(function (s) { return '<div class="stat"><div class="v">' + s[0] + '</div><div class="k">' + s[1] + "</div></div>"; }).join("") + "</div>";
   document.getElementById("out").innerHTML = html;
   var seen = {};
-  document.getElementById("tips").innerHTML = (found.w.length ? "<b>Plus court :</b> " + found.w.filter(function (w) { if (seen[w[0]]) return false; seen[w[0]] = 1; return true; })
-    .map(function (w) { return "<i>" + w[0] + "</i> &rarr; <b>" + w[1] + "</b>"; }).join(" &middot; ") + "<br>" : "") +
-    (avg > 20 ? "Phrases longues en moyenne : coupez les plus longues. " : "Longueur des phrases correcte. ") +
-    (found.p ? "Pour chaque passif : qui a fait l'action ? Nommez-le. " : "") + "Enfin : l'essentiel est-il dans la première phrase ?";
+  document.getElementById("tips").innerHTML = (found.w.length ? "<b>Shorter:</b> " + found.w.filter(function (w) { if (seen[w[0]]) return false; seen[w[0]] = 1; return true; })
+    .map(function (w) { return '<i lang="fr">' + w[0] + "</i> &rarr; <b>" + w[1] + "</b>"; }).join(" &middot; ") + "<br>" : "") +
+    (avg > 20 ? "Long sentences on average: cut the longest ones. " : "Sentence length is fine. ") +
+    (found.p ? "For each passive: who did the action? Name them. " : "") + "Finally: is the main point in the first sentence?";
 };
 document.getElementById("go").click();
 
+// [original (FR), original in English, model answer (FR), model answer in English]
 var DR = [
-  ["Je me demandais s'il serait éventuellement possible que tu jettes un œil au ticket quand tu auras un moment.", "Peux-tu regarder le ticket 4821 d'ici jeudi ?"],
-  ["La décision a été prise de reporter la livraison en raison du fait qu'un certain nombre d'anomalies ont été identifiées.", "Nous avons reporté la livraison : la recette a trouvé trois bugs bloquants."],
-  ["Au niveau de la sécurité, il est important de noter que les utilisateurs ne doivent en aucun cas partager leur mot de passe.", "Ne partagez jamais votre mot de passe."],
-  ["Nous sommes actuellement en train de procéder à l'évaluation des différentes options qui s'offrent à nous.", "Nous évaluons trois options."],
-  ["Désolé de te déranger, je sais que tu es débordé, mais j'aurais juste une petite question si tu as deux minutes.", "Petite question : je teste dans quel environnement ?"]
+  ["Je me demandais s'il serait éventuellement possible que tu jettes un œil au ticket quand tu auras un moment.", "I was wondering if it might possibly be OK for you to have a look at the ticket when you have a moment.", "Peux-tu regarder le ticket 4821 d'ici jeudi ?", "Can you look at ticket 4821 by Thursday?"],
+  ["La décision a été prise de reporter la livraison en raison du fait qu'un certain nombre d'anomalies ont été identifiées.", "The decision was taken to postpone the delivery owing to the fact that a number of defects were identified.", "Nous avons reporté la livraison : la recette a trouvé trois bugs bloquants.", "We postponed the delivery: acceptance testing found three blocking bugs."],
+  ["Au niveau de la sécurité, il est important de noter que les utilisateurs ne doivent en aucun cas partager leur mot de passe.", "In terms of security, it is important to note that users must under no circumstances share their password.", "Ne partagez jamais votre mot de passe.", "Never share your password."],
+  ["Nous sommes actuellement en train de procéder à l'évaluation des différentes options qui s'offrent à nous.", "We are currently in the process of carrying out the evaluation of the various options available to us.", "Nous évaluons trois options.", "We are evaluating three options."],
+  ["Désolé de te déranger, je sais que tu es débordé, mais j'aurais juste une petite question si tu as deux minutes.", "Sorry to bother you, I know you're swamped, but I'd just have a quick question if you have two minutes.", "Petite question : je teste dans quel environnement ?", "Quick question: which environment do I test in?"]
 ];
 document.getElementById("drills").innerHTML = DR.map(function (d, i) {
-  return '<div class="card" style="margin:10px 0"><div class="small">À réécrire :</div><p><b>' + L.esc(d[0]) + '</b></p><textarea data-i="' + i + '" style="min-height:60px" placeholder="Votre version"></textarea>' +
-    '<div class="quiz-actions"><button class="btn ghost" data-show="' + i + '">Comparer</button></div><div class="feedback" id="dr' + i + '"></div></div>';
+  return '<div class="card" style="margin:10px 0"><div class="small">Rewrite in French:</div><p lang="fr"><b>' + L.esc(d[0]) + "</b> " + L.sayBtn(d[0], F) + '</p><div class="small muted">&rarr; ' + L.esc(d[1]) + "</div>" +
+    '<textarea data-i="' + i + '" lang="fr" style="min-height:60px" placeholder="Your version (in French)"></textarea>' +
+    '<div class="quiz-actions"><button class="btn ghost" data-show="' + i + '">Compare</button></div><div class="feedback" id="dr' + i + '"></div></div>';
 }).join("");
 document.getElementById("drills").addEventListener("click", function (e) {
   var i = e.target.getAttribute("data-show"); if (i === null) return;
   var mine = document.querySelector('textarea[data-i="' + i + '"]').value.trim();
-  var a = DR[i][0].split(/\s+/).length, b = mine ? mine.split(/\s+/).length : 0, m = DR[i][1].split(/\s+/).length, fb = document.getElementById("dr" + i);
-  fb.innerHTML = "<b>Une bonne version :</b> " + L.esc(DR[i][1]) + " " + L.sayBtn(DR[i][1], F) + '<br><span class="small">Original ' + a + " mots &middot; vous " + b + " &middot; modèle " + m + ".</span>";
+  var a = DR[i][0].split(/\s+/).length, b = mine ? mine.split(/\s+/).length : 0, m = DR[i][2].split(/\s+/).length, fb = document.getElementById("dr" + i);
+  fb.innerHTML = '<b>A good version:</b> <span lang="fr">' + L.esc(DR[i][2]) + "</span> " + L.sayBtn(DR[i][2], F) + ' <span class="small muted">&rarr; ' + L.esc(DR[i][3]) + "</span>" +
+    '<br><span class="small">Original ' + a + " words &middot; you " + b + " &middot; model " + m + ".</span>";
   fb.classList.add("show");
 });
 
-document.getElementById("glo").innerHTML = "<tr><th>Français</th><th>English</th></tr>" + [
+// [French, English, when to use it]
+var MAIL = [
+  ["Madame, Monsieur,", "Dear Sir or Madam,", "Formal letter or email to someone you do not know."],
+  ["Bonjour Madame,", "Hello (Ms …),", "Formal email to a woman. The surname is usually left out in formal French."],
+  ["Bonjour Julien,", "Hi Julien,", "Colleagues, the everyday default."],
+  ["Bonjour à tous,", "Hello everyone,", "Email to a team or a distribution list."],
+  ["Je reviens vers vous concernant la mise en production.", "I'm getting back to you about the go-live.", "Follow-up. Shorter than « Je me permets de revenir vers vous »."],
+  ["Pourriez-vous me confirmer la date d'ici jeudi ?", "Could you confirm the date by Thursday?", "Polite request with a deadline (vous)."],
+  ["Vous trouverez ci-joint le compte rendu.", "Please find attached the minutes.", "Attachment. Very common."],
+  ["Je reste à votre disposition pour toute question.", "Let me know if you have any questions.", "Standard last line, client or manager."],
+  ["Merci d'avance,", "Thanks in advance,", "Before the closing, when you asked for something."],
+  ["Bonne journée,", "Have a good day,", "Friendly, internal; often before the closing."],
+  ["Bien cordialement,", "Kind regards,", "The safe default closing."],
+  ["Cordialement,", "Regards,", "Neutral; can sound curt, especially after a disagreement."],
+  ["Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.", "Yours faithfully,", "Official letters only (administration, bank, landlord, resignation)."]
+];
+document.getElementById("mail").innerHTML = "<tr><th>French</th><th>English</th><th>When to use it</th></tr>" + MAIL.map(function (m) {
+  return '<tr><td><b lang="fr">' + L.esc(m[0]) + "</b> " + L.sayBtn(m[0], F) + "</td><td>" + L.esc(m[1]) + '</td><td class="small">' + L.esc(m[2]) + "</td></tr>";
+}).join("");
+
+document.getElementById("glo").innerHTML = "<tr><th>French</th><th>English</th></tr>" + [
   ["une lourdeur", "clumsy, heavy wording"], ["une précaution oratoire", "a hedge"], ["la voix passive", "passive voice"], ["rédiger", "to write, draft"],
-  ["une tournure", "a turn of phrase"], ["écraser", "to overwrite"], ["une anomalie", "a defect, bug (formal)"], ["déborder / être débordé", "to be swamped"]
-].map(function (g) { return "<tr><td><b>" + g[0] + "</b> " + L.sayBtn(g[0], F) + "</td><td>" + g[1] + "</td></tr>"; }).join("");
+  ["une tournure", "a turn of phrase"], ["écraser", "to overwrite"], ["une anomalie", "a defect, bug (formal)"], ["déborder / être débordé", "to be swamped"],
+  ["la recette", "acceptance testing (UAT)"], ["le compte rendu", "the minutes, the report"], ["tutoyer / vouvoyer", "to say tu / to say vous"]
+].map(function (g) { return '<tr><td><b lang="fr">' + g[0] + "</b> " + L.sayBtn(g[0], F) + "</td><td>" + g[1] + "</td></tr>"; }).join("");
 </script>
 </body>
 </html>

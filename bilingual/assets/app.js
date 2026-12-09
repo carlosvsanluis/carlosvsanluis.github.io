@@ -1,6 +1,6 @@
 /* Shared behaviour for the Communication learning pages.
    - Pronunciation: any element with data-say plays the text with the browser's speech voices.
-   - L.nav(): top navigation + voice picker.
+   - L.nav(): top navigation bar (home buttons, lessons, voice picker, light/dark toggle).
    - L.flows(): etymology "data flow" diagrams.
    - L.quiz(): multiple choice / listening / dictation exercises, best score kept in this browser. */
 (function () {
@@ -10,6 +10,29 @@
     get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
   };
+
+  /* ---------- Light / dark theme ----------
+     Saved choice wins, otherwise the system setting. Applied before the page paints (this file loads in <head>). */
+  var root = document.documentElement;
+  var savedTheme = store.get("theme", null);
+  if (savedTheme === "light" || savedTheme === "dark") root.setAttribute("data-theme", savedTheme);
+  function currentTheme() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t;
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function paintThemeBtn(b) {
+    var dark = currentTheme() === "dark";
+    b.textContent = dark ? "☀️" : "🌙";
+    b.title = dark ? "Light mode" : "Dark mode";
+    b.setAttribute("aria-label", b.title);
+  }
+  function toggleTheme() {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    store.set("theme", next);
+    document.querySelectorAll(".theme-btn").forEach(paintThemeBtn);
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -81,10 +104,10 @@
   var NAV = {
     fr: [["index.html", "Accueil"], ["prononciation.html", "Prononciation"], ["etymologie.html", "Étymologie"],
          ["expressions.html", "Expressions"], ["exercices.html", "Exercices"],
-         ["penser.html", "1 Penser"], ["rediger.html", "2 Rédiger"], ["sexprimer.html", "3 S'exprimer"], ["psychologie.html", "4 Psychologie"],
-         ["theorie-des-jeux.html", "5 Théorie des jeux"], ["entrainement.html", "Entraînement"], ["recommandations.html", "Livres, vidéos, films"]],
-    en: [["index.html", "Home"], ["thinking.html", "1 Think"], ["composition.html", "2 Compose"], ["delivery.html", "3 Deliver"],
-         ["psychology.html", "4 Psychology"], ["game-theory.html", "5 Game theory"], ["practice.html", "Practice"],
+         ["penser.html", "Penser"], ["rediger.html", "Rédiger"], ["sexprimer.html", "S'exprimer"], ["psychologie.html", "Psychologie"],
+         ["theorie-des-jeux.html", "Théorie des jeux"], ["entrainement.html", "Entraînement"], ["recommandations.html", "Livres, vidéos, films"]],
+    en: [["index.html", "Home"], ["thinking.html", "Think"], ["composition.html", "Compose"], ["delivery.html", "Deliver"],
+         ["psychology.html", "Psychology"], ["game-theory.html", "Game theory"], ["practice.html", "Practice"],
          ["words.html", "Words"], ["etymology.html", "Etymology"], ["recommendations.html", "Books, videos, films"]]
   };
 
@@ -101,23 +124,42 @@
   }
 
   var CUR = { lang: null, here: null };
+  /* lang = "fr" | "en" on lesson pages; null on the site home page (one folder up, no lessons row). */
   function nav(lang, here) {
     CUR.lang = lang; CUR.here = here;
     var el = document.getElementById("nav");
     if (!el) return;
-    var spoken = lang === "fr" ? "fr-FR" : "en-GB";
-    var links = NAV[lang].map(function (n) {
-      return '<a href="' + n[0] + '"' + (n[0] === here ? ' class="here"' : "") + ">" + n[1] + "</a>";
-    }).join("");
+    var up = lang ? "../" : "";
+    var hub = here === "index.html";
+    var main =
+      '<a class="home-btn" href="' + up + 'index.html" title="Home: both languages" aria-label="Home: both languages">&#127968;</a>' +
+      '<a class="lang-home' + (lang === "fr" && hub ? " here" : "") + '" href="' + up + 'Francais/index.html">&#128019; Home FR</a>' +
+      '<a class="lang-home' + (lang === "en" && hub ? " here" : "") + '" href="' + up + 'English/index.html">&#129409; Home EN</a>' +
+      '<span class="spacer"></span>';
+    if (lang) {
+      var spoken = lang === "fr" ? "fr-FR" : "en-GB";
+      main += '<span class="voicebar">Voice <select data-voice="' + spoken + '" aria-label="Voice"></select>' +
+        ' Speed <select id="rate" aria-label="Speed"><option value="0.7">slow</option><option value="0.9">normal</option><option value="1.05">native</option></select></span>';
+    }
+    main += '<button type="button" class="theme-btn"></button>';
+    var links = lang ? NAV[lang].filter(function (n) { return n[0] !== "index.html"; }).map(function (n) {
+      return '<a href="' + n[0] + '"' + (n[0] === here ? ' class="here" aria-current="page"' : "") + ">" + n[1] + "</a>";
+    }).join("") : "";
     el.className = "top";
-    el.innerHTML = '<a href="../index.html" title="Both languages">&#8962;</a>' + links +
-      '<span class="spacer"></span><span class="voicebar">Voice <select data-voice="' + spoken + '"></select>' +
-      ' Speed <select id="rate"><option value="0.7">slow</option><option value="0.9">normal</option><option value="1.05">native</option></select></span>';
+    el.setAttribute("aria-label", "Main");
+    el.innerHTML = '<div class="nav-main">' + main + "</div>" + (links ? '<div class="nav-lessons">' + links + "</div>" : "");
+    var tb = el.querySelector(".theme-btn");
+    paintThemeBtn(tb);
+    tb.onclick = toggleTheme;
+    if (!lang) return;
     var rate = document.getElementById("rate");
     rate.value = String(store.get("rate", 0.9));
     rate.onchange = function () { store.set("rate", parseFloat(rate.value)); };
     el.querySelector("select[data-voice]").onchange = function () { store.set("voice-" + lang, this.value); };
     fillPickers();
+    // On phones the lessons row scrolls sideways: bring the current lesson into view.
+    var row = el.querySelector(".nav-lessons"), cur = row && row.querySelector("a.here");
+    if (cur && row.scrollWidth > row.clientWidth) row.scrollLeft = cur.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2;
   }
 
   /* ---------- Etymology flows ----------
@@ -334,7 +376,7 @@
         var key = localStorage.key(k);
         if (key && key.indexOf("best-" + n[0] + "-") === 0) { best += store.get(key, 0); max += store.get("max-" + key.slice(5), 0); }
       }
-      if (max) rows.push([n[1].replace(/^\d\s/, ""), best / max]);
+      if (max) rows.push([n[1], best / max]);
     });
     var bars = rows.length ? '<div class="bars">' + rows.map(function (r) {
       return '<div class="bar"><span>' + esc(r[0]) + '</span><span class="track"><span class="fill" data-w="' + Math.round(r[1] * 100) + '%"></span></span><span class="pct">' + Math.round(r[1] * 100) + '%</span></div>';
@@ -411,7 +453,7 @@
   function coach(lang) {
     var home = !CUR.here, base = home ? (lang === "fr" ? "Francais/" : "English/") : "";
     var QA = [
-      ["Where do I start?", home ? "Pick a language: <a href=\"Francais/prononciation.html\">Prononciation</a> for French, or <a href=\"English/thinking.html\">1 Think</a> for English. 15 minutes a day beats 2 hours on Sunday. 🐢" : "Start with " + (lang === "fr" ? "<a href=\"prononciation.html\">Prononciation</a>" : "<a href=\"thinking.html\">1 Think</a>") + ", then follow the numbered lessons. 15 minutes a day beats 2 hours on Sunday. 🐢"],
+      ["Where do I start?", home ? "Pick a language: <a href=\"Francais/prononciation.html\">Prononciation</a> for French, or <a href=\"English/thinking.html\">Think</a> for English. 15 minutes a day beats 2 hours on Sunday. 🐢" : "Start with " + (lang === "fr" ? "<a href=\"prononciation.html\">Prononciation</a>" : "<a href=\"thinking.html\">Think</a>") + ", then follow the lessons in the menu bar, left to right. 15 minutes a day beats 2 hours on Sunday. 🐢"],
       ["How long each day?", "15 minutes. Use the weekly checklist on the home page: one line a day, then tick it. 🗓️"],
       ["No French or English voice?", "Open the site in Microsoft Edge and pick a voice with “Natural” in its name. On Windows: Settings → Time & language → Speech → Add voices. 🔊"],
       ["How does the speaking coach work?", "In " + (lang === "fr" ? "<a href=\"" + base + "entrainement.html\">Entraînement</a>" : "<a href=\"" + base + "practice.html\">Practice</a>") + ": press start, speak, and it shows a live transcript, your words per minute and your filler words. You can record and listen back. 🎙️"],

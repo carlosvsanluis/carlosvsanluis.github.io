@@ -7,7 +7,7 @@
     en: {
       fillers: ["um", "uh", "er", "erm", "ah", "like", "you know", "basically", "actually", "literally", "sort of", "kind of", "i mean", "so yeah"],
       hedges: ["i think", "maybe", "perhaps", "just", "probably", "i guess", "i feel like", "a bit", "a little", "i'm not sure"],
-      t: { start: "Start", stop: "Stop", rec: "record audio", srOn: "Live transcript: on (Edge/Chrome, needs microphone permission).",
+      t: { start: "Start", stop: "Stop", rec: "record audio", srOn: "Live transcript: on (Edge/Chrome, needs microphone permission). Privacy: your browser sends the audio to its maker (Google or Microsoft) to turn it into text. The optional recording stays on this device.",
         srOff: "No speech recognition in this browser: timer and recording only. Use Edge for the transcript.", here: "Your words will appear here.",
         listening: "Listening…", none: "No transcript.", spoken: "spoken", words: "words", wpm: "words / minute", fil: "fillers", hed: "hedges",
         slow: "Slow: good for weight, but add energy between key points.", good: "Good conversational range (about 130–170).",
@@ -19,8 +19,10 @@
     },
     fr: {
       fillers: ["euh", "heu", "ben", "bah", "bon ben", "du coup", "en fait", "genre", "voilà", "quoi", "tu vois", "vous voyez", "bref", "en gros", "carrément"],
+      checksUi: ["My first sentence held my main point", "I announced my plan (« deux points… »)", "I paused instead of saying « euh »",
+        "My voice went down at the end of statements", "I pronounced the ends of words clearly", "I finished cleanly, without « voilà, quoi »"],
       hedges: ["je pense", "je crois", "peut-être", "un peu", "juste", "il me semble", "j'ai l'impression", "un petit peu", "plus ou moins", "je ne sais pas"],
-      t: { start: "Démarrer", stop: "Arrêter", rec: "enregistrer l'audio", srOn: "Transcription en direct : activée (Edge/Chrome, autorisez le micro).",
+      t: { start: "Démarrer", stop: "Arrêter", rec: "enregistrer l'audio", srOn: "Transcription en direct : activée (Edge/Chrome, autorisez le micro). Confidentialité : votre navigateur envoie l'audio à son éditeur (Google ou Microsoft) pour le transcrire. L'enregistrement facultatif reste sur cet appareil.",
         srOff: "Pas de reconnaissance vocale dans ce navigateur : minuteur et enregistrement seulement. Utilisez Edge.", here: "Vos mots s'afficheront ici.",
         listening: "J'écoute…", none: "Pas de transcription.", spoken: "de parole", words: "mots", wpm: "mots / minute", fil: "mots de remplissage", hed: "précautions",
         slow: "Lent : bien pour insister, mais mettez plus d'énergie entre les points clés.", good: "Bon rythme de conversation.",
@@ -58,6 +60,8 @@
   function speakLab(id, opts) {
     opts = opts || {};
     var lang = opts.lang || "en-GB", P = PACK[lang.slice(0, 2)] || PACK.en, T = P.t;
+    // ui: "en" on the French pages = English interface, French recognition and French filler words.
+    if (opts.ui && opts.ui !== lang.slice(0, 2) && PACK[opts.ui]) T = Object.assign({}, PACK[opts.ui].t, { checks: P.checksUi || PACK[opts.ui].t.checks });
     var key = lang.indexOf("en") === 0 ? "speak-history" : "speak-history-" + lang.slice(0, 2);
     var host = document.getElementById(id);
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;

@@ -1,68 +1,118 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Th&eacute;orie des jeux</title>
+<title>Game theory at work (French)</title>
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/app.js"></script>
 </head>
 <body>
 <div class="wrap">
 <nav id="nav"></nav>
-<h1>5. Th&eacute;orie des jeux &mdash; pourquoi la coop&eacute;ration gagne au travail</h1>
-<p class="lead">La th&eacute;orie des jeux &eacute;tudie les d&eacute;cisions o&ugrave; votre r&eacute;sultat d&eacute;pend de ce que font les autres. L'id&eacute;e cl&eacute; pour communiquer :
-<b>le travail est un jeu r&eacute;p&eacute;t&eacute;</b>. Vous reverrez les m&ecirc;mes coll&egrave;gues, fournisseurs et managers la semaine prochaine : la r&eacute;putation vaut plus qu'une victoire ponctuelle.</p>
+<h1><span lang="fr">Th&eacute;orie des jeux</span> &mdash; why cooperation wins at work</h1>
+<p class="lead">This page teaches you to play the &ldquo;repeated game&rdquo; <b>in French, with French colleagues</b>: the words to cooperate, to flag a broken promise and to give someone a way out &mdash; and why French people play it the way they do.</p>
+<p>Game theory studies decisions where your result depends on what others do. The key idea for communication:
+<b>work is a repeated game</b>. You will see the same colleagues, suppliers and managers again next week, so your reputation is worth more than any single win.</p>
 
-<h2>Le dilemme du prisonnier</h2>
+<h2>Le dilemme du prisonnier &mdash; the prisoner's dilemma</h2>
 <div class="grid">
 <div class="card">
-<p class="small">Deux joueurs choisissent en m&ecirc;me temps : <b>coop&eacute;rer</b> (partager l'information, aider, tenir parole) ou <b>trahir</b> (garder l'info, accuser, b&acirc;cler). Points (vous, l'autre) :</p>
+<p class="small">Two players choose at the same time: <b>cooperate</b> &mdash; <span lang="fr" data-speak>coop&eacute;rer</span> (share information, help, keep your word) or <b>defect</b> &mdash; <span lang="fr" data-speak>trahir</span> (hold information back, blame, do sloppy work). Points (you, the other):</p>
 <div class="table-wrap"><table class="matrix">
-<tr><th></th><th>L'autre coop&egrave;re</th><th>L'autre trahit</th></tr>
-<tr><th>Vous coop&eacute;rez</th><td>3, 3</td><td>0, 5</td></tr>
-<tr><th>Vous trahissez</th><td>5, 0</td><td>1, 1</td></tr>
+<tr><th></th><th>The other cooperates</th><th>The other defects</th></tr>
+<tr><th>You cooperate</th><td>3, 3</td><td>0, 5</td></tr>
+<tr><th>You defect</th><td>5, 0</td><td>1, 1</td></tr>
 </table></div>
 </div>
 <div class="card">
-<p class="small"><b>En une seule partie</b>, trahir rapporte toujours plus individuellement. Donc les deux trahissent et gagnent 1 chacun, alors que coop&eacute;rer rapporterait 3. C'est le dilemme : rationnel pour chacun, mauvais pour tous.</p>
-<p class="small"><b>En parties r&eacute;p&eacute;t&eacute;es</b>, tout change : la trahison d'aujourd'hui est m&eacute;moris&eacute;e demain. C'est la situation de presque toute relation de travail.</p>
+<p class="small"><b>In a single round</b>, defecting always pays more for you as an individual. So both defect and score 1 each, when cooperating would have given 3. That is the dilemma: rational for each, bad for all.</p>
+<p class="small"><b>In repeated rounds</b>, everything changes: today's betrayal is remembered tomorrow. That is the situation in almost every working relationship.</p>
 </div>
 </div>
 
-<h2>Jouez : 10 tours contre une strat&eacute;gie cach&eacute;e</h2>
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this &mdash; trust is built slowly, then it lasts</b>
+<p class="small">Erin Meyer (<i>The Culture Map</i>) places France on the <b>relationship-based</b> side of her &ldquo;Trusting&rdquo; scale: trust comes from time spent together (lunch, coffee, small talk that is not rushed), not only from delivering good work. The <b>US</b> sits at the other end: trust is <b>task-based</b> &mdash; do good work, be reliable, and you are trusted quickly, then &ldquo;let's do lunch&rdquo; can be friendly without meaning much. The <b>UK</b> is also on the task-based side, but less extreme than the US, and British reserve can make it slow to warm up too.</p>
+<p class="small">In France the game is even more &ldquo;repeated&rdquo;: people often stay a long time in the same company or the same regional network (Rennes is a small world in IT), so a reputation follows you. French colleagues may seem cool at first &mdash; that is not hostility, it is the first rounds of the game.</p>
+<p class="small"><b>What to do:</b> accept the lunch invitation (<span lang="fr" data-speak>On mange ensemble ?</span> &rarr; shall we have lunch together?), don't talk business for the first ten minutes, and keep small promises visibly. Cooperation shown early is remembered for years.</p>
+</div>
+
+<h2>Play: 10 rounds against a hidden strategy</h2>
 <div class="quiz" id="game"></div>
 
-<h2>Les tournois d'Axelrod &mdash; et la le&ccedil;on pour communiquer</h2>
 <div class="card">
-<p>En 1980, le politologue Robert Axelrod organise un tournoi de programmes jouant au dilemme du prisonnier r&eacute;p&eacute;t&eacute;. Le gagnant est le plus simple :
-<b>donnant-donnant</b> (<i>Tit for Tat</i>, propos&eacute; par Anatol Rapoport) &mdash; coop&eacute;rer au premier tour, puis copier le dernier coup de l'autre.
-Il gagne aussi un second tournoi, plus grand. Les strat&eacute;gies gagnantes partagent quatre qualit&eacute;s :</p>
+<h3>Say it in French &mdash; cooperating and keeping score politely</h3>
 <div class="table-wrap"><table>
-<tr><th>Qualit&eacute;</th><th>Dans le jeu</th><th>En communication</th></tr>
-<tr><td><b>Bienveillante</b></td><td>Ne jamais trahir la premi&egrave;re.</td><td>Commencer avec bonne volont&eacute;. Supposer de bonnes intentions au premier &eacute;change.</td></tr>
-<tr><td><b>R&eacute;active</b></td><td>R&eacute;pondre tout de suite &agrave; une trahison.</td><td>Traiter vite et calmement un engagement non tenu &mdash; ne pas accumuler puis exploser.</td></tr>
-<tr><td><b>Indulgente</b></td><td>Revenir &agrave; la coop&eacute;ration d&egrave;s que l'autre le fait.</td><td>Pas de rancune. Une fois r&eacute;gl&eacute;, c'est r&eacute;gl&eacute;.</td></tr>
-<tr><td><b>Claire</b></td><td>Facile &agrave; lire pour l'autre.</td><td>&Ecirc;tre pr&eacute;visible : les autres savent comment vous r&eacute;agirez.</td></tr>
+<tr><th>French</th><th>English</th><th>Move</th></tr>
+<tr><td lang="fr"><span data-speak>Je te tiens au courant.</span></td><td>I'll keep you posted.</td><td>Cooperate: share information</td></tr>
+<tr><td lang="fr"><span data-speak>Je peux te donner un coup de main ?</span></td><td>Can I give you a hand?</td><td>Cooperate: help first</td></tr>
+<tr><td lang="fr"><span data-speak>C'est fait, comme promis.</span></td><td>Done, as promised.</td><td>Cooperate: a visible kept promise</td></tr>
+<tr><td lang="fr"><span data-speak>On avait convenu que tu m'envoies les chiffres lundi.</span></td><td>We had agreed you'd send me the figures on Monday.</td><td>React: name the broken commitment, calmly</td></tr>
+<tr><td lang="fr"><span data-speak>Qu'est-ce qui s'est pass&eacute; ?</span></td><td>What happened?</td><td>React without accusing</td></tr>
+<tr><td lang="fr"><span data-speak>Pas de souci, on repart sur de bonnes bases.</span></td><td>No problem, let's start again on a good footing.</td><td>Forgive: back to cooperation</td></tr>
 </table></div>
-<p class="small"><b>Le bruit :</b> quand les coups sont parfois mal compris (un mail lu comme agressif, une r&eacute;ponse tardive prise pour du m&eacute;pris), donnant-donnant
-peut tomber dans des cycles de repr&eacute;sailles. Le <b>donnant-donnant g&eacute;n&eacute;reux</b>, qui pardonne de temps en temps, fait mieux dans ce cas (Nowak &amp; Sigmund, 1992).
-L'&eacute;crit est bruyant : soyez g&eacute;n&eacute;reux avec les messages ambigus.</p>
 </div>
 
-<h2>Lancez un tournoi</h2>
-<p>Chaque strat&eacute;gie affronte toutes les autres (et une copie d'elle-m&ecirc;me), 200 tours par match. Augmentez le bruit &mdash; la probabilit&eacute; qu'un coup soit mal compris &mdash; et regardez le classement changer.</p>
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this &mdash; <i lang="fr">tu</i> and <i lang="fr">vous</i> as a cooperation signal</b>
+<p class="small">English has one &ldquo;you&rdquo;, so closeness is shown with first names and tone. French makes it explicit: switching from <span lang="fr" data-speak>vous</span> to <span lang="fr" data-speak>tu</span> is a move in the game &mdash; a signal that the relationship has moved up a level. In many French IT teams people say <i lang="fr">tu</i> to peers from day one, but often <i lang="fr">vous</i> to clients, senior managers and older people, a legacy of a more hierarchical culture (Hofstede scores France noticeably higher than the UK or US on power distance).</p>
+<p class="small"><b>UK:</b> first names quickly, closeness shown by banter and humour. <b>US:</b> first names and friendliness at once, which can look to the French like a closeness that hasn't been earned yet.</p>
+<p class="small"><b>What to do:</b> follow what your colleagues do; with a client or senior person, stay on <i lang="fr">vous</i> until they offer <span lang="fr" data-speak>On peut se tutoyer ?</span> (&rarr; shall we say <i>tu</i>?). Accepting it is a cooperative move; going back to <i lang="fr">vous</i> afterwards reads as coldness.</p>
+</div>
+
+<h2>Axelrod's tournaments &mdash; and the lesson for communication</h2>
+<div class="card">
+<p>In 1980 the political scientist Robert Axelrod ran a tournament of computer programs playing the repeated prisoner's dilemma. The winner was the simplest:
+<b>tit for tat</b> &mdash; in French <span lang="fr" data-speak>donnant-donnant</span> (proposed by Anatol Rapoport): cooperate in the first round, then copy the other player's last move.
+It also won a second, larger tournament. The winning strategies share four qualities:</p>
+<div class="table-wrap"><table>
+<tr><th>Quality</th><th>In the game</th><th>In communication</th><th>Say it in French</th></tr>
+<tr><td><b>Nice</b> <span class="small" lang="fr">(bienveillante)</span></td><td>Never defect first.</td><td>Start with goodwill. Assume good intentions in the first exchange.</td><td lang="fr"><span data-speak>Je pars du principe que c'est un malentendu.</span><br><span class="small" lang="en">&rarr; I'm assuming it's a misunderstanding.</span></td></tr>
+<tr><td><b>Retaliating</b> <span class="small" lang="fr">(r&eacute;active)</span></td><td>Respond to a defection at once.</td><td>Deal quickly and calmly with a broken commitment &mdash; don't let it build up and then explode.</td><td lang="fr"><span data-speak>Je pr&eacute;f&egrave;re t'en parler tout de suite.</span><br><span class="small" lang="en">&rarr; I'd rather raise it with you straight away.</span></td></tr>
+<tr><td><b>Forgiving</b> <span class="small" lang="fr">(indulgente)</span></td><td>Go back to cooperating as soon as the other does.</td><td>No grudges. Once it's settled, it's settled.</td><td lang="fr"><span data-speak>C'est r&eacute;gl&eacute;, on n'en parle plus.</span><br><span class="small" lang="en">&rarr; It's sorted, let's say no more about it.</span></td></tr>
+<tr><td><b>Clear</b> <span class="small" lang="fr">(claire)</span></td><td>Easy for the other player to read.</td><td>Be predictable: others know how you will react.</td><td lang="fr"><span data-speak>Pour moi, les d&eacute;lais, c'est important.</span><br><span class="small" lang="en">&rarr; Deadlines matter to me.</span></td></tr>
+</table></div>
+<p class="small"><b>Noise</b> <span lang="fr">(le bruit)</span>: when moves are sometimes misread (an email read as aggressive, a late reply taken as contempt), tit for tat
+can fall into cycles of retaliation. <b>Generous tit for tat</b> <span lang="fr">(donnant-donnant g&eacute;n&eacute;reux)</span>, which forgives now and then, does better in that case (Nowak &amp; Sigmund, 1992).
+Writing is noisy: be generous with ambiguous messages.</p>
+</div>
+
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this &mdash; open disagreement is not defection</b>
+<p class="small">On Meyer's &ldquo;Disagreeing&rdquo; scale, France is near the <b>confrontational</b> end. French school trains it: the <span lang="fr" data-speak>dissertation</span> is built as <i lang="fr">th&egrave;se, antith&egrave;se, synth&egrave;se</i>, so arguing against an idea is simply how you think properly; the grandes &eacute;coles and the debating style of French public life reinforce it. Attacking an <b>idea</b> is not attacking the <b>person</b>, and the relationship usually survives a heated meeting.</p>
+<p class="small"><b>UK:</b> the opposite reflex. Disagreement is wrapped in understatement (&ldquo;I'm not sure that's quite right&rdquo;, &ldquo;with respect&hellip;&rdquo;). A French colleague may take this literally and miss that you strongly disagree &mdash; noise in your signal. <b>US:</b> direct about tasks but keen on positivity and harmony in groups; Meyer places it nearer the middle of the scale. Americans can hear a French <span lang="fr" data-speak>Non, je ne suis pas d'accord.</span> (&rarr; No, I don't agree.) as a defection when it is just a normal move.</p>
+<p class="small"><b>What to do:</b> do not read a French &ldquo;no&rdquo; or a sharp objection as betrayal &mdash; answer the argument, not the tone. When you disagree, say it more plainly than you would in London: <span lang="fr" data-speak>Je vois les choses autrement, et voici pourquoi.</span> (&rarr; I see it differently, and here's why.) A vague British &ldquo;maybe&rdquo; is the real noise here.</p>
+</div>
+
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this &mdash; email &ldquo;noise&rdquo;</b>
+<p class="small">French professional emails are more formal and less warm on the surface than American ones: a short message ending in <span lang="fr" data-speak>Cordialement</span> (&rarr; regards) is neutral, not cold. There is often no &ldquo;Hope you're well!&rdquo; and few exclamation marks. A <b>US</b> reader may hear coldness; a <b>UK</b> reader, used to softeners (&ldquo;Just a quick one&hellip;&rdquo;, &ldquo;if you get a chance&rdquo;), may hear abruptness. Both are noise, not defection.</p>
+<p class="small"><b>What to do:</b> play generous tit for tat with French emails: don't retaliate against a curt tone. If something really feels off, move to the phone or a coffee: <span lang="fr" data-speak>On en parle de vive voix ?</span> (&rarr; shall we talk about it in person?). Keep tense topics out of writing &mdash; written French is read as more final.</p>
+</div>
+
+<h2>Run a tournament</h2>
+<p>Each strategy plays every other one (and a copy of itself), 200 rounds per match. Turn up the noise &mdash; the chance that a move is misread &mdash; and watch the ranking change.</p>
 <div class="quiz">
-<div class="row"><label class="small">Bruit <input type="range" id="noise" min="0" max="20" value="0"> <b id="nv">0</b> %</label>
-<button class="btn" id="run">Lancer le tournoi</button></div>
+<div class="row"><label class="small">Noise <input type="range" id="noise" min="0" max="20" value="0"> <b id="nv">0</b> %</label>
+<button class="btn" id="run">Run the tournament</button></div>
 <div class="table-wrap" style="margin-top:10px"><table id="tour"></table></div>
 <p class="small" id="tourNote"></p>
 </div>
 
-<h2>D'autres jeux que vous jouez chaque semaine</h2>
+<h2>Other games you play every week</h2>
+<p>Each card gives the idea in English and a French sentence you can actually use at work, with its translation.</p>
 <div class="grid" id="games"></div>
 
-<h2>Glossaire</h2>
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this &mdash; negotiating with principles first</b>
+<p class="small">Meyer's &ldquo;Persuading&rdquo; scale puts France on the <b>principles-first</b> side: French education (the <i lang="fr">dissertation</i>, the <i lang="fr">explication de texte</i>, a Cartesian taste for reasoning from general to specific) teaches you to build the logic before the conclusion. The <b>US</b> is strongly <b>applications-first</b>: lead with the recommendation and the practical result. The <b>UK</b> is also applications-first, though less strongly than the US.</p>
+<p class="small">So in a French negotiation, a &ldquo;fair&rdquo; offer (the ultimatum game) is one whose <b>reasoning</b> is shown. A bare number with &ldquo;it's a great deal&rdquo; can feel like a trick. Losing face also matters more where hierarchy is stronger: a manager who is cornered in public will often refuse even a good offer &mdash; hence the golden bridge.</p>
+<p class="small"><b>What to do:</b> explain the <i>why</i> before the <i>what</i>: <span lang="fr" data-speak>Je vous explique d'abord la logique, puis la proposition.</span> (&rarr; Let me explain the reasoning first, then the proposal.) Give the other person a way out in private rather than in a meeting.</p>
+</div>
+
+<div class="tip culture"><b>&#127467;&#127479; vs &#127468;&#127463;&#127482;&#127480; Why the French do this &mdash; meetings, decisions and the written record</b>
+<p class="small">In many French companies the meeting is a place to <b>debate</b>; the decision is often taken afterwards by the manager, in line with a more hierarchical tradition (Meyer's &ldquo;Leading&rdquo; scale). Americans tend to expect a meeting to end with a clear decision and owner; Brits often expect a softer consensus and quietly agreed next steps. That is why a concrete focal point (&ldquo;Tuesday 10 am, room B&rdquo;) is so powerful in a French meeting that seems to go round in circles.</p>
+<p class="small">The written record also carries weight: the proverb <span lang="fr" data-speak>Les paroles s'envolent, les &eacute;crits restent.</span> (&rarr; words fly away, writing remains) is often quoted, and the <span lang="fr" data-speak>compte rendu</span> (&rarr; minutes) is a real commitment device.</p>
+<p class="small"><b>What to do:</b> after a meeting, send a short <i lang="fr">compte rendu</i>: <span lang="fr" data-speak>Pour r&eacute;sumer ce qu'on a d&eacute;cid&eacute; :</span> (&rarr; to sum up what we decided:). If no decision came out, ask who decides and when: <span lang="fr" data-speak>Qui tranche, et pour quand ?</span> (&rarr; who makes the call, and by when?)</p>
+</div>
+
+<h2>Glossaire &mdash; glossary</h2>
 <div class="table-wrap"><table id="glo"></table></div>
 </div>
 
@@ -71,14 +121,15 @@ L.nav("fr", "theorie-des-jeux.html");
 var F = "fr-FR";
 var PAY = { CC: [3, 3], CD: [0, 5], DC: [5, 0], DD: [1, 1] };
 var S = {
-  "Donnant-donnant": { d: "Coopère au début, puis copie votre dernier coup.", f: function (me, op) { return op.length ? op[op.length - 1] : "C"; } },
-  "Donnant-donnant généreux": { d: "Comme donnant-donnant, mais pardonne une trahison sur trois.", f: function (me, op) { if (!op.length) return "C"; var l = op[op.length - 1]; return l === "D" && Math.random() < 1 / 3 ? "C" : l; } },
-  "Rancunier": { d: "Coopère jusqu'à votre première trahison — puis trahit pour toujours.", f: function (me, op) { return op.indexOf("D") >= 0 ? "D" : "C"; } },
-  "Toujours trahir": { d: "Trahit à chaque tour.", f: function () { return "D"; } },
-  "Toujours coopérer": { d: "Coopère à chaque tour.", f: function () { return "C"; } },
-  "Aléatoire": { d: "Pile ou face.", f: function () { return Math.random() < .5 ? "C" : "D"; } }
+  "Tit for tat": { fr: "donnant-donnant", d: "Cooperates first, then copies your last move.", f: function (me, op) { return op.length ? op[op.length - 1] : "C"; } },
+  "Generous tit for tat": { fr: "donnant-donnant généreux", d: "Like tit for tat, but forgives one defection in three.", f: function (me, op) { if (!op.length) return "C"; var l = op[op.length - 1]; return l === "D" && Math.random() < 1 / 3 ? "C" : l; } },
+  "Grudger": { fr: "le rancunier", d: "Cooperates until your first defection — then defects for ever.", f: function (me, op) { return op.indexOf("D") >= 0 ? "D" : "C"; } },
+  "Always defect": { fr: "toujours trahir", d: "Defects every round.", f: function () { return "D"; } },
+  "Always cooperate": { fr: "toujours coopérer", d: "Cooperates every round.", f: function () { return "C"; } },
+  "Random": { fr: "au hasard", d: "Heads or tails.", f: function () { return Math.random() < .5 ? "C" : "D"; } }
 };
 var NAMES = Object.keys(S);
+function frName(n) { return '<i lang="fr">' + S[n].fr + "</i> " + L.sayBtn(S[n].fr, F); }
 
 var game = document.getElementById("game"), bot, my, their, sc;
 function newGame() {
@@ -88,12 +139,12 @@ function newGame() {
 function ico(x) { return x === "C" ? "&#129309;" : "&#9876;"; }
 function drawGame() {
   var done = my.length >= 10;
-  game.innerHTML = '<div class="quiz-top"><span>Tour ' + Math.min(my.length + 1, 10) + "/10</span><span>Vous " + sc[0] + " &middot; L'autre " + sc[1] + "</span></div>" +
-    '<div class="row">' + (done ? "" : '<button class="btn" data-m="C">&#129309; Coopérer</button><button class="btn ghost" data-m="D">&#9876; Trahir</button>') + "</div>" +
+  game.innerHTML = '<div class="quiz-top"><span>Round ' + Math.min(my.length + 1, 10) + "/10</span><span>You " + sc[0] + " &middot; Them " + sc[1] + "</span></div>" +
+    '<div class="row">' + (done ? "" : '<button class="btn" data-m="C">&#129309; Cooperate</button><button class="btn ghost" data-m="D">&#9876; Defect</button>') + "</div>" +
     '<div class="table-wrap" style="margin-top:10px"><table class="matrix"><tr><th></th>' + my.map(function (x, i) { return "<th>" + (i + 1) + "</th>"; }).join("") + "</tr>" +
-    "<tr><th>Vous</th>" + my.map(function (x) { return "<td>" + ico(x) + "</td>"; }).join("") + "</tr>" +
-    "<tr><th>L'autre</th>" + their.map(function (x) { return "<td>" + ico(x) + "</td>"; }).join("") + "</tr></table></div>" +
-    (done ? '<div class="feedback show"><b>Adversaire : ' + bot + ".</b> " + S[bot].d + "<br>" + lesson() + '</div><div class="quiz-actions"><button class="btn" id="again">Nouvel adversaire</button></div>' : "");
+    "<tr><th>You</th>" + my.map(function (x) { return "<td>" + ico(x) + "</td>"; }).join("") + "</tr>" +
+    "<tr><th>Them</th>" + their.map(function (x) { return "<td>" + ico(x) + "</td>"; }).join("") + "</tr></table></div>" +
+    (done ? '<div class="feedback show"><b>Opponent: ' + bot + "</b> (" + frName(bot) + "). " + S[bot].d + "<br>" + lesson() + '</div><div class="quiz-actions"><button class="btn" id="again">New opponent</button></div>' : "");
   game.querySelectorAll("[data-m]").forEach(function (b) {
     b.onclick = function () {
       var m = b.getAttribute("data-m"), t = S[bot].f(their, my), p = PAY[m + t];
@@ -103,10 +154,10 @@ function drawGame() {
   var a = document.getElementById("again"); if (a) a.onclick = newGame;
 }
 function lesson() {
-  if (bot === "Toujours trahir") return "Face à quelqu'un qui trahit toujours, coopérer ne fait que le nourrir. Protégez-vous — et au travail, escaladez ou limitez les échanges.";
-  if (bot === "Toujours coopérer") return "Vous pouviez l'exploiter — mais au travail, exploiter le collègue serviable détruit votre réputation auprès de tous ceux qui regardent.";
-  if (bot === "Rancunier") return "Une trahison et la relation est finie. Certains collègues et clients fonctionnent vraiment ainsi : la première trahison coûte très cher.";
-  return "Coopérer à chaque tour = 30 points chacun, plus que ce qu'une exploitation peut durablement rapporter. Votre score : " + sc[0] + ".";
+  if (bot === "Always defect") return "Against someone who always defects, cooperating only feeds them. Protect yourself — at work, escalate or limit the exchanges.";
+  if (bot === "Always cooperate") return "You could exploit them — but at work, exploiting the helpful colleague destroys your reputation with everyone watching.";
+  if (bot === "Grudger") return "One betrayal and the relationship is over. Some colleagues and clients really work like this: the first defection is very expensive.";
+  return "Cooperating every round = 30 points each, more than exploitation can earn for long. Your score: " + sc[0] + ".";
 }
 newGame();
 
@@ -131,29 +182,31 @@ document.getElementById("run").onclick = function () {
     if (i !== j) { tot[NAMES[j]] += r[1]; games[NAMES[j]]++; }
   }
   var rank = NAMES.map(function (n) { return [n, tot[n] / games[n] / 200]; }).sort(function (a, b) { return b[1] - a[1]; });
-  document.getElementById("tour").innerHTML = "<tr><th>#</th><th>Stratégie</th><th>Points moyens / tour</th><th>Comment elle joue</th></tr>" + rank.map(function (r, k) {
-    return "<tr><td>" + (k + 1) + "</td><td><b>" + r[0] + "</b></td><td>" + r[1].toFixed(2).replace(".", ",") + '</td><td class="small">' + S[r[0]].d + "</td></tr>";
+  document.getElementById("tour").innerHTML = "<tr><th>#</th><th>Strategy</th><th>In French</th><th>Average points / round</th><th>How it plays</th></tr>" + rank.map(function (r, k) {
+    return "<tr><td>" + (k + 1) + "</td><td><b>" + r[0] + "</b></td><td>" + frName(r[0]) + "</td><td>" + r[1].toFixed(2) + '</td><td class="small">' + S[r[0]].d + "</td></tr>";
   }).join("");
-  document.getElementById("tourNote").textContent = "Les résultats varient un peu à chaque lancement (coups aléatoires). Maximum en coopération totale : 3,00. Comparez donnant-donnant et donnant-donnant généreux à 0 % puis à 10 % de bruit.";
+  document.getElementById("tourNote").textContent = "Results vary a little each run (random moves). Maximum with full cooperation: 3.00. Compare tit for tat and generous tit for tat at 0% and then at 10% noise.";
 };
 document.getElementById("run").click();
 
+function frLine(t, en) { return '<span lang="fr"><b>' + L.esc(t) + "</b></span> " + L.sayBtn(t, F) + '<br><span class="small">&rarr; ' + en + "</span>"; }
 document.getElementById("games").innerHTML = [
-  ["Somme nulle ou somme positive", "À somme nulle, ce que je gagne, vous le perdez. La plupart des négociations au travail en ont seulement l'air. Cherchez des échanges sur ce que chacun valorise différemment.", "« Si tu peux attendre le 20 pour le rapport, j'ajoute le filtre que tu voulais. »"],
-  ["Le jeu de l'ultimatum", "Un joueur partage une somme, l'autre accepte ou les deux n'ont rien. La logique dit d'accepter tout ; en expérience, les offres sous 20–30 % sont souvent refusées. L'équité a une vraie valeur.", "Une offre jugée injuste est rejetée même quand l'accepter serait rationnel. Montrez pourquoi votre proposition est juste."],
-  ["Le jeu de la poule mouillée", "Deux voitures foncent l'une vers l'autre ; celui qui dévie perd la face. Si personne ne dévie : catastrophe.", "Dans une escalade, offrez à l'autre une sortie honorable — un « pont d'or » (Ury). Qu'il puisse accepter sans perdre la face."],
-  ["Les points focaux", "Thomas Schelling : sans pouvoir se parler, les gens choisissent l'option évidente (« midi, à la gare »).", "Dans une discussion floue, proposez un choix clair : « Mardi 10 h, salle B. » La première proposition concrète gagne souvent."],
-  ["Les signaux", "Les paroles ne coûtent rien ; un signal coûteux est crédible.", "Montrer le prototype que vous avez construit vaut mieux que dire « c'est facile »."],
-  ["La chasse au cerf (confiance)", "Chasser le cerf ensemble rapporte le plus, mais seulement si chacun s'engage ; le lièvre seul est sûr. L'échec vient du doute, pas de l'avidité.", "Rassurez tôt et souvent : « Je suis engagé, voici ma partie, déjà faite. »"],
-  ["S'engager publiquement", "Limiter ses propres options rend une promesse crédible.", "Un engagement inscrit au compte rendu a plus de chances d'être tenu — par vous et par eux."],
-  ["L'équilibre de Nash", "Une situation où personne ne gagne à changer seul de stratégie. Anecdote : la scène du bar dans <i>Un homme d'exception</i> ne montre pas un équilibre de Nash.", "Les mauvaises habitudes d'équipe sont souvent des équilibres : changez les incitations, pas seulement le discours."]
-].map(function (g) { return '<div class="card"><h3>' + g[0] + '</h3><p class="small">' + g[1] + '</p><p class="small"><b>Au travail :</b> ' + g[2] + "</p></div>"; }).join("");
+  ["Zero-sum or positive-sum", "la somme nulle", "In a zero-sum game, what I win, you lose. Most negotiations at work only look like that. Look for trades on things each side values differently.", "Si tu peux attendre le 20 pour le rapport, j'ajoute le filtre que tu voulais.", "If you can wait until the 20th for the report, I'll add the filter you wanted."],
+  ["The ultimatum game", "le jeu de l'ultimatum", "One player splits a sum, the other accepts or both get nothing. Logic says accept anything; in experiments, offers under 20–30% are often refused. Fairness has real value: an offer seen as unfair is rejected even when accepting would be rational. Show why your proposal is fair.", "Voilà comment j'arrive à ce chiffre.", "Here's how I get to this figure."],
+  ["The game of chicken", "la poule mouillée", "Two cars drive at each other; whoever swerves loses face. If nobody swerves: disaster. In an escalation, offer the other side an honourable way out — a “golden bridge” (Ury), so they can say yes without losing face.", "On pourrait présenter ça comme une phase pilote ?", "Could we present this as a pilot phase?"],
+  ["Focal points", "un point focal", "Thomas Schelling: when people can't talk to each other, they pick the obvious option (“noon, at the station”). In a vague discussion, propose one clear choice. The first concrete proposal often wins.", "Je propose mardi 10 h, salle B.", "I suggest Tuesday 10 am, room B."],
+  ["Signals", "un signal coûteux", "Talk is cheap; a costly signal is credible. Showing the prototype you built is worth more than saying “it's easy”.", "J'ai fait une maquette, je vous la montre ?", "I've built a mock-up — shall I show you?"],
+  ["The stag hunt (trust)", "la chasse au cerf", "Hunting the stag together pays most, but only if everyone commits; a hare alone is safe. Failure comes from doubt, not greed. Reassure early and often.", "Je suis à fond dessus, voici ma partie, déjà faite.", "I'm fully on it — here's my part, already done."],
+  ["Public commitment", "s'engager publiquement", "Limiting your own options makes a promise credible. A commitment written in the minutes is more likely to be kept — by you and by them.", "Je le note dans le compte rendu.", "I'll put it in the minutes."],
+  ["Nash equilibrium", "l'équilibre de Nash", "A situation where nobody gains by changing strategy alone. Trivia: the bar scene in <i>A Beautiful Mind</i> does not show a Nash equilibrium. Bad team habits are often equilibria: change the incentives, not just the speech.", "Si on veut que ça change, il faut changer les règles du jeu.", "If we want this to change, we have to change the rules of the game."]
+].map(function (g) { return '<div class="card"><h3>' + g[0] + '</h3><p class="small"><i lang="fr">' + g[1] + "</i> " + L.sayBtn(g[1], F) + '</p><p class="small">' + g[2] + '</p><p class="small"><b>Say it at work:</b> ' + frLine(g[3], g[4]) + "</p></div>"; }).join("");
 
 document.getElementById("glo").innerHTML = "<tr><th>Français</th><th>English</th></tr>" + [
   ["la théorie des jeux", "game theory"], ["le dilemme du prisonnier", "the prisoner's dilemma"], ["donnant-donnant", "tit for tat"], ["trahir", "to defect, betray"],
-  ["rancunier", "grudge-holding"], ["une somme nulle", "zero-sum"], ["perdre la face", "to lose face"], ["une sortie honorable", "a face-saving exit"],
-  ["l'équilibre de Nash", "Nash equilibrium"], ["la poule mouillée", "chicken (game) / a wimp"]
-].map(function (g) { return "<tr><td><b>" + g[0] + "</b> " + L.sayBtn(g[0], F) + "</td><td>" + g[1] + "</td></tr>"; }).join("");
+  ["coopérer", "to cooperate"], ["rancunier", "grudge-holding"], ["une somme nulle", "zero-sum"], ["perdre la face", "to lose face"], ["une sortie honorable", "a face-saving exit"],
+  ["l'équilibre de Nash", "Nash equilibrium"], ["la poule mouillée", "chicken (game) / a wimp"], ["tenir parole", "to keep your word"], ["un malentendu", "a misunderstanding"],
+  ["le compte rendu", "the minutes (of a meeting)"], ["trancher", "to make the final call"], ["se tutoyer", "to call each other “tu”"]
+].map(function (g) { return '<tr><td lang="fr"><b>' + g[0] + "</b> " + L.sayBtn(g[0], F) + "</td><td>" + g[1] + "</td></tr>"; }).join("");
 </script>
 </body>
 </html>

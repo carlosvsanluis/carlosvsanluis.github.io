@@ -1,6 +1,9 @@
 /* Shared style for the Communication learning pages (Français + English).
    Look: warm paper, deep navy ink, one bold accent per language, sticker-like cards with a hard shadow. */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Onest:wght@400;500;600;700&display=swap");
+/* Fonts are self-hosted (SIL Open Font License, see assets/fonts/LICENSE-*.txt): no request to Google, no visitor IP shared. */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/fraunces-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("fonts/fraunces-latin-wght-italic.woff2") format("woff2"); }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/onest-latin-wght-normal.woff2") format("woff2"); }
 
 :root {
   --bg: #f3efe4;
@@ -58,24 +61,52 @@ h3 { font-size: 1.08rem; margin: 1.2em 0 .4em; }
 .small { font-size: .9rem; color: var(--muted); }
 ::selection { background: var(--sun); color: #1f2f54; }
 
-/* Top navigation */
+/* Top navigation: a two-row bar. Row 1 = home buttons + settings, row 2 = lessons of the current language. */
 nav.top {
-  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-  padding: 10px 12px; margin: 0 0 22px; background: var(--surface); border: 2px solid var(--ink);
-  border-radius: 999px; box-shadow: var(--shadow-sm); position: sticky; top: 10px; z-index: 30;
+  margin: 0 0 22px; background: var(--surface); border: 2px solid var(--ink); border-radius: 12px;
+  box-shadow: var(--shadow-sm); position: sticky; top: 8px; z-index: 30; overflow: hidden;
+}
+nav.top .nav-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; }
+nav.top .nav-lessons {
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 10px; border-top: 2px solid var(--ink); background: var(--surface-2);
 }
 nav.top a {
-  text-decoration: none; padding: 4px 11px; border-radius: 999px; font-size: .88rem; font-weight: 500;
-  color: var(--text); transition: background .2s, transform .2s var(--ease);
+  text-decoration: none; padding: 5px 11px; border-radius: 8px; font-size: .88rem; font-weight: 500; line-height: 1.3;
+  color: var(--text); white-space: nowrap; transition: background .2s, transform .2s var(--ease);
 }
 nav.top a:hover { background: var(--surface-2); transform: translateY(-1px); }
+nav.top .nav-lessons a:hover { background: var(--surface); }
 nav.top a.here { background: var(--accent); color: var(--on-accent); }
+nav.top a.home-btn {
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0; font-size: 1.7rem; line-height: 1;
+  border: 2px solid var(--ink); border-radius: 10px; background: var(--sun); box-shadow: var(--shadow-sm);
+}
+nav.top a.home-btn:hover { background: var(--sun); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+nav.top a.home-btn.here { background: var(--sun); color: inherit; }
+nav.top a.lang-home { font-weight: 700; border: 1.5px solid var(--ink); padding: 6px 12px; }
 nav.top .spacer { flex: 1; }
 .voicebar { display: flex; gap: 8px; align-items: center; font-size: .82rem; color: var(--muted); flex-wrap: wrap; }
 .voicebar select { max-width: 200px; }
+.theme-btn {
+  flex: none; width: 40px; height: 40px; display: grid; place-items: center; font-size: 1.15rem; cursor: pointer;
+  border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm);
+}
+.theme-btn:hover { background: var(--surface-2); }
 select, input[type=text], button { font: inherit; color: inherit; }
-select { border: 1.5px solid var(--ink); border-radius: 999px; background: var(--surface); padding: 3px 8px; }
-@media (max-width: 760px) { nav.top { border-radius: 18px; position: static; } }
+select { border: 1.5px solid var(--ink); border-radius: 8px; background: var(--surface); padding: 3px 8px; }
+@media (max-width: 760px) {
+  nav.top { position: static; }
+  nav.top .spacer { display: none; }
+  nav.top .theme-btn { margin-left: auto; }
+  nav.top .voicebar { order: 5; flex-basis: 100%; }
+  nav.top .voicebar select { max-width: none; flex: 1; min-width: 0; }
+  nav.top .nav-lessons { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  nav.top a.lang-home { padding: 6px 9px; }
+}
+
+/* Culture boxes on the French communication pages */
+.tip.culture { background: var(--surface); border-left: 8px solid var(--accent-2); }
+.tip.culture::before { content: "🌍"; }
 
 /* Cards and grids */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
@@ -360,3 +391,4 @@ html.js .reveal.in { opacity: 1; transform: none; }
   @view-transition { navigation: none; }
 }
 :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+.muted { color: var(--muted); }
