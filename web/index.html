@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WorldElectricBrand · AI Summary</title>
+<meta name="description" content="Power BI AI Summary Template: a data story for a fictional electronics web shop (WorldElectricBrand). All figures are fictional.">
+<style>
+:root{
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9; --ink:#0e1726; --ink-2:#44546a; --line:#dfe7f1;
+  --blue:#0078d4; --deep:#004275; --navy:#2a446f; --navy-h:#263e65; --violet:#8661c5; --soft:#e6f2fb;
+  --good:#1b8a5a; --warn:#b87407; --bad:#c2410c;
+  --grad:linear-gradient(90deg,#0778d4 0%,#8661c5 100%);
+  --c0:#0078d4; --c1:#2a446f; --c2:#8661c5; --c3:#0f9d8a; --c4:#e3a21a; --c5:#7fb8ea;
+  --shadow:0 1.6px 3.6px rgba(0,0,0,.1),0 .3px .9px rgba(0,0,0,.08);
+  --shadow-lg:0 6.4px 14.4px rgba(0,0,0,.12),0 1.2px 3.6px rgba(0,0,0,.1);
+  --font:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:Consolas,"Cascadia Mono","Courier New",monospace;
+  --ease:cubic-bezier(.1,.9,.2,1);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1320; --surface:#13203a; --surface-2:#0f1a2e; --ink:#eef3f9; --ink-2:#a9b8cb; --line:#24344f;
+  --blue:#4ba3f2; --deep:#8dc8e8; --navy:#4ba3f2; --navy-h:#7cb7f0; --violet:#b39ddb; --soft:#17304f;
+  --good:#5fd3a0; --warn:#f0c46a; --bad:#f28b5b;
+  --c0:#4ba3f2; --c1:#8dc8e8; --c2:#b39ddb; --c3:#3fc7b0; --c4:#f0c46a; --c5:#2f6fb0;
+  --shadow:0 1.6px 3.6px rgba(0,0,0,.4); --shadow-lg:0 6.4px 14.4px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+html[data-lang="en"] .fr, html[data-lang="fr"] .en{display:none!important}
+h1,h2,h3,h4{margin:0;line-height:1.15;text-wrap:balance;letter-spacing:-.015em}
+button{font:inherit;color:inherit}
+a{color:var(--blue)}
+.num{font-variant-numeric:tabular-nums}
+
+/* S1 control bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:10px;height:56px;padding:0 14px;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);min-width:0}
+.logo{flex:none;width:28px;height:28px;border-radius:8px;background:var(--grad);display:grid;place-items:center;color:#fff;font:800 12px var(--font)}
+.brand b{font-size:14px;white-space:nowrap}
+.brand small{display:block;font-size:11px;color:var(--ink-2);white-space:nowrap}
+.chip-btn{border:1px solid var(--line);background:var(--surface);border-radius:200px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip-btn:hover{background:var(--soft)}
+.chlabel{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.spacer{flex:1}
+.ctrls{display:flex;gap:4px;align-items:center}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;font-size:13px}
+.icon-btn:hover{background:var(--soft)}
+.icon-btn.play{background:var(--navy);border-color:var(--navy);color:#fff}
+.fake{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:200px;background:#fff4ce;color:#7a4f00;border:1px solid #f2c661;white-space:nowrap}
+:root[data-theme="dark"] .fake{background:#3a2c0c;color:#f0c46a;border-color:#6b5216}
+@media (max-width:820px){.chlabel,.brand small,.hide-sm{display:none}}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* S11 progress + dots */
+.progress{position:fixed;top:56px;left:0;height:3px;width:0;background:var(--grad);z-index:41;transition:width .2s linear}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:9px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:2px solid var(--ink-2);background:transparent;cursor:pointer;opacity:.55;transition:all .2s}
+.dots button.on{background:var(--blue);border-color:var(--blue);opacity:1;transform:scale(1.25)}
+@media (max-width:820px){.dots{display:none}}
+
+/* chapters */
+.ch{min-height:100vh;padding:92px 16px 72px;scroll-snap-align:start;display:flex;align-items:center}
+.ch:nth-child(even){background:var(--surface-2)}
+.wrap{width:100%;max-width:1180px;margin:0 auto;display:grid;gap:22px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+.ch h2{font-size:clamp(26px,3.6vw,40px);font-weight:650}
+.lead{color:var(--ink-2);max-width:72ch;margin:0;font-size:17px}
+.ai{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);max-width:860px}
+.ai .tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:200px;background:var(--grad);color:#fff}
+.ai p{margin:0;font-size:14.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card h3{font-size:16px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.grid2.even{grid-template-columns:1fr 1fr}
+@media (max-width:900px){.grid2,.grid2.even{grid-template-columns:1fr}}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+svg text{fill:var(--ink-2);font-family:var(--font)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.scroll-x{overflow-x:auto}
+
+/* S2 cover */
+.cover .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:32px}
+@media (max-width:900px){.cover .wrap{grid-template-columns:1fr}}
+.cover h1{font-size:clamp(34px,5.6vw,64px);font-weight:700;letter-spacing:-.03em}
+.cover h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.kpi b{display:block;font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--ink-2)}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cats span{font-size:12.5px;padding:4px 10px;border-radius:200px;background:var(--surface);border:1px solid var(--line)}
+.cats span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.globe{width:100%;max-width:520px;aspect-ratio:1;justify-self:center}
+.hint{font-size:13px;color:var(--ink-2)}
+.hint kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--surface)}
+
+/* S4 pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media (max-width:980px){.pipe{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pipe{grid-template-columns:1fr}}
+.pnode{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.pnode .n{font:700 12px var(--mono);color:var(--blue)}
+.pnode h4{font-size:15px;margin:6px 0 4px}
+.pnode p{margin:0;font-size:13px;color:var(--ink-2)}
+.pnode b{display:block;font-size:22px;margin-top:8px;font-variant-numeric:tabular-nums}
+.pnode .ico{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--blue)}
+.pnode .ico svg{width:18px;height:18px}
+
+/* S6 map */
+.mapbox{position:relative}
+.mapbox img{display:block;width:100%;height:auto;opacity:.9}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.bub{fill:var(--blue);fill-opacity:.55;stroke:var(--surface);stroke-width:1;cursor:pointer;transition:fill-opacity .15s}
+.bub:hover,.bub.sel{fill:var(--violet);fill-opacity:.85}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:200px;padding:3px;background:var(--surface)}
+.seg button{border:0;background:none;border-radius:200px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.seg button.on{background:var(--navy);color:#fff}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.rank li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.rank li:hover,.rank li.sel{background:var(--soft)}
+.rank li i{font-style:normal;color:var(--ink-2);font:600 12px var(--mono);align-self:center}
+.detail{margin-top:10px;padding:12px;border-radius:12px;background:var(--surface-2);font-size:13.5px}
+.detail b{font-size:15px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-top:6px}
+
+/* S7 bars */
+.bars{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 56px 56px;gap:10px;align-items:center;font-size:13.5px}
+.brow .track{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.brow .fill{height:100%;border-radius:6px;background:var(--grad);transform-origin:left;transition:transform .9s var(--ease)}
+.brow .p{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.brow.head{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+@media (max-width:560px){.brow{grid-template-columns:110px 1fr 46px 46px;font-size:12.5px}}
+
+/* S5 card grid */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.cgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.cgrid{grid-template-columns:1fr}}
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);transition:transform .2s var(--ease),box-shadow .2s}
+.ccard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.ccard .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ccard h4{font-size:15px}
+.ccard .big{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.ccard .sw{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+.ccard ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px;font-size:13px;color:var(--ink-2)}
+.ccard ul li{display:flex;justify-content:space-between;gap:8px}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:200px;background:var(--soft);color:var(--deep)}
+
+/* S8 replay */
+.replay{display:grid;grid-template-columns:260px 320px 1fr;gap:16px;align-items:start}
+@media (max-width:980px){.replay{grid-template-columns:1fr}}
+.convs{display:grid;gap:8px}
+.convs button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:13.5px}
+.convs button.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.convs small{display:block;color:var(--ink-2);font-size:12px}
+.phone{width:100%;max-width:320px;justify-self:center;border-radius:34px;border:10px solid var(--ink);background:var(--surface);height:520px;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg)}
+.phone-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:center;font-size:13px}
+.phone-head .logo{width:24px;height:24px;font-size:10px}
+.phone-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
+.msg{max-width:84%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.45;animation:pop .3s var(--ease)}
+.msg.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.cust{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.msg .offer{display:block;margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--soft);color:var(--deep);font-weight:600;font-size:12.5px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.phone-ctrl{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);justify-content:center}
+
+/* S9 fixes */
+.fixes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.fixes{grid-template-columns:1fr}}
+.fix{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:grid;gap:6px;align-content:start}
+.fix .big{font-size:34px;font-weight:700;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+.fix h4{font-size:15.5px}
+.fix p{margin:0;font-size:13.5px;color:var(--ink-2)}
+
+/* S10 timeline */
+.tline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
+@media (max-width:820px){.tline{grid-template-columns:1fr}}
+.tstep{border-top:3px solid var(--blue);padding-top:10px}
+.tstep b{display:block;font-size:14px}
+.tstep span{font-size:13px;color:var(--ink-2)}
+
+/* S12 assistant */
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;border:0;border-radius:200px;padding:12px 18px;background:var(--navy);color:#fff;font-weight:600;box-shadow:var(--shadow-lg);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.fab:hover{background:var(--navy-h)}
+.asst{position:fixed;right:18px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:46;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden}
+.asst[hidden]{display:none}
+.a-head{padding:12px 14px;background:var(--grad);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.a-head small{display:block;opacity:.85;font-size:12px}
+.a-head button{border:0;background:rgba(255,255,255,.2);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer}
+.a-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
+.a-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.a-chips button{border:1px solid var(--line);background:var(--soft);color:var(--deep);border-radius:200px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+
+/* menu overlay */
+.menu{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:80px 16px 24px;overflow-y:auto}
+.menu[hidden]{display:none}
+.menu .wrap{max-width:980px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:720px){.mgrid{grid-template-columns:1fr}}
+.mgrid button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;cursor:pointer}
+.mgrid button:hover{border-color:var(--blue)}
+.mgrid i{font:700 12px var(--mono);color:var(--blue);font-style:normal}
+.mgrid b{display:block;margin:4px 0 2px}
+.mgrid span{font-size:13px;color:var(--ink-2)}
+
+.scrollcue{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;font-size:12px;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;transition:opacity .3s}
+.scrollcue .mouse{width:20px;height:32px;border:2px solid var(--ink-2);border-radius:12px;position:relative}
+.scrollcue .mouse::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:6px;margin-left:-2px;border-radius:2px;background:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){
+  .scrollcue .mouse::after{animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(10px);opacity:0}}
+  .ch .wrap > *{animation:rise .7s var(--ease) both}
+  .ch .wrap > *:nth-child(2){animation-delay:.05s}.ch .wrap > *:nth-child(3){animation-delay:.1s}.ch .wrap > *:nth-child(n+4){animation-delay:.15s}
+  @keyframes rise{from{opacity:.001;transform:translateY(14px)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#c0" aria-label="WorldElectricBrand"><span class="logo">WEB</span><span><b>WorldElectricBrand</b><small>AI Summary · 2026</small></span></a>
+  <button class="chip-btn" id="menuBtn" aria-haspopup="true" aria-controls="menu">☰ <span class="en">Menu</span><span class="fr">Menu</span></button>
+  <span class="chlabel" id="chLabel"></span>
+  <span class="spacer"></span>
+  <span class="fake hide-sm"><span class="en">Fictional data</span><span class="fr">Données fictives</span></span>
+  <div class="ctrls">
+    <button class="icon-btn" id="prevBtn" aria-label="Previous chapter / Chapitre précédent">‹</button>
+    <button class="icon-btn play" id="playBtn" aria-label="Play the story / Lire l'histoire">▶</button>
+    <button class="icon-btn" id="nextBtn" aria-label="Next chapter / Chapitre suivant">›</button>
+    <button class="chip-btn" id="langBtn" aria-label="Switch language">EN</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+    <a class="chip-btn hide-sm" href="../index.html#webstory" style="text-decoration:none;color:inherit">Portfolio</a>
+  </div>
+</header>
+<div class="progress" id="progress"></div>
+<nav class="dots" id="dots" aria-label="Chapters"></nav>
+<nav class="menu" id="menu" aria-label="Chapters" hidden><div class="wrap"><div class="kicker"><span class="en">Contents</span><span class="fr">Sommaire</span></div><h2><span class="en">The story in 11 chapters</span><span class="fr">L'histoire en 11 chapitres</span></h2><div class="mgrid" id="mgrid"></div></div></nav>
+<main id="deck"></main>
+<div class="scrollcue" id="cue" aria-hidden="true"><span class="mouse"></span><span class="en">Scroll</span><span class="fr">Défiler</span></div>
+
+<button class="fab" id="fab" aria-controls="asst" aria-expanded="false">✦ <span class="en">Ask the report</span><span class="fr">Interroger le rapport</span></button>
+<section class="asst" id="asst" role="dialog" aria-label="Report assistant" hidden>
+  <div class="a-head"><div><b><span class="en">Report assistant</span><span class="fr">Assistant du rapport</span></b><small><span class="en">Answers from this report's (fictional) data</span><span class="fr">Réponses tirées des données (fictives) du rapport</span></small></div><button id="asstClose" aria-label="Close / Fermer">×</button></div>
+  <div class="a-body" id="aBody" aria-live="polite"></div>
+  <div class="a-chips" id="aChips"></div>
+</section>
+
+<script src="data.js"></script>
+<script src="land.js"></script>
+<script>
+(function(){
+'use strict';
+var D=window.WEB_DATA, root=document.documentElement;
+var CATS=D.categories.map(function(c){return c.en;});
+var CCOL=['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+function lang(){return root.getAttribute('data-lang')==='en'?'en':'fr';}
+function L(fr,en){return lang()==='en'?en:fr;}
+function nf(n,d){return new Intl.NumberFormat(lang()==='en'?'en-GB':'fr-FR',{maximumFractionDigits:d||0}).format(n);}
+function pct(x,d){return nf(x*100,d==null?1:d)+(lang()==='en'?'%':' %');}
+function eur(n){ if(n>=1e6) return L(nf(n/1e6,1)+' M€','€'+nf(n/1e6,1)+'M'); if(n>=1e4) return L(nf(n/1e3,0)+' k€','€'+nf(n/1e3,0)+'k'); return L(nf(n)+' €','€'+nf(n)); }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cname(c){return lang()==='en'?c.en:c.fr;}
+function catName(en){var c=D.categories.find(function(x){return x.en===en;});return c?L(c.fr,c.en):en;}
+var K=D.kpi;
+var monthsFR=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'], monthsEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function mon(iso){var m=+iso.slice(5,7)-1;return L(monthsFR[m],monthsEN[m]);}
+
+/* ---------------------------------------------------------------- chapters */
+var CH=[
+ {id:'cover', fr:'Couverture', en:'Cover', dfr:'La promesse et les chiffres clés', den:'The promise and key figures'},
+ {id:'journey', fr:'Le parcours des données', en:'The data journey', dfr:'Du site au résumé IA', den:'From website to AI summary'},
+ {id:'world', fr:'Autour du monde', en:'Around the world', dfr:'26 pays, carte interactive', den:'26 countries, interactive map'},
+ {id:'time', fr:'Au fil de l\'année', en:'Over the year', dfr:'Saisons, soldes, heures du chat', den:'Seasons, sales, chat hours'},
+ {id:'ask', fr:'Ce que demandent les clients', en:'What customers ask', dfr:'Les sujets du chat', den:'Chat topics'},
+ {id:'funnel', fr:'Du chat à l\'achat', en:'From chat to purchase', dfr:'Entonnoir et canaux', den:'Funnel and channels'},
+ {id:'sales', fr:'Remises et alertes promo', en:'Discounts and sale alerts', dfr:'Ce qui fait vendre', den:'What drives sales'},
+ {id:'products', fr:'Les produits', en:'The products', dfr:'Six catégories', den:'Six categories'},
+ {id:'replay', fr:'Conversations rejouées', en:'Conversations replayed', dfr:'Trois chats fictifs', den:'Three fictional chats'},
+ {id:'fixes', fr:'Six actions', en:'Six actions', dfr:'Par ordre d\'impact', den:'In order of impact'},
+ {id:'how', fr:'Comment c\'est construit', en:'How it is built', dfr:'Méthode, précautions, sources', den:'Method, caveats, sources'}
+];
+function kicker(i){return '<div class="kicker">'+L('Chapitre ','Chapter ')+i+' · '+esc(L(CH[i].fr,CH[i].en))+'</div>';}
+function ai(text){return '<div class="ai"><span class="tag">'+L('Résumé IA','AI summary')+'</span><p>'+text+'</p></div>';}
+
+var ICON={
+ web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>',
+ crm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
+ bi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M10 20V4M15 20v-8M20 20v-5"/></svg>',
+ ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>'
+};
+
+function render(){
+  var deck=document.getElementById('deck'), html='';
+  var top=D.countries.slice().sort(function(a,b){return b.revenue-a.revenue;});
+  var catSorted=D.categories.slice().sort(function(a,b){return b.revenue-a.revenue;});
+  var chatShare=D.channels.find(function(c){return c.key==='chat';});
+  var alertShare=D.channels.find(function(c){return c.key==='sale alert';});
+  var bf=D.sales.find(function(s){return s.code==='BLACK30';});
+
+  // 0 cover
+  html+='<section class="ch cover" id="c0"><div class="wrap"><div style="display:grid;gap:18px">'
+    +'<div class="kicker">'+L('Power BI AI Summary Template · Démo','Power BI AI Summary Template · Demo')+'</div>'
+    +'<h1>'+L('Ce que <em>'+nf(K.chats)+' conversations</em> disent de nos clients','What <em>'+nf(K.chats)+' conversations</em> tell us about our customers')+'</h1>'
+    +'<p class="lead">'+L('WorldElectricBrand est une boutique en ligne d\'électronique <b>fictive</b>. Ce rapport raconte une année de ventes, de visites et de chats, du '+mon(D.period[0])+' 2025 au '+mon(D.period[1])+' 2026, avec un résumé IA par chapitre.','WorldElectricBrand is a <b>fictional</b> electronics web shop. This report tells one year of sales, visits and chats, from '+mon(D.period[0])+' 2025 to '+mon(D.period[1])+' 2026, with an AI summary in every chapter.')+'</p>'
+    +'<div class="kpis"><div class="kpi"><b class="num">'+nf(K.visits/1e6,2)+L(' M',' M')+'</b><span>'+L('visites','visits')+'</span></div><div class="kpi"><b>'+eur(K.revenue)+'</b><span>'+L('de ventes','in sales')+'</span></div><div class="kpi"><b class="num">'+nf(K.orders)+'</b><span>'+L('commandes','orders')+'</span></div><div class="kpi"><b class="num">'+K.countries+'</b><span>'+L('pays','countries')+'</span></div></div>'
+    +'<div class="cats">'+D.categories.map(function(c,i){return '<span><i style="background:'+CCOL[i]+'"></i>'+esc(L(c.fr,c.en))+'</span>';}).join('')+'</div>'
+    +'<p class="hint">'+L('Faites défiler, ou appuyez sur <kbd>Espace</kbd> pour lancer l\'histoire. <kbd>M</kbd> ouvre le sommaire.','Scroll, or press <kbd>Space</kbd> to play the story. <kbd>M</kbd> opens the contents.')+'</p>'
+    +'</div><canvas class="globe" id="globe" width="560" height="560" aria-label="'+L('Globe des pays clients','Globe of customer countries')+'"></canvas></div></section>';
+
+  // 1 journey
+  var steps=[
+    ['web',L('Site web','Website'),L('Visites par pays et par jour','Visits by country and day'),nf(K.visits)],
+    ['chat',L('Chatbot','Chatbot'),L('Infos, remises, alertes promo','Info, discounts, sale alerts'),nf(K.chats)],
+    ['crm',L('CRM · Dataverse','CRM · Dataverse'),L('Commandes, clients, abonnements','Orders, customers, subscriptions'),nf(K.orders)],
+    ['bi',L('Power BI','Power BI'),L('Modèle en étoile, 7 tables','Star schema, 7 tables'),'7'],
+    ['ai',L('Résumé IA','AI summary'),L('Une conclusion par chapitre','One conclusion per chapter'),'11']
+  ];
+  html+='<section class="ch" id="c1"><div class="wrap">'+kicker(1)
+    +'<h2>'+L('Du site web au résumé IA, en cinq étapes','From website to AI summary, in five steps')+'</h2>'
+    +'<p class="lead">'+L('Chaque visite, chaque chat et chaque commande arrive dans un modèle Power BI. Une IA lit ensuite les indicateurs et rédige la conclusion de chaque chapitre.','Every visit, chat and order lands in a Power BI model. An AI then reads the measures and writes each chapter\'s conclusion.')+'</p>'
+    +'<div class="pipe">'+steps.map(function(s,i){return '<div class="pnode"><span class="ico">'+ICON[s[0]]+'</span><div class="n">0'+(i+1)+'</div><h4>'+s[1]+'</h4><p>'+s[2]+'</p><b>'+s[3]+'</b></div>';}).join('')+'</div>'
+    +ai(L('Le chat touche '+pct(K.chats/K.visits)+' des visiteurs, mais ses clients achètent '+nf(K.chatConv/K.webConv,0)+' fois plus souvent que la moyenne du site.','The chat reaches '+pct(K.chats/K.visits)+' of visitors, but those customers buy '+nf(K.chatConv/K.webConv,0)+' times more often than the site average.'))
+    +'</div></section>';
+
+  // 2 world
+  html+='<section class="ch" id="c2"><div class="wrap">'+kicker(2)
+    +'<h2>'+L('Des clients dans '+K.countries+' pays, l\'Europe et les États-Unis en tête','Customers in '+K.countries+' countries, led by Europe and the United States')+'</h2>'
+    +'<p class="lead">'+L('Cliquez sur un pays (bulle ou classement) pour voir son détail. Changez d\'indicateur avec les boutons.','Click a country (bubble or ranking) to see its detail. Switch the measure with the buttons.')+'</p>'
+    +'<div class="grid2"><div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h3 style="margin:0">'+L('Carte','Map')+'</h3><div class="seg" id="metricSeg"></div></div><div class="mapbox"><img src="../img/world-dots.png" alt="" width="2000" height="756"><svg viewBox="0 0 1000 378" id="worldSvg" role="img" aria-label="'+L('Carte des pays clients','Map of customer countries')+'"></svg></div></div>'
+    +'<div class="card"><h3>'+L('Top 10','Top 10')+'</h3><ol class="rank" id="rank"></ol><div class="detail" id="cdetail"></div></div></div>'
+    +ai(L(cname(top[0])+', '+cname(top[1])+' et '+cname(top[2])+' font '+pct((top[0].revenue+top[1].revenue+top[2].revenue)/K.revenue,0)+' des ventes. L\'Asie-Pacifique pèse déjà '+pct(D.countries.filter(function(c){return c.region==='Asia'||c.region==='Oceania';}).reduce(function(s,c){return s+c.revenue;},0)/K.revenue,0)+'.',
+          cname(top[0])+', '+cname(top[1])+' and '+cname(top[2])+' make up '+pct((top[0].revenue+top[1].revenue+top[2].revenue)/K.revenue,0)+' of sales. Asia-Pacific already accounts for '+pct(D.countries.filter(function(c){return c.region==='Asia'||c.region==='Oceania';}).reduce(function(s,c){return s+c.revenue;},0)/K.revenue,0)+'.'))
+    +'</div></section>';
+
+  // 3 time
+  html+='<section class="ch" id="c3"><div class="wrap">'+kicker(3)
+    +'<h2>'+L('Les soldes font les pics, et le Black Friday écrase tout','Sales events make the peaks, and Black Friday tops them all')+'</h2>'
+    +'<p class="lead">'+L('Ventes par semaine et par catégorie. Les bandes signalent les périodes de promotion.','Sales per week by category. Bands mark the sale periods.')+'</p>'
+    +'<div class="card scroll-x">'+areaChart()+'<div class="legend">'+D.categories.map(function(c,i){return '<span><i style="background:'+CCOL[i]+'"></i>'+esc(L(c.fr,c.en))+'</span>';}).join('')+'</div></div>'
+    +'<div class="card scroll-x"><h3>'+L('Quand les clients écrivent au chat','When customers use the chat')+'</h3>'+heatmap()+'</div>'
+    +ai(L('La semaine du Black Friday rapporte '+eur(bf.revenue)+'. Les vélos électriques culminent au printemps et en été, les ordinateurs à la rentrée, et le chat est le plus sollicité en début d\'après-midi.','Black Friday week brings in '+eur(bf.revenue)+'. E-bikes peak in spring and summer, laptops at back-to-school, and the chat is busiest in the early afternoon.'))
+    +'</div></section>';
+
+  // 4 ask
+  var tp=D.topics.slice().sort(function(a,b){return b.n-a.n;});
+  var maxN=tp[0].n;
+  html+='<section class="ch" id="c4"><div class="wrap">'+kicker(4)
+    +'<h2>'+L('Les clients demandent d\'abord des infos produit','Customers ask for product info first')+'</h2>'
+    +'<p class="lead">'+L('Chaque chat a un sujet. La barre montre le volume ; à droite, la part de réponses du bot et la part d\'achats sous 7 jours.','Each chat has a topic. The bar shows volume; on the right, the share the bot answered and the share that bought within 7 days.')+'</p>'
+    +'<div class="card"><div class="bars"><div class="brow head"><span>'+L('Sujet','Topic')+'</span><span>'+L('Chats','Chats')+'</span><span class="p">'+L('Rép.','Ans.')+'</span><span class="p">'+L('Achat','Buy')+'</span></div>'
+    +tp.map(function(t){return '<div class="brow"><span>'+esc(L(t.fr,t.en))+' <span class="muted num">'+nf(t.n)+'</span></span><span class="track"><span class="fill" style="display:block;transform:scaleX('+(t.n/maxN)+')"></span></span><span class="p">'+pct(t.answered,0)+'</span><span class="p">'+pct(t.buy,0)+'</span></div>';}).join('')+'</div></div>'
+    +ai((function(){var b=D.topics.slice().sort(function(a,c){return c.buy-a.buy;});return L('Les chats « '+b[0].fr+' » convertissent le mieux ('+pct(b[0].buy,0)+'), suivis des « '+b[1].fr+' » ('+pct(b[1].buy,0)+'). Le financement est plus rare : il concerne les vélos et voitures électriques.','“'+b[0].en+'” chats convert best ('+pct(b[0].buy,0)+'), followed by “'+b[1].en+'” ('+pct(b[1].buy,0)+'). Financing is rarer: it concerns e-bikes and electric cars.');})())
+    +'</div></section>';
+
+  // 5 funnel
+  var f=D.funnel, fmax=f[1].n;
+  html+='<section class="ch" id="c5"><div class="wrap">'+kicker(5)
+    +'<h2>'+L('Un chat sur six se termine par un achat','One chat in six ends with a purchase')+'</h2>'
+    +'<p class="lead">'+L('L\'entonnoir part des chats ouverts (les visites sont indiquées pour comparaison). À droite, la part des ventes par canal.','The funnel starts from chats opened (visits are shown for comparison). On the right, the share of sales by channel.')+'</p>'
+    +'<div class="grid2"><div class="card"><h3>'+L('Entonnoir du chat','Chat funnel')+'</h3><p class="small muted" style="margin:0 0 10px">'+L('Visites du site : ','Website visits: ')+'<b class="num">'+nf(f[0].n)+'</b></p>'
+    +f.slice(1).map(function(s,i){var w=s.n/fmax;return '<div style="margin:0 0 8px"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>'+esc(L(s.fr,s.en))+'</span><b class="num">'+nf(s.n)+' <span class="muted" style="font-weight:400">'+pct(s.n/fmax,0)+'</span></b></div><div style="height:26px;border-radius:8px;background:var(--surface-2);overflow:hidden;margin-top:3px"><div style="height:100%;width:'+(w*100)+'%;background:'+CCOL[i]+';border-radius:8px"></div></div></div>';}).join('')
+    +'</div><div class="card"><h3>'+L('Ventes par canal','Sales by channel')+'</h3>'+channelBars()
+    +'<p class="small muted" style="margin-top:14px">'+L('Taux d\'achat après un chat avec remise : ','Purchase rate after a chat with a discount: ')+'<b>'+pct(K.discBuy)+'</b><br>'+L('Sans remise : ','Without a discount: ')+'<b>'+pct(K.noDiscBuy)+'</b></p>'+dumbbell()+'</div></div>'
+    +ai(L('Le chat apporte '+pct(chatShare.revenue/K.revenue,0)+' des ventes et les alertes promo '+pct(alertShare.revenue/K.revenue,0)+'. Une remise proposée dans le chat fait passer le taux d\'achat de '+pct(K.noDiscBuy,0)+' à '+pct(K.discBuy,0)+'.','The chat brings '+pct(chatShare.revenue/K.revenue,0)+' of sales and sale alerts '+pct(alertShare.revenue/K.revenue,0)+'. A discount offered in the chat lifts the purchase rate from '+pct(K.noDiscBuy,0)+' to '+pct(K.discBuy,0)+'.'))
+    +'</div></section>';
+
+  // 6 sales
+  var ev=D.sales.filter(function(s){return s.days;});
+  var bestDay=ev.slice().sort(function(a,b){return b.revenue/b.days-a.revenue/a.days;})[0];
+  html+='<section class="ch" id="c6"><div class="wrap">'+kicker(6)
+    +'<h2>'+L('« '+bestDay.fr+' » rapporte le plus par jour','“'+bestDay.en+'” earns the most per day')+'</h2>'
+    +'<p class="lead">'+L('Six opérations de l\'année, plus l\'offre de bienvenue WELCOME10 proposée par le chat. Les abonnés aux alertes promo sont prévenus à chaque opération.','Six sale events this year, plus the WELCOME10 welcome offer from the chat. Sale-alert subscribers are notified at each event.')+'</p>'
+    +'<div class="cgrid">'+D.sales.map(function(s){return '<div class="ccard"><div class="top"><h4>'+esc(L(s.fr,s.en))+'</h4><span class="pill">−'+s.pct+(lang()==='en'?'%':' %')+'</span></div><div class="big">'+eur(s.revenue)+'</div><ul><li><span>'+L('Code','Code')+'</span><b style="font-family:var(--mono)">'+s.code+'</b></li><li><span>'+L('Commandes','Orders')+'</span><b class="num">'+nf(s.orders)+'</b></li><li><span>'+(s.days?L('Par jour','Per day'):L('Durée','Duration'))+'</span><b>'+(s.days?eur(s.revenue/s.days):L('toute l\'année','all year'))+'</b></li></ul></div>';}).join('')+'</div>'
+    +ai(L('« '+bestDay.fr+' » rapporte '+eur(bestDay.revenue/bestDay.days)+' par jour. '+nf(K.alerts)+' clients se sont abonnés aux alertes promo depuis le chat : c\'est l\'audience à prévenir en premier.','“'+bestDay.en+'” earns '+eur(bestDay.revenue/bestDay.days)+' per day. '+nf(K.alerts)+' customers subscribed to sale alerts from the chat: that is the audience to notify first.'))
+    +'</div></section>';
+
+  // 7 products
+  html+='<section class="ch" id="c7"><div class="wrap">'+kicker(7)
+    +'<h2>'+L('Les '+catName(catSorted[0].en).toLowerCase()+' mènent, les '+catName(catSorted[1].en).toLowerCase()+' suivent',catName(catSorted[0].en)+' lead, '+catName(catSorted[1].en).toLowerCase()+' come second')+'</h2>'
+    +'<p class="lead">'+L('Chiffre d\'affaires par catégorie et meilleurs produits.','Revenue by category and best products.')+'</p>'
+    +'<div class="cgrid">'+D.categories.map(function(c,i){var ps=D.products.filter(function(p){return p.cat===c.en;});return '<div class="ccard"><div class="top"><h4><span class="sw" style="background:'+CCOL[i]+'"></span>'+esc(L(c.fr,c.en))+'</h4><span class="pill">'+pct(c.revenue/K.revenue,0)+'</span></div><div class="big">'+eur(c.revenue)+'</div><ul>'+ps.map(function(p){return '<li><span>'+esc(p.name)+'</span><b class="num">'+nf(p.orders)+'</b></li>';}).join('')+'</ul></div>';}).join('')+'</div>'
+    +ai((function(){var ev=D.categories.find(function(c){return c.en==='Small EVs';}),cam=D.categories.find(function(c){return c.en==='Cameras';});return L('Les caméras font le plus de commandes ('+nf(cam.orders)+'). Les petites voitures électriques ne pèsent que '+pct(ev.revenue/K.revenue,0)+' des ventes, mais avec un panier moyen de '+eur(ev.revenue/ev.orders)+'.','Cameras get the most orders ('+nf(cam.orders)+'). Small electric cars are only '+pct(ev.revenue/K.revenue,0)+' of sales, but with an average basket of '+eur(ev.revenue/ev.orders)+'.');})())
+    +'</div></section>';
+
+  // 8 replay
+  html+='<section class="ch" id="c8"><div class="wrap">'+kicker(8)
+    +'<h2>'+L('Trois conversations, rejouées','Three conversations, replayed')+'</h2>'
+    +'<p class="lead">'+L('Des échanges fictifs mais typiques. Choisissez-en un, puis rejouez-le.','Fictional but typical exchanges. Pick one, then replay it.')+'</p>'
+    +'<div class="replay"><div class="convs" id="convs"></div><div class="phone"><div class="phone-head"><span class="logo">WEB</span><div><b>WorldElectricBrand</b><br><span class="muted" style="font-size:11.5px">'+L('Assistant en ligne','Online assistant')+'</span></div></div><div class="phone-body" id="pbody"></div><div class="phone-ctrl"><button class="chip-btn" id="replayBtn">↻ '+L('Rejouer','Replay')+'</button></div></div><div class="card" id="convNote"></div></div>'
+    +'</div></section>';
+
+  // 9 fixes
+  var fx=[
+    [L('Proposer WELCOME10 plus tôt','Offer WELCOME10 earlier'),L('Dans les chats « infos produit », avant que le client ne parte.','In product-info chats, before the customer leaves.'),L('Achat : '+pct(K.noDiscBuy,0)+' → '+pct(K.discBuy,0),'Purchase: '+pct(K.noDiscBuy,0)+' → '+pct(K.discBuy,0))],
+    [L('Alerter avant le printemps','Alert before spring'),L('Prévenir les abonnés vélo deux semaines avant Spring ride.','Notify e-bike subscribers two weeks before Spring ride.'),L(nf(K.alerts)+' abonnés',nf(K.alerts)+' subscribers')],
+    [L('Réduire les chats sans réponse','Cut unanswered chats'),L('Passer la main à un humain dès la deuxième relance.','Hand over to a human at the second follow-up.'),L(pct(1-K.answered/K.chats,0)+' sans réponse',pct(1-K.answered/K.chats,0)+' unanswered')],
+    [L('Renforcer le Black Friday','Staff up for Black Friday'),L('Deux fois plus de conseillers entre 12 h et 17 h.','Twice the agents between 12:00 and 17:00.'),eur(bf.revenue)],
+    [L('Traduire le chat','Translate the chat'),L('Allemand, espagnol et italien en priorité.','German, Spanish and Italian first.'),L('3 langues','3 languages')],
+    [L('Expliquer le financement','Explain financing'),L('Simulateur de mensualités pour vélos et voitures.','Monthly-payment simulator for e-bikes and cars.'),L('Vélos et voitures','E-bikes and cars')]
+  ];
+  html+='<section class="ch" id="c9"><div class="wrap">'+kicker(9)
+    +'<h2>'+L('Six actions, par ordre d\'impact','Six actions, in order of impact')+'</h2>'
+    +'<p class="lead">'+L('Recommandations tirées des chapitres précédents.','Recommendations drawn from the previous chapters.')+'</p>'
+    +'<div class="fixes">'+fx.map(function(x,i){return '<div class="fix"><span class="big">'+(i+1)+'</span><h4>'+x[0]+'</h4><p>'+x[1]+'</p><span class="pill">'+x[2]+'</span></div>';}).join('')+'</div>'
+    +'</div></section>';
+
+  // 10 how
+  var tl=[
+    [L('Étape 1','Step 1'),L('Données fictives générées en Python (graine fixe)','Fictional data generated in Python (fixed seed)')],
+    [L('Étape 2','Step 2'),L('Modèle en étoile : 4 dimensions, 3 faits','Star schema: 4 dimensions, 3 facts')],
+    [L('Étape 3','Step 3'),L('Mesures Power BI : conversion, panier, remises','Power BI measures: conversion, basket, discounts')],
+    [L('Étape 4','Step 4'),L('Résumés IA rédigés à partir des mesures','AI summaries written from the measures')],
+    [L('Étape 5','Step 5'),L('Page statique HTML, CSS, JavaScript, sans serveur','Static HTML, CSS, JavaScript page, no server')]
+  ];
+  html+='<section class="ch" id="c10"><div class="wrap">'+kicker(10)
+    +'<h2>'+L('Un modèle réutilisable pour raconter n\'importe quel rapport','A reusable template to tell any report as a story')+'</h2>'
+    +'<div class="tline">'+tl.map(function(s){return '<div class="tstep"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';}).join('')+'</div>'
+    +'<div class="grid2 even"><div class="card"><h3>'+L('À lire avec précaution','Read with care')+'</h3><ul class="small" style="margin:0;padding-left:18px;display:grid;gap:6px"><li>'+L('<b>Toutes les données sont fictives.</b> WorldElectricBrand n\'existe pas.','<b>All data is fictional.</b> WorldElectricBrand does not exist.')+'</li><li>'+L('Les produits, les pays et les conversations sont inventés pour la démonstration.','Products, countries and conversations are invented for the demo.')+'</li><li>'+L('Les « résumés IA » sont calculés à partir des chiffres de la page.','The “AI summaries” are computed from the figures on the page.')+'</li></ul></div>'
+    +'<div class="card"><h3>'+L('Sources et outils','Sources and tools')+'</h3><p class="small muted" style="margin:0">'+L('Jeu de données : script Python (7 tables CSV). Carte et globe : Natural Earth (domaine public). Page : HTML5, CSS3 et JavaScript, sans bibliothèque. Conçu par Carlos San Luis.','Dataset: Python script (7 CSV tables). Map and globe: Natural Earth (public domain). Page: HTML5, CSS3 and JavaScript, no library. Built by Carlos San Luis.')+'</p><p style="margin:12px 0 0"><a href="../index.html#webstory">← '+L('Retour au portfolio','Back to the portfolio')+'</a></p></div></div>'
+    +'</div></section>';
+
+  deck.innerHTML=html;
+  buildWorld(); buildConvs(); startGlobe(); buildMenu(); buildDots(); updateLabel(current);
+}
+
+/* ---------------------------------------------------------------- charts */
+function areaChart(){
+  var W=980,H=280,P={l:52,r:12,t:14,b:26};
+  var last=new Date(D.period[1]); last.setDate(last.getDate()-6);
+  var w=D.weekly.filter(function(x){return new Date(x.w)<=last;}), n=w.length;   // full weeks only
+  var tot=w.map(function(x){return CATS.reduce(function(s,c){return s+x[c];},0);});
+  var peak=Math.max.apply(null,tot), step=Math.pow(10,Math.floor(Math.log10(peak/4)));
+  step=[1,2,2.5,5,10].map(function(m){return m*step;}).find(function(v){return peak/v<=5;});
+  var max=Math.ceil(peak*1.06/step)*step;
+  var X=function(i){return P.l+i*(W-P.l-P.r)/(n-1);}, Y=function(v){return H-P.b-v/max*(H-P.t-P.b);};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="min-width:640px;width:100%" role="img" aria-label="'+L('Ventes hebdomadaires par catégorie','Weekly sales by category')+'">';
+  // sale bands
+  var SB=[['2025-12-01','2025-12-07'],['2026-01-05','2026-01-19'],['2026-04-13','2026-04-20'],['2026-06-29','2026-07-13'],['2026-08-24','2026-09-07'],['2026-11-23','2026-11-30']];
+  SB.forEach(function(b){var i0=w.findIndex(function(x){return x.w>=b[0];}), i1=w.findIndex(function(x){return x.w>=b[1];}); if(i0<0) return; if(i1<0) i1=n-1; s+='<rect x="'+(X(i0)-6)+'" y="'+P.t+'" width="'+Math.max(10,X(i1)-X(i0)+12)+'" height="'+(H-P.t-P.b)+'" fill="var(--violet)" opacity=".08"/>';});
+  for(var v=0;v<=max+1;v+=step){var y=Y(v);s+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(P.l-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11">'+eur(v)+'</text>';}
+  var base=w.map(function(){return 0;});
+  CATS.forEach(function(c,ci){
+    var top=w.map(function(x,i){return base[i]+x[c];});
+    var d='M'+X(0)+','+Y(top[0]);
+    for(var i=1;i<n;i++) d+=' L'+X(i)+','+Y(top[i]);
+    for(var j=n-1;j>=0;j--) d+=' L'+X(j)+','+Y(base[j]);
+    s+='<path d="'+d+' Z" fill="'+CCOL[ci]+'" fill-opacity=".85"><title>'+esc(catName(c))+'</title></path>';
+    base=top;
+  });
+  var lastM='';
+  w.forEach(function(x,i){var m=x.w.slice(0,7); if(m!==lastM && i%4<2){lastM=m; s+='<text x="'+X(i)+'" y="'+(H-8)+'" font-size="11" text-anchor="middle">'+mon(x.w)+'</text>';}});
+  var bi=tot.indexOf(peak); s+='<circle cx="'+X(bi)+'" cy="'+Y(tot[bi])+'" r="4" fill="var(--violet)"/><text x="'+(X(bi)-8)+'" y="'+(Y(tot[bi])-8)+'" text-anchor="end" font-size="11.5" style="fill:var(--ink)">Black Friday</text>';
+  return s+'</svg>';
+}
+function heatmap(){
+  var h=D.heat, max=0; h.forEach(function(r){r.forEach(function(v){max=Math.max(max,v);});});
+  var days=L('Lun Mar Mer Jeu Ven Sam Dim','Mon Tue Wed Thu Fri Sat Sun').split(' ');
+  var cw=36,ch=22,s='<svg viewBox="0 0 '+(48+24*cw)+' '+(7*ch+24)+'" style="min-width:640px;width:100%" role="img" aria-label="'+L('Chats par jour et par heure','Chats by weekday and hour')+'">';
+  h.forEach(function(r,d){ s+='<text x="40" y="'+(d*ch+15)+'" text-anchor="end" font-size="11">'+days[d]+'</text>'; r.forEach(function(v,hh){ s+='<rect x="'+(48+hh*cw)+'" y="'+(d*ch)+'" width="'+(cw-2)+'" height="'+(ch-2)+'" rx="3" fill="var(--blue)" fill-opacity="'+(0.06+0.94*v/max).toFixed(2)+'"><title>'+days[d]+' '+hh+'h : '+nf(v)+'</title></rect>'; }); });
+  for(var hh=0;hh<24;hh+=3) s+='<text x="'+(48+hh*cw+cw/2)+'" y="'+(7*ch+16)+'" text-anchor="middle" font-size="11">'+hh+'h</text>';
+  return s+'</svg>';
+}
+function channelBars(){
+  var lbl={'web':L('Site web','Website'),'chat':L('Chat','Chat'),'sale alert':L('Alerte promo','Sale alert')};
+  return D.channels.map(function(c,i){var p=c.revenue/K.revenue;return '<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>'+lbl[c.key]+'</span><b>'+eur(c.revenue)+' <span class="muted" style="font-weight:400">'+pct(p,0)+'</span></b></div><div style="height:12px;border-radius:6px;background:var(--surface-2);margin-top:3px"><div style="height:100%;width:'+(p*100)+'%;border-radius:6px;background:'+CCOL[i===0?1:i===1?0:2]+'"></div></div></div>';}).join('');
+}
+function dumbbell(){
+  var W=420,H=60, X=function(v){return 20+v*(W-40)/0.4;};
+  var a=X(K.noDiscBuy), b=X(K.discBuy);
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%" role="img" aria-label="'+L('Taux d\'achat sans et avec remise','Purchase rate without and with a discount')+'"><line x1="20" x2="'+(W-20)+'" y1="30" y2="30" stroke="var(--line)" stroke-width="2"/><line x1="'+a+'" x2="'+b+'" y1="30" y2="30" stroke="var(--blue)" stroke-width="5" stroke-linecap="round"/><circle cx="'+a+'" cy="30" r="8" fill="var(--c1)"/><circle cx="'+b+'" cy="30" r="8" fill="var(--violet)"/><text x="'+a+'" y="54" text-anchor="middle" font-size="11">'+L('sans','without')+' '+pct(K.noDiscBuy,0)+'</text><text x="'+b+'" y="54" text-anchor="middle" font-size="11">'+L('avec','with')+' '+pct(K.discBuy,0)+'</text><text x="20" y="14" font-size="10">0</text><text x="'+(W-20)+'" y="14" font-size="10" text-anchor="end">40'+(lang()==='en'?'%':' %')+'</text></svg>';
+}
+
+/* ---------------------------------------------------------------- S6 world */
+var metric='revenue', selCountry=null;
+function P(lat,lon){return [(lon+180)/360*1000,(78-lat)/136*378];}
+function buildWorld(){
+  var seg=document.getElementById('metricSeg'); if(!seg) return;
+  var M=[['revenue',L('Ventes','Sales')],['orders',L('Commandes','Orders')],['visits',L('Visites','Visits')],['chats',L('Chats','Chats')]];
+  seg.innerHTML=M.map(function(m){return '<button type="button" data-m="'+m[0]+'" class="'+(m[0]===metric?'on':'')+'">'+m[1]+'</button>';}).join('');
+  seg.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){metric=b.dataset.m;buildWorld();});});
+  var max=Math.max.apply(null,D.countries.map(function(c){return c[metric];}));
+  var svg=document.getElementById('worldSvg');
+  svg.innerHTML=D.countries.slice().sort(function(a,b){return b[metric]-a[metric];}).map(function(c){var p=P(c.lat,c.lon),r=4+22*Math.sqrt(c[metric]/max);return '<circle class="bub'+(c.code===selCountry?' sel':'')+'" data-c="'+c.code+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r.toFixed(1)+'" tabindex="0"><title>'+esc(cname(c))+'</title></circle>';}).join('');
+  svg.querySelectorAll('.bub').forEach(function(b){var f=function(){select(b.dataset.c);};b.addEventListener('click',f);b.addEventListener('keydown',function(e){if(e.key==='Enter')f();});});
+  var top=D.countries.slice().sort(function(a,b){return b[metric]-a[metric];}).slice(0,10);
+  var rk=document.getElementById('rank');
+  rk.innerHTML=top.map(function(c,i){return '<li data-c="'+c.code+'" class="'+(c.code===selCountry?'sel':'')+'"><i>'+(i+1)+'</i><span>'+esc(cname(c))+'</span><b class="num">'+(metric==='revenue'?eur(c[metric]):nf(c[metric]))+'</b></li>';}).join('');
+  rk.querySelectorAll('li').forEach(function(li){li.addEventListener('click',function(){select(li.dataset.c);});});
+  showDetail(selCountry||top[0].code);
+}
+function select(code){selCountry=code;buildWorld();}
+function showDetail(code){
+  var c=D.countries.find(function(x){return x.code===code;}), el=document.getElementById('cdetail'); if(!c||!el) return;
+  el.innerHTML='<b>'+esc(cname(c))+'</b> <span class="muted small">· '+esc(c.region)+'</span><div class="kv"><span>'+L('Ventes','Sales')+'</span><b>'+eur(c.revenue)+'</b><span>'+L('Commandes','Orders')+'</span><b class="num">'+nf(c.orders)+'</b><span>'+L('Visites','Visits')+'</span><b class="num">'+nf(c.visits)+'</b><span>'+L('Chats','Chats')+'</span><b class="num">'+nf(c.chats)+'</b><span>'+L('Conversion','Conversion')+'</span><b>'+pct(c.orders/c.visits,2)+'</b></div>';
+}
+
+/* ---------------------------------------------------------------- S2 globe */
+var globeRAF=null;
+function startGlobe(){
+  var cv=document.getElementById('globe'); if(!cv||!window.LAND) return;
+  var ctx=cv.getContext('2d'), R=250, cx=280, cy=280, rot=-10, tilt=22*Math.PI/180;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var css=getComputedStyle(root), land=css.getPropertyValue('--ink-2').trim()||'#44546a', blue=css.getPropertyValue('--blue').trim()||'#0078d4', violet=css.getPropertyValue('--violet').trim()||'#8661c5', line=css.getPropertyValue('--line').trim();
+  var maxRev=Math.max.apply(null,D.countries.map(function(c){return c.revenue;}));
+  function proj(lat,lon){var la=lat*Math.PI/180, lo=(lon+rot)*Math.PI/180;
+    var x=Math.cos(la)*Math.sin(lo), y=Math.sin(la), z=Math.cos(la)*Math.cos(lo);
+    var y2=y*Math.cos(tilt)-z*Math.sin(tilt), z2=y*Math.sin(tilt)+z*Math.cos(tilt);
+    return [cx+R*x, cy-R*y2, z2];}
+  function frame(){
+    ctx.clearRect(0,0,560,560);
+    var g=ctx.createRadialGradient(cx-80,cy-90,40,cx,cy,R); g.addColorStop(0,'rgba(0,120,212,.10)'); g.addColorStop(1,'rgba(134,97,197,.06)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=line; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle=land;
+    for(var i=0;i<LAND.length;i++){var p=proj(LAND[i][0],LAND[i][1]); if(p[2]>0){ctx.globalAlpha=0.25+0.5*p[2]; ctx.fillRect(p[0]-1.4,p[1]-1.4,2.8,2.8);}}
+    ctx.globalAlpha=1;
+    D.countries.forEach(function(c){var p=proj(c.lat,c.lon); if(p[2]<=0.05) return; var r=3+11*Math.sqrt(c.revenue/maxRev);
+      ctx.fillStyle=blue; ctx.globalAlpha=.25*p[2]+.15; ctx.beginPath(); ctx.arc(p[0],p[1],r*1.8,0,Math.PI*2); ctx.fill();
+      ctx.globalAlpha=.9; ctx.fillStyle=c.region==='Europe'?blue:violet; ctx.beginPath(); ctx.arc(p[0],p[1],r*.6,0,Math.PI*2); ctx.fill();});
+    ctx.globalAlpha=1;
+    if(!reduce){ rot+=0.18; globeRAF=requestAnimationFrame(frame); }
+  }
+  if(globeRAF) cancelAnimationFrame(globeRAF);
+  frame();
+}
+
+/* ---------------------------------------------------------------- S8 replay */
+var CONVS=[
+ {k:'disc', t:[L('Remise dans le chat','Discount in the chat'),L('Allemagne · Volt Air 14','Germany · Volt Air 14')],
+  m:[['c',L('Bonjour, le Volt Air 14 tient combien de temps sur batterie ?','Hi, how long does the Volt Air 14 battery last?')],
+     ['b',L('Jusqu\'à 14 heures en usage bureautique. Il pèse 1,2 kg et se recharge à 50 % en 30 minutes.','Up to 14 hours of office use. It weighs 1.2 kg and charges to 50% in 30 minutes.')],
+     ['c',L('Ok, je réfléchis encore…','OK, I\'m still thinking…')],
+     ['b',L('Pour votre première commande, voici 10 % de remise, valable 48 heures.','For your first order, here is 10% off, valid for 48 hours.'),'WELCOME10 · −10 %'],
+     ['c',L('Parfait, je commande !','Great, I\'ll order it!')]],
+  note:[L('Ce qui s\'est passé','What happened'),L('Le client hésitait. La remise proposée au bon moment a déclenché l\'achat : c\'est l\'action n° 1.','The customer was hesitating. The discount offered at the right moment triggered the purchase: that is action no. 1.')]},
+ {k:'alert', t:[L('Abonnement aux alertes','Sale-alert subscription'),L('France · Glide City','France · Glide City')],
+  m:[['c',L('Le Glide City sera en promo bientôt ?','Will the Glide City be on sale soon?')],
+     ['b',L('Je ne peux pas annoncer de date, mais je peux vous prévenir dès la prochaine opération vélo.','I can\'t share a date, but I can notify you at the next e-bike sale.')],
+     ['c',L('Oui, prévenez-moi.','Yes, please notify me.')],
+     ['b',L('C\'est fait. Vous recevrez une alerte avec le code du moment.','Done. You\'ll receive an alert with the current code.'),L('Alerte promo · Vélos','Sale alert · E-bikes')],
+     ['b',L('· Trois semaines plus tard ·','· Three weeks later ·')],
+     ['b',L('Spring ride commence : −12 % sur les vélos avec le code SPRINGRIDE.','Spring ride starts: 12% off e-bikes with code SPRINGRIDE.'),'SPRINGRIDE · −12 %']],
+  note:[L('Ce qui s\'est passé','What happened'),L('Le chat a transformé une question en abonnement, puis en vente lors de l\'opération suivante.','The chat turned a question into a subscription, then into a sale at the next event.')]},
+ {k:'human', t:[L('Passage à un conseiller','Handover to an agent'),L('Canada · Pixel One','Canada · Pixel One')],
+  m:[['c',L('Puis-je financer la Pixel One sur 48 mois avec une reprise ?','Can I finance the Pixel One over 48 months with a trade-in?')],
+     ['b',L('Le financement est possible sur 12 à 60 mois. Pour une reprise, un conseiller doit étudier votre véhicule.','Financing is available over 12 to 60 months. For a trade-in, an agent needs to review your vehicle.')],
+     ['b',L('Je vous mets en relation avec un conseiller, temps d\'attente : 2 minutes.','I\'m connecting you with an agent, waiting time: 2 minutes.')],
+     ['c',L('Merci !','Thanks!')]],
+  note:[L('Ce qui s\'est passé','What happened'),L('Question complexe sur un panier élevé : le bot passe la main au bon moment. Un simulateur de financement réglerait une partie de ces cas (action n° 6).','A complex question on a big basket: the bot hands over at the right time. A financing simulator would solve some of these cases (action no. 6).')]}
+];
+var convIdx=0, convTimer=null;
+function buildConvs(){
+  var box=document.getElementById('convs'); if(!box) return;
+  box.innerHTML=CONVS.map(function(c,i){return '<button type="button" class="'+(i===convIdx?'on':'')+'" data-i="'+i+'"><b>'+c.t[0]+'</b><small>'+c.t[1]+'</small></button>';}).join('');
+  box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){convIdx=+b.dataset.i;buildConvs();});});
+  document.getElementById('replayBtn').onclick=playConv;
+  playConv();
+}
+function playConv(){
+  var c=CONVS[convIdx], body=document.getElementById('pbody'), note=document.getElementById('convNote');
+  clearTimeout(convTimer); body.innerHTML='';
+  note.innerHTML='<h3>'+c.note[0]+'</h3><p class="small" style="margin:0">'+c.note[1]+'</p><p class="small muted" style="margin:12px 0 0">'+L('Conversation fictive.','Fictional conversation.')+'</p>';
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, i=0;
+  (function next(){ if(i>=c.m.length) return; var m=c.m[i++], d=document.createElement('div'); d.className='msg '+(m[0]==='c'?'cust':'bot'); d.textContent=m[1];
+    if(m[2]){var o=document.createElement('span');o.className='offer';o.textContent=m[2];d.appendChild(o);}
+    body.appendChild(d); body.scrollTop=body.scrollHeight; convTimer=setTimeout(next,reduce?50:1100); })();
+}
+
+/* ---------------------------------------------------------------- S11 navigation, S1 controls */
+var current=0, playing=false, playTimer=null;
+function secs(){return Array.prototype.slice.call(document.querySelectorAll('#deck .ch'));}
+function go(i){var s=secs(); i=Math.max(0,Math.min(s.length-1,i)); s[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+function updateLabel(i){var l=document.getElementById('chLabel'); if(l) l.textContent=i===0?L('Couverture','Cover'):L('Chapitre '+i+' sur 10 · '+CH[i].fr,'Chapter '+i+' of 10 · '+CH[i].en);
+  document.querySelectorAll('#dots button').forEach(function(b,k){b.classList.toggle('on',k===i);});}
+function buildDots(){var d=document.getElementById('dots'); d.innerHTML=CH.map(function(c,i){return '<button type="button" aria-label="'+esc(L(c.fr,c.en))+'" title="'+esc(L(c.fr,c.en))+'"></button>';}).join(''); d.querySelectorAll('button').forEach(function(b,i){b.addEventListener('click',function(){stop();go(i);});});}
+function buildMenu(){var g=document.getElementById('mgrid'); g.innerHTML=CH.map(function(c,i){return '<button type="button" data-i="'+i+'"><i>'+(i===0?'—':String(i).padStart(2,'0'))+'</i><b>'+esc(L(c.fr,c.en))+'</b><span>'+esc(L(c.dfr,c.den))+'</span></button>';}).join(''); g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){toggleMenu(false);go(+b.dataset.i);});});}
+function toggleMenu(show){var m=document.getElementById('menu'); m.hidden=show===undefined?!m.hidden:!show;}
+function play(){playing=true; var b=document.getElementById('playBtn'); b.textContent='❚❚'; b.setAttribute('aria-label',L('Pause','Pause'));
+  clearInterval(playTimer); playTimer=setInterval(function(){ if(current>=CH.length-1){stop();return;} go(current+1); },9000); if(current>=CH.length-1) go(0); else go(current+1);}
+function stop(){playing=false; clearInterval(playTimer); var b=document.getElementById('playBtn'); b.textContent='▶'; b.setAttribute('aria-label',L('Lire l\'histoire','Play the story'));}
+document.getElementById('playBtn').addEventListener('click',function(){playing?stop():play();});
+document.getElementById('prevBtn').addEventListener('click',function(){stop();go(current-1);});
+document.getElementById('nextBtn').addEventListener('click',function(){stop();go(current+1);});
+document.getElementById('menuBtn').addEventListener('click',function(){toggleMenu();});
+document.getElementById('menu').addEventListener('click',function(e){if(e.target.id==='menu')toggleMenu(false);});
+document.addEventListener('keydown',function(e){
+  if(e.target.closest&&e.target.closest('input,textarea,select')) return;
+  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();stop();go(current+1);}
+  else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();stop();go(current-1);}
+  else if(e.key===' '&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();playing?stop():play();}
+  else if(e.key==='m'||e.key==='M'){toggleMenu();}
+  else if(e.key==='Escape'){toggleMenu(false);closeAsst();}
+});
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-innerHeight; document.getElementById('progress').style.width=(h>0?scrollY/h*100:0)+'%';
+  document.getElementById('cue').style.opacity=scrollY>80?0:1;
+  var s=secs(), mid=innerHeight*0.4, idx=0; s.forEach(function(el,i){ if(el.getBoundingClientRect().top<=mid) idx=i; });
+  if(idx!==current){current=idx;updateLabel(idx);}
+},{passive:true});
+['wheel','touchstart'].forEach(function(t){addEventListener(t,function(){ if(playing) stop(); },{passive:true});});
+
+/* language + theme */
+function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+var lb=document.getElementById('langBtn');
+function applyLang(l){root.setAttribute('data-lang',l); root.lang=l; lb.textContent=l==='en'?'FR':'EN';}
+applyLang(get('lang')||'fr');
+lb.addEventListener('click',function(){applyLang(lang()==='en'?'fr':'en'); set('lang',lang()); render(); if(!document.getElementById('asst').hidden) startAsst();});
+var th=get('theme'); if(th) root.setAttribute('data-theme',th);
+document.getElementById('themeBtn').addEventListener('click',function(){var dark=root.getAttribute('data-theme')==='dark'; root.setAttribute('data-theme',dark?'light':'dark'); set('theme',dark?'light':'dark'); startGlobe();});
+
+/* ---------------------------------------------------------------- S12 assistant */
+var QA=function(){
+  var top=D.countries.slice().sort(function(a,b){return b.revenue-a.revenue;});
+  var cat=D.categories.slice().sort(function(a,b){return b.revenue-a.revenue;});
+  var chat=D.channels.find(function(c){return c.key==='chat';});
+  return [
+   [L('Quel pays vend le plus ?','Which country sells the most?'),L(cname(top[0])+', avec '+eur(top[0].revenue)+' de ventes, devant '+cname(top[1])+' et '+cname(top[2])+'.',cname(top[0])+', with '+eur(top[0].revenue)+' in sales, ahead of '+cname(top[1])+' and '+cname(top[2])+'.'),2],
+   [L('Le chat est-il rentable ?','Does the chat pay off?'),L('Oui : '+pct(K.chatConv)+' des chats finissent en achat, contre '+pct(K.webConv,2)+' des visites. Le chat apporte '+eur(chat.revenue)+' de ventes.','Yes: '+pct(K.chatConv)+' of chats end in a purchase, versus '+pct(K.webConv,2)+' of visits. The chat brings '+eur(chat.revenue)+' in sales.'),5],
+   [L('Les remises marchent-elles ?','Do discounts work?'),L('Une remise dans le chat fait passer le taux d\'achat de '+pct(K.noDiscBuy)+' à '+pct(K.discBuy)+'.','A discount in the chat lifts the purchase rate from '+pct(K.noDiscBuy)+' to '+pct(K.discBuy)+'.'),6],
+   [L('Quelle catégorie rapporte le plus ?','Which category earns the most?'),L(catName(cat[0].en)+' : '+eur(cat[0].revenue)+', soit '+pct(cat[0].revenue/K.revenue,0)+' des ventes.',catName(cat[0].en)+': '+eur(cat[0].revenue)+', or '+pct(cat[0].revenue/K.revenue,0)+' of sales.'),7],
+   [L('Combien d\'abonnés aux alertes ?','How many sale-alert subscribers?'),L(nf(K.alerts)+' clients se sont abonnés depuis le chat.',nf(K.alerts)+' customers subscribed from the chat.'),6],
+   [L('Ces chiffres sont-ils réels ?','Are these figures real?'),L('Non. WorldElectricBrand est fictive : toutes les données sont générées par un script Python pour la démonstration.','No. WorldElectricBrand is fictional: all data is generated by a Python script for the demo.'),10]
+  ];
+};
+var asked={};
+function aMsg(cls,t,link){var b=document.getElementById('aBody'),d=document.createElement('div');d.className='msg '+cls;d.textContent=t; if(link!=null){var a=document.createElement('a');a.href='#c'+link;a.textContent=' '+L('Voir le chapitre','See the chapter')+' ›';a.style.display='block';a.style.marginTop='4px';a.style.fontWeight='600';d.appendChild(a);} b.appendChild(d);b.scrollTop=b.scrollHeight;}
+function aChips(){var box=document.getElementById('aChips'); box.innerHTML=''; QA().forEach(function(q,i){ if(asked[i]) return; var b=document.createElement('button');b.type='button';b.textContent=q[0];b.addEventListener('click',function(){asked[i]=1;aMsg('cust',q[0]);aChips();setTimeout(function(){aMsg('bot',q[1],q[2]);},350);});box.appendChild(b);});}
+function startAsst(){asked={};document.getElementById('aBody').innerHTML='';aMsg('bot',L('Bonjour ! Posez une question sur ce rapport.','Hi! Ask a question about this report.'));aChips();}
+function openAsst(){var a=document.getElementById('asst');a.hidden=false;document.getElementById('fab').setAttribute('aria-expanded','true');if(!document.getElementById('aBody').children.length)startAsst();}
+function closeAsst(){document.getElementById('asst').hidden=true;document.getElementById('fab').setAttribute('aria-expanded','false');}
+document.getElementById('fab').addEventListener('click',function(){document.getElementById('asst').hidden?openAsst():closeAsst();});
+document.getElementById('asstClose').addEventListener('click',closeAsst);
+
+render();
+})();
+</script>
+</body>
+</html>

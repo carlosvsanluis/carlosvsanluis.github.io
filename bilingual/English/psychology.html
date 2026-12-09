@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication Psychology</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body class="en">
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>4. Psychology &mdash; likability, influence, hard conversations</h1>
+<p class="lead">What research says about how people actually hear you. Every item has an evidence label, because this field is full of
+pop-psychology that didn't replicate:</p>
+<p class="small"><span class="ev strong">solid</span> replicated, well supported &middot; <span class="ev mixed">mixed</span> real effect, smaller or context-dependent &middot;
+<span class="ev myth">myth</span> popular but wrong or misquoted &middot; <span class="ev practice">practice</span> practitioner technique, not lab-tested</p>
+<div class="tip"><b>The line between influence and manipulation:</b> would you be comfortable if the other person knew exactly what you were doing and why?
+If yes, it's influence. Use these to be <i>understood</i> and to find agreements that are real &mdash; they backfire as tricks.</div>
+
+<h2>Likability &amp; rapport</h2>
+<div class="grid" id="like"></div>
+
+<h2>Persuasion: Cialdini's seven principles</h2>
+<p class="small">From <i>Influence</i> (Robert Cialdini, 1984; 7th principle added 2021). Each with an honest use at work.</p>
+<div class="table-wrap"><table id="cial"></table></div>
+
+<h2>Framing &amp; requests</h2>
+<div class="grid" id="frame"></div>
+
+<h2>Hard conversations &amp; negotiation</h2>
+<div class="grid" id="neg"></div>
+
+<h2>Biases that wreck meetings</h2>
+<div class="table-wrap"><table id="bias"></table></div>
+
+<h2>Popular myths to stop repeating</h2>
+<div class="grid" id="myth"></div>
+
+<h2>Check yourself</h2>
+<div id="q-psy"></div>
+</div>
+
+<script>
+L.nav("en", "psychology.html");
+function cards(id, list) {
+  document.getElementById(id).innerHTML = list.map(function (x) {
+    return '<div class="card"><h3>' + x[0] + ' <span class="ev ' + x[1] + '">' + ({ strong: "solid", mixed: "mixed", myth: "myth", practice: "practice" })[x[1]] + "</span></h3>" +
+      '<p class="small">' + x[2] + "</p>" + (x[3] ? '<p class="small"><b>Use it:</b> ' + x[3] + "</p>" : "") + "</div>";
+  }).join("");
+}
+cards("like", [
+  ["Ask follow-up questions", "strong", "People who asked more questions — especially follow-ups on what the other person just said — were liked more, in chats and speed dates (Huang et al., Harvard, 2017).", "“What made that tricky?” “How did you end up doing it that way?” Then listen to the answer."],
+  ["The liking gap", "strong", "After a conversation, people systematically underestimate how much the other person liked them (Boothby et al., 2018).", "You come across better than you think. Start more conversations."],
+  ["Warmth first, then competence", "strong", "We judge others on two axes: warmth (good intentions?) and competence (able?). Warmth is judged first and weighs heavily (Fiske, Cuddy & Glick, 2007).", "Open a tense meeting with a sign of goodwill before your expertise: “I want this to work for your team too.”"],
+  ["Similarity", "strong", "We like people who share our attitudes, background, even small things (Byrne's similarity–attraction research).", "Find a real common point early — same frustration with a tool counts."],
+  ["Mere exposure", "strong", "Familiarity breeds liking (Zajonc, 1968).", "Small, regular, low-stakes contact (a quick hello, a useful link) beats one big effort."],
+  ["Spotlight effect", "strong", "People notice your mistakes, accent or awkward moment far less than you believe (Gilovich et al., 2000).", "Correct the slip in two words and move on; don't apologise at length."],
+  ["Use names, remember details", "practice", "Classic advice from Dale Carnegie (1936). Not lab-heavy, but consistent with the research on attention and feeling heard.", "Note one personal detail after a call; ask about it next time."],
+  ["Pratfall effect", "mixed", "A highly competent person who makes a small blunder can become more likable (Aronson, 1966). Only works if competence is already established; later studies show it depends on context.", "Admitting a small error openly helps — once people already trust your skill."],
+  ["Ben Franklin effect", "mixed", "Asking someone for a small favour can increase their liking of you (Jecker & Landy, 1969); limited, older evidence.", "Ask a sceptical colleague for their advice on part of your plan."]
+]);
+document.getElementById("cial").innerHTML = "<tr><th>Principle</th><th>Idea</th><th>Honest use at work</th></tr>" + [
+  ["Reciprocity", "We return what we receive.", "Help first, without keeping score: review their ticket, share the script."],
+  ["Commitment & consistency", "We act in line with what we said before, especially in public or in writing.", "Get small written agreements: “So we agree the deadline is the 15th?” in the minutes."],
+  ["Social proof", "We follow what similar people do.", "“The logistics team already uses this view.”"],
+  ["Authority", "We trust credible experts.", "Show your basis briefly: “Microsoft's documentation recommends…”, “I've run this in DEV twice.”"],
+  ["Liking", "We say yes to people we like.", "See the section above: warmth, similarity, genuine interest."],
+  ["Scarcity", "Rare or disappearing things feel more valuable.", "Only when true: “The release window closes Friday.”"],
+  ["Unity", "We favour people we see as “one of us”.", "Use “we” for shared goals: “How do we get this live safely?”"]
+].map(function (r) { return "<tr><td><b>" + r[0] + '</b> <span class="ev strong">solid</span></td><td>' + r[1] + '</td><td class="small">' + r[2] + "</td></tr>"; }).join("");
+cards("frame", [
+  ["Gain vs loss framing", "strong", "The same facts feel different as gains or losses; people are more motivated to avoid a loss than to get an equal gain (Tversky & Kahneman, 1981; loss aversion).", "“Without the backup step we risk losing a day of data” moves people more than “With it we keep our data.” Don't exaggerate."],
+  ["Anchoring", "strong", "The first number mentioned pulls every estimate towards it (Tversky & Kahneman, 1974).", "In estimates and negotiations, give your well-reasoned number first. When someone else anchors, name it and re-base: “Let's start from the actual scope.”"],
+  ["“But you are free”", "strong", "Adding “but of course you're free to say no” to a request roughly doubled compliance in the original French study (Guéguen & Pascual, 2000); a meta-analysis of 42 studies by many labs confirmed the effect (Carpenter, 2013). Note: several <i>other</i> Guéguen papers were later retracted; this effect stands on the independent studies.", "“Could you test this today? Totally your call if you're swamped.” Respecting autonomy reduces resistance."],
+  ["Give a reason (“because”)", "mixed", "In Langer's 1978 photocopier study, even a weak reason raised compliance for a small request. For bigger requests, the reason has to be real.", "Always attach the why: “…because finance closes on the 5th.”"],
+  ["Foot in the door", "mixed", "Agreeing to a small request makes a larger one more likely (Freedman & Fraser, 1966). Effect is real but modest.", "Ask for 15 minutes to show a prototype before asking for a project."],
+  ["Door in the face", "mixed", "A large request that is refused makes a smaller follow-up more likely (Cialdini et al., 1975). Easily feels manipulative.", "Use only when both options are genuine, e.g. full scope vs. a smaller phase 1."]
+]);
+cards("neg", [
+  ["Interests, not positions", "strong", "From <i>Getting to Yes</i> (Fisher & Ury, Harvard Negotiation Project, 1981). The position is what they demand; the interest is why. Two positions can conflict while interests fit.", "Ask “What's important to you about that?” — “We need the field by Monday” may really mean “We need the report for the board.”"],
+  ["Know your BATNA", "strong", "Best Alternative To a Negotiated Agreement: what you'll do if there's no deal. It sets your walk-away point and your calm.", "Before asking for budget or a deadline change, decide your plan B."],
+  ["Labelling emotions", "strong", "Naming an emotion (“affect labelling”) reduces its intensity in the brain (Lieberman et al., 2007). Chris Voss (ex-FBI negotiator) made it a technique.", "“It sounds like this release has been really frustrating for your team.” Then stop and let them answer."],
+  ["Mirroring", "practice", "Repeat the last 1–3 key words as a question. It invites the person to say more without you steering (Voss, <i>Never Split the Difference</i>).", "“We can't go live without the export.” — “Without the export?”"],
+  ["Calibrated questions", "practice", "Open “How…?” / “What…?” questions hand the problem to the other side instead of saying no.", "“How am I supposed to do that by Friday?” “What would need to be true for this to work?”"],
+  ["Nonviolent Communication (NVC)", "practice", "Marshall Rosenberg's four steps: Observation (no judgement) → Feeling → Need → Request.", "“When the deploy happened without a ticket (O), I was worried (F), because I need to trace every change (N). Could we always open one first? (R)”"],
+  ["The positive No", "practice", "William Ury: Yes (to your interest) → No (to the request) → Yes (an alternative).", "“I want this report to be right, so I can't add it to this sprint. I can deliver it on the 20th, or give you a quick export today.”"],
+  ["Steelman before you disagree", "practice", "State the other view so well they'd agree with your summary — then disagree. People only listen once they feel heard.", "“If I understand, your worry is X because Y. Is that right? … Here's where I see it differently.”"]
+]);
+document.getElementById("bias").innerHTML = "<tr><th>Bias</th><th>What happens</th><th>Counter</th></tr>" + [
+  ["Curse of knowledge", "Experts can't imagine not knowing. In Newton's 1990 study, people tapping a song's rhythm predicted listeners would name 50% of songs; they named about 2.5%.", "Explain to someone outside IT first. Use one example before any abstraction."],
+  ["Confirmation bias", "We notice what supports our view.", "Ask: “What would prove me wrong?”"],
+  ["Planning fallacy", "We underestimate our own task durations, even knowing past ones ran late (Kahneman & Tversky).", "Estimate from similar past tasks, not from the plan."],
+  ["Sunk cost", "We keep going because of what we already spent.", "Ask: “If we were starting today, would we choose this?”"],
+  ["Groupthink / HiPPO", "The group converges on the Highest Paid Person's Opinion.", "Collect opinions before the senior person speaks, or in writing."]
+].map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td class=\"small\">" + r[1] + '</td><td class="small">' + r[2] + "</td></tr>"; }).join("");
+cards("myth", [
+  ["“93% of communication is non-verbal”", "myth", "Mehrabian's 7–38–55 figures came from experiments on single words expressing feelings when tone and face contradicted the word. He has said himself it does not apply to normal communication. Words matter."],
+  ["Power posing changes your hormones", "myth", "The 2010 claim that 2 minutes of power poses raise testosterone and lower cortisol failed to replicate. A small effect on how powerful people <i>feel</i> may exist; the hormonal effect doesn't."],
+  ["Copy their body language", "mixed", "Natural, unconscious mimicry goes with rapport. Deliberate copying can be noticed and backfire. Focus on listening; the mimicry follows."],
+  ["The feedback sandwich", "mixed", "Praise – criticism – praise often buries the message, and people learn to wait for the “but”. Be clear and kind instead: specific behaviour, impact, request."]
+]);
+
+L.quiz({ id: "q-psy", title: "Which technique?", kind: "mc", lang: "en-GB", questions: [
+  { q: "A user says angrily: “This form is useless.” The best first reply?", choices: ["“It sounds like the form is slowing you down a lot.”", "“Actually the form is fine, you need training.”", "“Why do you say that?”"], a: 0, why: "Labelling: name the emotion first. “Why” sounds accusatory." },
+  { q: "Your manager wants a feature by Friday; it's impossible. Best response?", choices: ["“How am I supposed to do that by Friday with the testing we need?”", "“No.”", "“Sure.”"], a: 0, why: "A calibrated “how” question hands them the constraint and opens options." },
+  { q: "Which claim is a myth?", choices: ["93% of communication is non-verbal", "Follow-up questions increase liking", "First numbers anchor estimates"], a: 0, why: "Mehrabian's figures only apply to contradictory single words about feelings." },
+  { q: "You want help with testing. Which phrasing uses the autonomy effect?", choices: ["“Could you test this today? Totally fine to say no if you're busy.”", "“You need to test this today.”", "“Everyone else has already tested theirs.”"], a: 0, why: "“But you are free” — Guéguen & Pascual; option 3 is social proof used as pressure." },
+  { q: "“We need the field by Monday.” What uncovers the interest?", choices: ["“What's driving the Monday date?”", "“That's not possible.”", "“Which field type?”"], a: 0, why: "Interests, not positions: find the why behind the date." },
+  { q: "You explain a deployment pipeline and people look lost. Most likely cause?", choices: ["Curse of knowledge", "Sunk cost", "Scarcity"], a: 0, why: "Start with one concrete example, then the abstraction." },
+  { q: "NVC: which is an observation, not a judgement?", choices: ["“The last two deploys had no ticket.”", "“You're careless with deploys.”", "“You never follow process.”"], a: 0 },
+  { q: "You made a small mistake in front of the team. Best move?", choices: ["Correct it briefly and continue", "Apologise at length", "Pretend it didn't happen"], a: 0, why: "Spotlight effect: they noticed less than you think; owning it briefly can even help (pratfall)." }
+] });
+</script>
+</body>
+</html>

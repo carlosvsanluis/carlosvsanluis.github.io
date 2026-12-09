@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Theory at Work</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body class="en">
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>5. Game theory &mdash; why cooperation wins at work</h1>
+<p class="lead">Game theory studies decisions where your result depends on what others do. The key insight for communication:
+<b>work is a repeated game</b>. You'll deal with the same colleagues, suppliers and managers next week, so reputation beats any single win.</p>
+
+<h2>The prisoner's dilemma</h2>
+<div class="grid">
+<div class="card">
+<p class="small">Two players choose at the same time: <b>cooperate</b> (share info, help, keep promises) or <b>defect</b> (hoard, blame, cut corners).
+Points for (you, them):</p>
+<div class="table-wrap"><table class="matrix">
+<tr><th></th><th>They cooperate</th><th>They defect</th></tr>
+<tr><th>You cooperate</th><td>3, 3</td><td>0, 5</td></tr>
+<tr><th>You defect</th><td>5, 0</td><td>1, 1</td></tr>
+</table></div>
+</div>
+<div class="card">
+<p class="small"><b>Played once</b>, defecting is always individually better &mdash; whatever they do, you score more by defecting. So both defect and get 1 each,
+though both cooperating gives 3. That's the dilemma: individually rational, collectively worse.</p>
+<p class="small"><b>Played repeatedly</b>, everything changes: today's defection is remembered tomorrow. This is the situation of almost every work relationship.</p>
+</div>
+</div>
+
+<h2>Play: 10 rounds against a hidden strategy</h2>
+<div class="quiz" id="game"></div>
+
+<h2>Axelrod's tournaments &mdash; and the lesson for communication</h2>
+<div class="card">
+<p>In 1980 political scientist Robert Axelrod invited experts to submit programs for a repeated prisoner's dilemma tournament.
+The winner was the simplest: <b>Tit for Tat</b> (submitted by Anatol Rapoport) &mdash; cooperate first, then copy what the other player did last round.
+It won again in a second, larger tournament. Axelrod named four properties of successful strategies:</p>
+<div class="table-wrap"><table>
+<tr><th>Property</th><th>In the game</th><th>In communication</th></tr>
+<tr><td><b>Nice</b></td><td>Never defect first.</td><td>Open with goodwill and trust. Assume good intent in the first exchange.</td></tr>
+<tr><td><b>Retaliatory</b></td><td>Respond to a defection immediately.</td><td>Address a broken commitment promptly and calmly &mdash; don't swallow it and explode later.</td></tr>
+<tr><td><b>Forgiving</b></td><td>Return to cooperation as soon as they do.</td><td>No grudges. Once it's fixed, it's fixed.</td></tr>
+<tr><td><b>Clear</b></td><td>Easy for the other player to read.</td><td>Be predictable: people should know how you'll react.</td></tr>
+</table></div>
+<p class="small"><b>Noise:</b> when moves are sometimes misread (an email read as rude, a late reply taken as ignoring), pure Tit for Tat can fall into endless
+revenge loops. <b>Generous Tit for Tat</b> &mdash; occasionally forgiving a defection &mdash; does better in noisy settings (Nowak &amp; Sigmund, 1992).
+Written communication is noisy. Be generous with ambiguous messages.</p>
+</div>
+
+<h2>Run a tournament</h2>
+<p>Every strategy plays every other one (and a copy of itself), 200 rounds each. Raise the noise &mdash; the chance a move is misread &mdash; and watch the ranking change.</p>
+<div class="quiz">
+<div class="row"><label class="small">Noise <input type="range" id="noise" min="0" max="20" value="0"> <b id="nv">0</b>%</label>
+<button class="btn" id="run">Run tournament</button></div>
+<div class="table-wrap" style="margin-top:10px"><table id="tour"></table></div>
+<p class="small" id="tourNote"></p>
+</div>
+
+<h2>Other games you play every week</h2>
+<div class="grid" id="games"></div>
+</div>
+
+<script>
+L.nav("en", "game-theory.html");
+var PAY = { CC: [3, 3], CD: [0, 5], DC: [5, 0], DD: [1, 1] };
+var S = {
+  "Tit for Tat": { d: "Cooperates first, then copies your last move.", f: function (me, op) { return op.length ? op[op.length - 1] : "C"; } },
+  "Generous Tit for Tat": { d: "Like Tit for Tat, but forgives a defection one time in three.", f: function (me, op) { if (!op.length) return "C"; var l = op[op.length - 1]; return l === "D" && Math.random() < 1 / 3 ? "C" : l; } },
+  "Grudger": { d: "Cooperates until you defect once — then defects forever.", f: function (me, op) { return op.indexOf("D") >= 0 ? "D" : "C"; } },
+  "Always Defect": { d: "Defects every time.", f: function () { return "D"; } },
+  "Always Cooperate": { d: "Cooperates every time.", f: function () { return "C"; } },
+  "Random": { d: "Flips a coin.", f: function () { return Math.random() < .5 ? "C" : "D"; } }
+};
+var NAMES = Object.keys(S);
+
+// --- Play vs bot ---
+var game = document.getElementById("game"), bot, my, their, sc;
+function newGame() {
+  var pool = ["Tit for Tat", "Generous Tit for Tat", "Grudger", "Always Defect", "Always Cooperate"];
+  bot = pool[Math.floor(Math.random() * pool.length)]; my = []; their = []; sc = [0, 0]; drawGame();
+}
+function drawGame() {
+  var done = my.length >= 10;
+  game.innerHTML = '<div class="quiz-top"><span>Round ' + Math.min(my.length + 1, 10) + "/10</span><span>You " + sc[0] + " &middot; Them " + sc[1] + "</span></div>" +
+    '<div class="row">' + (done ? "" : '<button class="btn" data-m="C">&#129309; Cooperate</button><button class="btn ghost" data-m="D">&#9876; Defect</button>') + "</div>" +
+    '<div class="table-wrap" style="margin-top:10px"><table class="matrix"><tr><th></th>' + my.map(function (x, i) { return "<th>" + (i + 1) + "</th>"; }).join("") + "</tr>" +
+    "<tr><th>You</th>" + my.map(function (x) { return "<td>" + (x === "C" ? "&#129309;" : "&#9876;") + "</td>"; }).join("") + "</tr>" +
+    "<tr><th>Them</th>" + their.map(function (x) { return "<td>" + (x === "C" ? "&#129309;" : "&#9876;") + "</td>"; }).join("") + "</tr></table></div>" +
+    (done ? '<div class="feedback show"><b>Opponent: ' + bot + ".</b> " + S[bot].d + "<br>" + lesson() + '</div><div class="quiz-actions"><button class="btn" id="again">New opponent</button></div>' : "");
+  game.querySelectorAll("[data-m]").forEach(function (b) {
+    b.onclick = function () {
+      var m = b.getAttribute("data-m"), t = S[bot].f(their, my);
+      my.push(m); their.push(t); var p = PAY[m + t]; sc[0] += p[0]; sc[1] += p[1]; drawGame();
+    };
+  });
+  var a = document.getElementById("again"); if (a) a.onclick = newGame;
+}
+function lesson() {
+  var max = 30;
+  if (bot === "Always Defect") return "Against a pure defector, cooperating only feeds them. Protect yourself — and escalate or limit contact at work.";
+  if (bot === "Always Cooperate") return "You could exploit them — but at work, exploiting the helpful colleague destroys your reputation with everyone watching.";
+  if (bot === "Grudger") return "One betrayal and the relationship is over for good. Some colleagues and clients really work like this — the first defection is expensive.";
+  return "Mutual cooperation every round = " + max + " points each, more than any exploit sustains. Your score: " + sc[0] + ".";
+}
+newGame();
+
+// --- Tournament ---
+var noise = document.getElementById("noise");
+noise.oninput = function () { document.getElementById("nv").textContent = noise.value; };
+function play(a, b, rounds, nz) {
+  var ha = [], hb = [], sa = 0, sb = 0;
+  for (var i = 0; i < rounds; i++) {
+    var ma = S[a].f(ha, hb), mb = S[b].f(hb, ha);
+    if (Math.random() < nz) ma = ma === "C" ? "D" : "C";
+    if (Math.random() < nz) mb = mb === "C" ? "D" : "C";
+    ha.push(ma); hb.push(mb); var p = PAY[ma + mb]; sa += p[0]; sb += p[1];
+  }
+  return [sa, sb];
+}
+document.getElementById("run").onclick = function () {
+  var nz = +noise.value / 100, tot = {}, games = {};
+  NAMES.forEach(function (n) { tot[n] = 0; games[n] = 0; });
+  for (var rep = 0; rep < 5; rep++) for (var i = 0; i < NAMES.length; i++) for (var j = i; j < NAMES.length; j++) {
+    var r = play(NAMES[i], NAMES[j], 200, nz);
+    tot[NAMES[i]] += r[0]; games[NAMES[i]]++;
+    if (i !== j) { tot[NAMES[j]] += r[1]; games[NAMES[j]]++; }
+  }
+  var rank = NAMES.map(function (n) { return [n, tot[n] / games[n] / 200]; }).sort(function (a, b) { return b[1] - a[1]; });
+  document.getElementById("tour").innerHTML = "<tr><th>#</th><th>Strategy</th><th>Avg points / round</th><th>How it plays</th></tr>" + rank.map(function (r, k) {
+    return "<tr><td>" + (k + 1) + "</td><td><b>" + r[0] + "</b></td><td>" + r[1].toFixed(2) + '</td><td class="small">' + S[r[0]].d + "</td></tr>";
+  }).join("");
+  document.getElementById("tourNote").textContent = "Results vary a little each run (random moves). Max possible with full cooperation is 3.00. Try 0% then 10% noise and compare Tit for Tat with Generous Tit for Tat.";
+};
+document.getElementById("run").click();
+
+document.getElementById("games").innerHTML = [
+  ["Zero-sum vs positive-sum", "In a zero-sum game, my gain is your loss. Most work negotiations only <i>look</i> zero-sum. Look for trades on things valued differently (time vs scope, now vs later).", "“If you can wait until the 20th for the report, I can add the extra filter you wanted.”"],
+  ["Ultimatum game", "One player splits money, the other accepts or both get nothing. Logic says accept anything; in experiments, people often reject offers below about 20–30%. Fairness is a real payoff.", "Offers that feel unfair get rejected even when accepting is rational. Show why your proposal is fair."],
+  ["Chicken (escalation)", "Two cars drive at each other; whoever swerves loses face. If nobody does, disaster.", "In escalations, build the other side a face-saving exit — a “golden bridge” (Ury). Let them agree without losing."],
+  ["Focal points", "Thomas Schelling: when people must coordinate without talking, they pick the obvious option (“noon, at the main station”).", "In vague discussions, propose a clear default: “Let's say Tuesday 10:00, room B.” The first concrete proposal often wins."],
+  ["Signalling", "Cheap talk is free to fake; costly signals are credible.", "Showing the prototype you built beats saying “it's easy”. Do a small piece of work before asking for resources."],
+  ["Stag hunt (trust)", "Hunting a stag together pays most, but only if both commit; hunting a hare alone is safe. Failures come from doubt, not greed.", "Reassure early and often: “I'm committed to this, here's my part done.”"],
+  ["Commitment devices", "Limiting your own options can make a threat or promise credible.", "Public commitment in the meeting minutes makes delivery more likely — for you and for them."],
+  ["Nash equilibrium", "A situation where no one gains by changing strategy alone. Fun fact: the famous bar scene in <i>A Beautiful Mind</i> doesn't actually show a Nash equilibrium.", "Bad team habits (no documentation, late tickets) are often equilibria: change the incentives, not just the speech."]
+].map(function (g) { return '<div class="card"><h3>' + g[0] + '</h3><p class="small">' + g[1] + '</p><p class="small"><b>At work:</b> ' + g[2] + "</p></div>"; }).join("");
+</script>
+</body>
+</html>

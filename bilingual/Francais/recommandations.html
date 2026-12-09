@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livres, vid&eacute;os, films</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>Livres, vid&eacute;os, films &mdash; and why each one</h1>
+<p class="lead">Every item says <b>what it trains</b> (ear, pronunciation, work vocabulary, culture, grammar) and <b>how to use it</b>.
+Rule of thumb: French subtitles on French audio &mdash; never English subtitles.</p>
+<div id="recs"></div>
+<p class="small">Titles checked to my knowledge; availability on YouTube / Netflix / Canal+ changes &mdash; search the title.</p>
+</div>
+<script>
+L.nav("fr", "recommandations.html");
+// section, title, meta, trains, why
+var R = [
+  ["Communication & psychologie — livres en français", [
+    ["Petit traité de manipulation à l'usage des honnêtes gens — Joule & Beauvois (1987)", "Classique français · B2", "Influence, engagement", "Le livre de psychologie sociale le plus lu en France : pied-dans-la-porte, amorçage, engagement. Pour reconnaître ces techniques et les utiliser honnêtement. Exemples très concrets, style clair."],
+    ["Ne coupez jamais la poire en deux — Chris Voss", "Traduction · B1–B2", "Négociation", "La version française de <i>Never Split the Difference</i> : étiqueter, refléter, questions calibrées. Lire en français un livre que vous connaissez peut-être en anglais = vocabulaire facile à acquérir."],
+    ["Les mots sont des fenêtres (ou bien ce sont des murs) — Marshall Rosenberg", "Traduction · B1", "CNV, conflits", "La Communication NonViolente, très répandue dans les formations en entreprise en France. Phrases simples, nombreux dialogues."],
+    ["Comment réussir une négociation — Fisher, Ury & Patton", "Traduction · B2", "Négociation", "<i>Getting to Yes</i> en français : intérêts, options, critères objectifs, MESORE."],
+    ["Système 1 / Système 2 — Daniel Kahneman", "Traduction · B2+", "Biais, décision", "Ancrage, cadrage, aversion à la perte expliqués par leur découvreur. Long : lisez un chapitre à la fois."],
+    ["Comment se faire des amis — Dale Carnegie", "Traduction · B1", "Sympathie", "Le classique de 1936, toujours pertinent sur l'écoute et l'intérêt sincère. Chapitres courts, parfait pour lire en français."]
+  ]],
+  ["Communication & psychologie — vidéos en français", [
+    ["La Tronche en Biais", "YouTube · B2", "Biais cognitifs, esprit critique", "Vulgarisation sur les biais et les arguments fallacieux. Excellent complément à la page Psychologie, et du français parlé naturel."],
+    ["Hygiène Mentale", "YouTube · B2", "Esprit critique", "Comment raisonner et évaluer une preuve. Débit posé, très clair."],
+    ["Fouloscopie (Mehdi Moussaïd)", "YouTube · B1–B2", "Comportements collectifs", "Un chercheur explique comment les foules et les groupes se comportent — utile pour comprendre les réunions et la pensée de groupe."]
+  ]],
+  ["Films — l'art de la parole", [
+    ["Ridicule (1996, Patrice Leconte)", "Film · B2+", "Esprit, rhétorique", "À la cour de Versailles, un bon mot peut faire une carrière, un silence la détruire. Le meilleur film sur l'esprit français et le pouvoir de la parole."],
+    ["Cyrano de Bergerac (1990, avec Gérard Depardieu)", "Film en vers · C1", "Diction, éloquence", "La tirade du nez est un exercice de diction légendaire. Essayez de la dire à voix haute avec le prompteur."],
+    ["12 hommes en colère (1957)", "Film doublé · B1", "Persuasion", "Un juré en convainc onze autres par les questions et la patience. Regardez-le en version française."]
+  ]],
+  ["YouTube — pronunciation & listening", [
+    ["Français avec Pierre", "YouTube · A2–B2", "Grammar + pronunciation", "Clear explanations in slow French, one topic per video. Search “Français avec Pierre prononciation” for the u/ou and nasal videos that match the Prononciation page."],
+    ["innerFrench (Hugo)", "YouTube + podcast · B1–B2", "Ear, natural speed", "Interesting topics told in clear, slightly slowed French, all in French. The best bridge between “lesson French” and real conversation."],
+    ["Easy French", "YouTube · all levels", "Real spoken French", "Street interviews with double subtitles. You hear real people, real accents, and the <i>du coup / en fait / bah</i> of everyday speech."],
+    ["Comme une Française (Géraldine)", "YouTube · B1+", "Spoken vs. written French, culture", "Explains what French people actually say (and what textbooks pretend). Good for sounding natural at the office."],
+    ["HugoDécrypte", "YouTube · B2+", "Native-speed news", "Daily news explained quickly. Hard at first — that's the point. Use speed 0.85 and French subtitles."],
+    ["Linguisticae", "YouTube · B2+", "Etymology, history of French", "A linguist explaining where French comes from — the native version of the Étymologie page."]
+  ]],
+  ["Podcasts & radio — for the commute", [
+    ["Journal en français facile (RFI)", "Podcast, 10 min daily · A2–B1", "Ear, news vocabulary", "Daily news read slowly with simple vocabulary; transcripts on the RFI site. Listen once, read the transcript, listen again."],
+    ["innerFrench podcast", "Podcast · B1–B2", "Listening stamina", "Long episodes in clear French; transcripts available. Great for the car."],
+    ["France Culture / France Inter", "Radio · C1", "Rich vocabulary, culture", "When B2 feels easy. Pick any subject you already know (tech, history) so context helps you."]
+  ]],
+  ["Livres — easy to hard", [
+    ["Le Petit Nicolas — Goscinny & Sempé", "Short stories · B1", "Spoken French of a child, humour", "Short, funny, the voice of a kid speaking (familiar register). Read aloud: excellent pronunciation practice."],
+    ["Le Petit Prince — Saint-Exupéry", "Novella · B1", "Literary French, simple sentences", "Short and quoted everywhere in France (« On ne voit bien qu'avec le cœur »). Get an edition with the audiobook and read along."],
+    ["Maigret series — Georges Simenon", "Crime novels · B1–B2", "Reading fluency", "Simenon wrote with a deliberately small vocabulary. Short, gripping, 1950s France. One per month builds reading speed."],
+    ["L'Étranger — Albert Camus", "Novel · B2", "Passé composé, short sentences", "Written almost entirely in short, simple sentences in the passé composé — the tense you use when telling what you did."],
+    ["Astérix — Goscinny & Uderzo", "Comics · B2+", "Puns, culture, Latin", "Every page is wordplay and French clichés. If you get the jokes, you understand France. Names are puns too (<i>Abérarix, Panoramix</i>)."],
+    ["Honni soit qui mal y pense — Henriette Walter", "Essay · B2+", "Etymology FR↔EN", "The history of French and English borrowing from each other. The source of most patterns on the Étymologie page."],
+    ["Grammaire progressive du français (CLE International)", "Workbook · by level", "Grammar with exercises", "One rule on the left page, exercises on the right, answers in a separate booklet. Choose the <i>intermédiaire</i> level."],
+    ["Bescherelle — La conjugaison pour tous", "Reference", "Verbs", "The book every French person used at school. Look up any verb, see all tenses."]
+  ]],
+  ["Films", [
+    ["Bienvenue chez les Ch'tis (2008)", "Comedy", "Accents, pronunciation", "The whole film is about pronunciation: a southerner discovers the northern Ch'ti accent. Funny and you will hear exactly what “standard” French is."],
+    ["Intouchables (2011)", "Comedy-drama", "Two registers", "A street-talking young man and a rich aristocrat: you hear familiar and very formal French side by side."],
+    ["Le Dîner de cons (1998)", "Comedy", "Clear diction, timing", "Theatre adaptation: one apartment, lots of dialogue spoken clearly. Ideal first film with French subtitles."],
+    ["Le Fabuleux Destin d'Amélie Poulain (2001)", "Comedy", "Narration", "A calm narrator describes everything — perfect listening practice and very visual, so you can follow."],
+    ["Le Prénom (2012)", "Comedy", "Fast natural conversation", "A dinner among friends turns into an argument. Real fast French, overlapping voices — a challenge for B2."],
+    ["OSS 117 : Le Caire, nid d'espions (2006)", "Parody", "Culture, irony", "A clueless French spy in the 1950s. Endless quotes French colleagues use at lunch."]
+  ]],
+  ["Series", [
+    ["Caméra Café", "Office sitcom · 3-min episodes", "Office French!", "Filmed from the coffee machine of a French company. Short episodes, pure office slang and politics. The most useful thing on this list for work."],
+    ["Dix pour cent (Call My Agent!)", "Netflix · B2", "Work French, phone calls", "A Paris talent agency: meetings, negotiations, phone calls, very current spoken French."],
+    ["Kaamelott", "Comedy · short episodes", "Culture, catchphrases", "King Arthur's court with modern dialogue. Its lines (<i>« C'est pas faux »</i>) are quoted constantly in French offices, especially in IT."],
+    ["Lupin", "Netflix · B1–B2", "Modern standard French", "Gripping, so you keep watching. Clear modern Paris French."]
+  ]]
+];
+document.getElementById("recs").innerHTML = R.map(function (s) {
+  return "<h2>" + s[0] + '</h2><div class="grid">' + s[1].map(function (r) {
+    return '<div class="card rec"><h3>' + r[0] + '</h3><div class="meta">' + r[1] + '</div><p class="why"><b>Trains:</b> ' + r[2] + "</p><p class=\"why\"><b>Why:</b> " + r[3] + "</p></div>";
+  }).join("") + "</div>";
+}).join("");
+</script>
+</body>
+</html>

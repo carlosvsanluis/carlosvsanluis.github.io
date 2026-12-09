@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expressions fran&ccedil;aises</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .filters button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .filters button.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  body.hide .reveal { filter: blur(6px); cursor: pointer; }
+  body.hide .reveal.shown { filter: none; }
+  .saying .ex { margin-top: 6px; font-size: .92rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>Expressions &amp; tournures</h1>
+<p class="lead">Images first: French idioms are little pictures (a sheep, a rabbit, a pear). Picture the literal scene, then attach the meaning.
+Use one new expression per day, at work or at home, until it comes out naturally.</p>
+<div class="filters" id="filters"></div>
+<label class="small"><input type="checkbox" id="hide"> Test yourself: blur the meanings (click to reveal)</label>
+<div class="grid" id="list" style="margin-top:14px"></div>
+
+<h2>Office French &mdash; emails and meetings</h2>
+<p>Ready-made phrases. These are what make you sound fluent at work, more than any idiom.</p>
+<div class="table-wrap"><table id="office"></table></div>
+<div class="tip"><b>Tu or vous?</b> In most French IT teams colleagues say <i>tu</i> quickly. Use <i>vous</i> with management you don't know, external suppliers and
+in first emails &mdash; and wait for the other person to switch. "On peut se tutoyer ?" is the polite way to ask.</div>
+</div>
+
+<script>
+L.nav("fr", "expressions.html");
+var F = "fr-FR";
+// cat, expression, register, literal, meaning, English equivalent, example, tidbit
+var E = [
+  ["Bureau", "Ce n'est pas la mer à boire.", "courant", "It's not the sea to drink.", "It's not that hard.", "It's not rocket science.", "Une migration de 200 lignes ? Ce n'est pas la mer à boire."],
+  ["Bureau", "Il ne faut pas mettre la charrue avant les bœufs.", "courant", "Don't put the plough before the oxen.", "Do things in the right order.", "Don't put the cart before the horse.", "On teste en recette d'abord : il ne faut pas mettre la charrue avant les bœufs."],
+  ["Bureau", "Avoir du pain sur la planche.", "courant", "To have bread on the board.", "To have a lot of work ahead.", "To have a lot on one's plate.", "Avec la mise en production vendredi, on a du pain sur la planche."],
+  ["Bureau", "Mettre les points sur les i.", "courant", "To put the dots on the i's.", "To make something very clear, firmly.", "To spell it out.", "J'ai dû mettre les points sur les i : pas de déploiement pendant le gel.", "Medieval scribes added dots so the i would not be confused with the strokes of u, m, n."],
+  ["Bureau", "Revenons à nos moutons.", "courant", "Let's go back to our sheep.", "Let's get back to the subject.", "Back to the matter at hand.", "Bon, revenons à nos moutons : le flux est en erreur depuis quand ?", "From a 15th-century comic play (<i>La Farce de Maître Pathelin</i>): a judge keeps bringing a confused trial back to some stolen sheep."],
+  ["Bureau", "Ce n'est pas mon rayon.", "courant", "It's not my shelf (department).", "It's not my area.", "Not my department.", "La comptabilité, ce n'est pas mon rayon."],
+  ["Bureau", "Chercher midi à quatorze heures.", "courant", "To look for noon at 2 pm.", "To overcomplicate things.", "To overthink it.", "Pas besoin d'un plugin, ne cherche pas midi à quatorze heures : une vue suffit."],
+  ["Bureau", "Couper la poire en deux.", "courant", "To cut the pear in two.", "To compromise.", "To meet halfway / split the difference.", "Tu veux mardi, il veut jeudi : coupons la poire en deux, mercredi."],
+  ["Bureau", "Faire d'une pierre deux coups.", "courant", "To make two hits with one stone.", "To get two results with one action.", "To kill two birds with one stone.", "En corrigeant le rôle, on fait d'une pierre deux coups."],
+  ["Bureau", "Tomber à pic.", "courant", "To fall at the peak.", "To arrive at the perfect moment.", "Perfect timing.", "Ton message tombe à pic, j'allais t'appeler."],
+  ["Bureau", "Faire le point.", "courant", "To make the point.", "To review where things stand.", "To take stock / have a status meeting.", "On fait le point demain à 10 h ?"],
+  ["Imagées", "Il y a anguille sous roche.", "courant", "There's an eel under the rock.", "Something is being hidden.", "Something's fishy.", "Le flux tourne bien mais les chiffres sont faux… il y a anguille sous roche."],
+  ["Imagées", "Appeler un chat un chat.", "courant", "To call a cat a cat.", "To speak plainly.", "To call a spade a spade.", "Appelons un chat un chat : ce n'est pas prêt."],
+  ["Imagées", "Poser un lapin.", "familier", "To put down a rabbit.", "Not to show up to a meeting.", "To stand someone up.", "Il m'a posé un lapin à la réunion."],
+  ["Imagées", "Avoir d'autres chats à fouetter.", "courant", "To have other cats to whip.", "To have more important things to do.", "To have other fish to fry.", "Désolé, j'ai d'autres chats à fouetter cette semaine."],
+  ["Imagées", "Coûter les yeux de la tête.", "courant", "To cost the eyes of the head.", "To be very expensive.", "To cost an arm and a leg.", "Cette licence coûte les yeux de la tête."],
+  ["Imagées", "Quand les poules auront des dents.", "courant", "When hens have teeth.", "Never.", "When pigs fly.", "Ce projet ? Il sera fini quand les poules auront des dents."],
+  ["Imagées", "Il pleut des cordes.", "courant", "It's raining ropes.", "It's raining very hard.", "It's raining cats and dogs.", "Prends un parapluie, il pleut des cordes."],
+  ["Imagées", "Les carottes sont cuites.", "familier", "The carrots are cooked.", "It's over, nothing more can be done.", "The game is up.", "Le serveur a tout effacé sans sauvegarde… les carottes sont cuites."],
+  ["Imagées", "Mettre son grain de sel.", "courant", "To put in one's grain of salt.", "To give an opinion nobody asked for.", "To put in one's two cents.", "Il faut toujours qu'il mette son grain de sel."],
+  ["Imagées", "En faire tout un fromage.", "familier", "To make a whole cheese of it.", "To exaggerate a small problem.", "To make a mountain out of a molehill.", "C'est une faute de frappe, n'en fais pas tout un fromage."],
+  ["Imagées", "Avoir le cafard.", "courant", "To have the cockroach.", "To feel down.", "To have the blues.", "Le dimanche soir, j'ai un peu le cafard.", "Baudelaire made <i>le cafard</i> mean melancholy in the 1850s."],
+  ["Imagées", "Avoir un poil dans la main.", "familier", "To have a hair in your hand.", "To be lazy.", "To be bone idle.", "Lui, il a un poil dans la main.", "The image: a palm that never works is so idle that hair grows on it."],
+  ["Proverbes", "Petit à petit, l'oiseau fait son nid.", "proverbe", "Little by little, the bird builds its nest.", "Slow steady effort succeeds.", "Slow and steady wins the race.", "Dix minutes de français par jour : petit à petit, l'oiseau fait son nid."],
+  ["Proverbes", "C'est en forgeant qu'on devient forgeron.", "proverbe", "It's by forging that you become a blacksmith.", "You learn by doing.", "Practice makes perfect.", "Tu fais des fautes ? C'est en forgeant qu'on devient forgeron."],
+  ["Proverbes", "Qui ne tente rien n'a rien.", "proverbe", "Who tries nothing has nothing.", "You have to take chances.", "Nothing ventured, nothing gained.", "Propose-le en réunion, qui ne tente rien n'a rien."],
+  ["Proverbes", "L'habit ne fait pas le moine.", "proverbe", "The robe does not make the monk.", "Appearances deceive.", "Don't judge a book by its cover.", "Son interface est moche, mais l'habit ne fait pas le moine."],
+  ["Proverbes", "Il ne faut pas vendre la peau de l'ours avant de l'avoir tué.", "proverbe", "Don't sell the bear's skin before you've killed it.", "Don't celebrate too early.", "Don't count your chickens before they hatch.", "Attends la validation en recette : il ne faut pas vendre la peau de l'ours…"],
+  ["Oral", "Du coup", "familier", "Of the blow.", "So / therefore (used everywhere, sometimes as filler).", "So…", "Le flux était coupé, du coup je l'ai relancé."],
+  ["Oral", "Ça marche.", "courant", "That walks.", "OK, agreed / that works.", "Sounds good.", "— On se voit à 14 h ? — Ça marche."],
+  ["Oral", "Pas de souci.", "courant", "No worry.", "No problem / sure.", "No worries.", "— Tu peux regarder ce ticket ? — Pas de souci."],
+  ["Oral", "Avoir la flemme.", "familier", "To have the laziness.", "To not feel like doing something.", "Can't be bothered.", "J'ai la flemme de refaire l'export."],
+  ["Oral", "Bon ben…", "familier", "Good well…", "Well then (to close or change topic).", "Right then…", "Bon ben, je vous laisse, bonne soirée !"],
+  ["Oral", "C'est pas tes oignons !", "familier", "Those aren't your onions!", "None of your business (playful).", "Mind your own business!", "— Tu gagnes combien ? — C'est pas tes oignons !"]
+];
+var cats = ["Tout", "Bureau", "Imagées", "Proverbes", "Oral"];
+var cur = "Tout";
+function draw() {
+  document.getElementById("filters").innerHTML = cats.map(function (c) {
+    return '<button type="button" class="' + (c === cur ? "on" : "") + '" data-c="' + c + '">' + c + "</button>";
+  }).join("");
+  document.getElementById("list").innerHTML = E.filter(function (e) { return cur === "Tout" || e[0] === cur; }).map(function (e) {
+    return '<div class="card saying"><div class="fr">' + L.esc(e[1]) + " " + L.sayBtn(e[1], F) + "</div>" +
+      '<span class="tag">' + e[2] + "</span>" +
+      '<div class="lit">' + L.esc(e[3]) + "</div>" +
+      '<div class="use reveal"><b>' + L.esc(e[4]) + "</b><br>EN: " + L.esc(e[5]) + "</div>" +
+      '<div class="ex">&laquo; ' + L.esc(e[6]) + " &raquo; " + L.sayBtn(e[6], F) + "</div>" +
+      (e[7] ? '<div class="small" style="margin-top:6px">&#128161; ' + e[7] + "</div>" : "") + "</div>";
+  }).join("");
+}
+document.getElementById("filters").addEventListener("click", function (ev) { var c = ev.target.getAttribute("data-c"); if (c) { cur = c; draw(); } });
+document.getElementById("hide").onchange = function () { document.body.classList.toggle("hide", this.checked); };
+document.getElementById("list").addEventListener("click", function (ev) { var r = ev.target.closest(".reveal"); if (r) r.classList.toggle("shown"); });
+draw();
+
+var O = [
+  ["Pour faire suite à notre échange,", "Following up on our conversation,", "email opening"],
+  ["Je me permets de vous relancer concernant…", "I'm following up on… (polite reminder)", "when nobody answered"],
+  ["Je reviens vers vous dès que possible.", "I'll get back to you as soon as possible.", "email"],
+  ["Vous trouverez ci-joint…", "Please find attached…", "email"],
+  ["N'hésitez pas à revenir vers moi si besoin.", "Don't hesitate to get back to me.", "email closing"],
+  ["Je reste à votre disposition.", "I remain at your disposal.", "formal closing"],
+  ["Merci par avance.", "Thanks in advance.", "email"],
+  ["Bien cordialement, / Cordialement,", "Kind regards, / Regards,", "signature (Bien cordialement = warmer)"],
+  ["C'est noté.", "Noted.", "reply"],
+  ["Je regarde ça et je te dis.", "I'll look into it and let you know.", "oral / Teams"],
+  ["On fait un point rapide ?", "Shall we have a quick sync?", "Teams"],
+  ["Est-ce que tu peux me confirmer que… ?", "Can you confirm that…?", "email / Teams"],
+  ["Si je comprends bien, …", "If I understand correctly, …", "meeting: rephrase to check"],
+  ["Je n'ai pas bien saisi, tu peux répéter ?", "I didn't quite get that, can you repeat?", "meeting: no shame, use it"],
+  ["Je ne suis pas tout à fait d'accord.", "I don't entirely agree.", "meeting: polite disagreement"]
+];
+document.getElementById("office").innerHTML = "<tr><th>Français</th><th>English</th><th>When</th></tr>" + O.map(function (o) {
+  return "<tr><td><b>" + L.esc(o[0]) + "</b> " + L.sayBtn(o[0].replace(/ \/ .*/, ""), F) + "</td><td>" + L.esc(o[1]) + '</td><td class="small">' + o[2] + "</td></tr>";
+}).join("");
+</script>
+</body>
+</html>

@@ -315,20 +315,21 @@ footer{padding-top:28px}
 }
 
 
-/* hero video: a thumbnail with a play button; the YouTube player loads only on click */
-.hero-video{position:relative;aspect-ratio:16/9;border-radius:var(--r-media);overflow:hidden;box-shadow:var(--depth-16);background:#0e1726}
-.hero-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.hero-video .yt-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
-.hero-video .yt-play img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;box-shadow:none}
-.yt-btn{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(14,23,38,.78);transition:background .2s,transform .2s}
-.yt-btn::after{content:"";position:absolute;left:29px;top:22px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
-.yt-play:hover .yt-btn,.yt-play:focus-visible .yt-btn{background:#2a446f;transform:scale(1.06)}
-.hero-cap{margin-top:12px;font-size:13.5px;color:var(--ink-2);text-align:right}
 
 /* world map right after the key figures */
 #world{padding:56px 0 8px}
 .map-top{margin-top:0}
 .map-top h3{font-size:clamp(24px,3.2vw,30px)}
+
+/* Power BI AI Summary Template band: lavender, after the white chatbot band */
+#webstory{padding:0;margin:0}
+#webstory .demo::before{background:var(--grad-hero)}
+#webstory .demo-intro img{aspect-ratio:auto}
+
+/* Bilingual band: white, after the lavender Power BI band */
+#bilingual{padding:0;margin:0}
+#bilingual .demo::before{background:var(--bg)}
+#bilingual .demo-intro img{aspect-ratio:auto}
 
 /* Static Website Chatbot band: white, after the lavender Cabin Report band */
 #chatbot{padding:0;margin:0}
@@ -446,6 +447,101 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
 }
 @media print{.cvbot,.cvbot-launch{display:none}}
 
+/* ---- story navigation (menu, chapter label, play, progress, dots) ---- */
+.top .wrap{gap:10px}
+.story-menu{font-weight:600;padding:6px 14px}
+.story-label{font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.story-ctrls{display:flex;gap:4px;margin-left:auto}
+.tbtn.round{width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:14px}
+.tbtn.play{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.toggles{margin-left:0}
+@media (max-width:640px){.story-label{display:none}.story-ctrls{margin-left:auto}}
+.story-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:var(--grad-accent);transition:width .15s linear}
+.story-dots{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:8px}
+.story-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:2px solid var(--ink-2);background:transparent;opacity:.5;cursor:pointer;transition:transform .2s,background .2s,opacity .2s}
+.story-dots button.on{background:var(--accent-2);border-color:var(--accent-2);opacity:1;transform:scale(1.3)}
+@media (max-width:1240px){.story-dots{display:none}}
+.story-overlay{position:fixed;inset:0;z-index:70;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow-y:auto;padding:96px 16px 32px}
+.story-overlay[hidden]{display:none}
+.story-overlay-in{max-width:1000px;margin:0 auto;display:grid;gap:14px}
+.story-overlay h2{font-size:clamp(26px,3.4vw,36px)}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:760px){.story-grid{grid-template-columns:1fr}}
+.story-grid button{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px;cursor:pointer;font-family:var(--font);box-shadow:var(--depth-4)}
+.story-grid button:hover,.story-grid button.on{border-color:var(--accent-2)}
+.story-grid i{font-style:normal;font:700 12px Consolas,monospace;color:var(--accent-2)}
+.story-grid b{display:block;margin:4px 0 2px;font-size:15px}
+.story-grid span{font-size:13px;color:var(--ink-2)}
+
+/* ---- hero globe ---- */
+.hero-globe{position:relative;display:grid;gap:10px;justify-items:center}
+#globeCanvas{width:100%;max-width:500px;height:auto;aspect-ratio:1;touch-action:none;cursor:grab}
+#globeCanvas.dragging{cursor:grabbing}
+#globeCanvas.onpin{cursor:pointer}
+.globe-hint{margin:-6px 0 0;font-size:12.5px;color:var(--ink-2)}
+.globe-panel{width:100%;max-width:520px;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--depth-16);text-align:left}
+.globe-panel .gp-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.globe-panel b{font-size:18px}
+.globe-panel .gp-years{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.globe-panel .gp-kind{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:200px;background:var(--accent-soft);color:var(--accent)}
+.globe-panel p{margin:6px 0 0;font-size:14px;color:var(--ink-2)}
+.globe-panel .gp-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.globe-panel .gp-links a{font-size:12.5px;font-weight:600;text-decoration:none;padding:5px 11px;border-radius:200px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.globe-panel .gp-links a:hover{border-color:var(--accent-2)}
+.globe-panel .gp-nav{display:flex;gap:6px}
+.globe-panel .gp-nav button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+@media (max-width:900px){#globeCanvas{max-width:360px}}
+
+/* ---- interactive diagrams ---- */
+.diagram svg .node{cursor:pointer;transition:opacity .2s}
+.diagram svg .node rect{transition:stroke-width .2s,filter .2s}
+.diagram svg .node:hover rect,.diagram svg .node.hl rect,.diagram svg .node:focus rect{stroke-width:2.6;filter:drop-shadow(0 0 6px rgba(75,163,242,.55))}
+.diagram svg .node:focus{outline:none}
+.diagram svg.dim .node:not(.hl),.diagram svg.dim .edge:not(.hl){opacity:.22}
+.diagram svg .edge{transition:opacity .2s,stroke-width .2s}
+.diagram svg .edge.hl{stroke-width:2.6}
+.diagram svg .particle{fill:#4ba3f2;pointer-events:none}
+.diagram svg .particle.alt{fill:#b39ddb}
+.diagram svg.dim .particle:not(.hl){opacity:.15}
+.flow-info{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;min-height:62px}
+.flow-info b{display:block;font-size:14.5px;color:var(--ink)}
+.flow-info span{color:var(--ink-2)}
+.flow-info .hint{color:var(--ink-2);font-style:italic}
+@media (prefers-reduced-motion:no-preference){
+  .diagram svg .arrow-a{stroke-dasharray:4 3;animation:flowDash 1.2s linear infinite}
+  @keyframes flowDash{to{stroke-dashoffset:-14}}
+}
+
+
+/* ---- personal projects: flip cards ---- */
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.pcards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.pcards{grid-template-columns:1fr}}
+.pcard{position:relative;height:300px;perspective:1100px;border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit}
+.pcard-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--ease-ms)}
+.pcard.flipped .pcard-in{transform:rotateY(180deg)}
+@media (hover:hover){.pcard:hover .pcard-in{transform:rotateY(180deg)}}
+.pface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r-card);border:1px solid var(--line);background:var(--surface);box-shadow:var(--depth-4);padding:22px;display:flex;flex-direction:column;overflow:hidden}
+.pface.front{align-items:flex-start;justify-content:space-between;cursor:pointer}
+.pface.front::before{content:"";position:absolute;inset:auto -40% -60% auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--pc) 0%,transparent 68%);opacity:.22}
+.plogo{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 45%,#0e1726));box-shadow:0 10px 24px color-mix(in srgb,var(--pc) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.25);color:#fff}
+.plogo svg{width:40px;height:40px}
+.pface h3{font-size:21px;margin:0}
+.pface .pline{margin:6px 0 0;color:var(--ink-2);font-size:14.5px}
+.pface .pmeta{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:12.5px;color:var(--ink-2)}
+.pface .pmeta .turn{font-weight:600;color:var(--pc)}
+.pstatus{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:200px;border:1px solid color-mix(in srgb,var(--pc) 50%,transparent);color:var(--pc)}
+.pface.back{transform:rotateY(180deg);cursor:pointer;gap:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 16%,var(--surface)),var(--surface))}
+.pface.back h4{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.pface.back h4 i{width:10px;height:10px;border-radius:3px;background:var(--pc)}
+.pface.back ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13.5px;color:var(--ink)}
+.pface.back .ptags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.pface.back .ptags span{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:200px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+.pface.back .pgo{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:var(--pc)}
+.pface.back .pflip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:200px;padding:4px 10px;font:600 12px var(--font);cursor:pointer}
+.pcard:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px;border-radius:var(--r-card)}
+@media (prefers-reduced-motion:reduce){.pcard-in{transition:none}}
+
 /* ---- Motion: fade-up on scroll, hover depth (off when the user prefers reduced motion) ---- */
 :root{--depth-16:0 6.4px 14.4px rgba(0,0,0,.13),0 1.2px 3.6px rgba(0,0,0,.11);--ease-ms:cubic-bezier(.1,.9,.2,1)}
 @media (prefers-reduced-motion:no-preference){
@@ -463,18 +559,12 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#">Carlos San Luis</a>
-    <nav class="nav">
-      <a href="#projects"><span class="en">Projects</span><span class="fr">Projets</span></a>
-      <a href="#experience"><span class="en">Experience</span><span class="fr">Parcours</span></a>
-      <a href="#discret">Discret</a>
-      <a href="#demo">Demo</a>
-      <a href="#cynthia">Cynth-ia</a>
-      <a href="#cabinreport">Cabin Report</a>
-      <a href="#chatbot">Chatbot</a>
-      <a href="#expertise"><span class="en">Expertise</span><span class="fr">Expertise</span></a>
-      <a href="#stack"><span class="en">Stack</span><span class="fr">Technologies</span></a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <button class="tbtn story-menu" id="storyMenuBtn" type="button" aria-controls="storyMenu" aria-haspopup="true">☰ Menu</button>
+    <span class="story-label" id="storyLabel"></span>
+    <div class="story-ctrls">
+      <button class="tbtn round" id="storyPrev" type="button" aria-label="Previous chapter / Chapitre précédent">‹</button>
+      <button class="tbtn round" id="storyNext" type="button" aria-label="Next chapter / Chapitre suivant">›</button>
+    </div>
     <div class="toggles">
       <button class="tbtn" id="langBtn" aria-label="Switch language">EN</button>
       <button class="tbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
@@ -482,8 +572,18 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
   </div>
 </header>
 
+<div class="story-progress" id="storyProgress"></div>
+<nav class="story-dots" id="storyDots" aria-label="Chapters / Chapitres"></nav>
+<nav class="story-overlay" id="storyMenu" aria-label="Chapters / Chapitres" hidden>
+  <div class="story-overlay-in">
+    <div class="eyebrow"><span class="en">Contents</span><span class="fr">Sommaire</span></div>
+    <h2><span class="en">My portfolio in chapters</span><span class="fr">Mon portfolio en chapitres</span></h2>
+    <div class="story-grid" id="storyGrid"></div>
+  </div>
+</nav>
+
 <!-- HERO -->
-<div class="hero">
+<div class="hero" id="top">
   <div class="wrap">
    <div class="hero-copy">
     <span class="eyebrow"><span class="en">Microsoft Power Platform · Dynamics 365 · Azure</span><span class="fr">Microsoft Power Platform · Dynamics 365 · Azure</span></span>
@@ -492,23 +592,17 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
     <p class="role fr"><strong>Architecte solutions Power Platform & Dynamics 365.</strong> Je conçois, sécurise et développe la plateforme métier Microsoft : Dataverse, Power Apps, Power Automate, plug-ins C# et Custom APIs sur Azure. Quinze ans d'expérience entre le développement et le service client international.</p>
     <div class="cta">
       <a class="btn primary" href="#projects"><span class="en">See my work</span><span class="fr">Voir mes réalisations</span></a>
-      <a class="btn ghost en" href="2025CarlosCVEng.pdf" target="_blank" rel="noopener">Download CV</a>
-      <a class="btn ghost fr" href="2025CarlosCVFRE.pdf" target="_blank" rel="noopener">Télécharger le CV</a>
+      <a class="btn ghost en" href="2026CarlosCVEng.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn ghost fr" href="2026CarlosCVFRE.pdf" target="_blank" rel="noopener">Télécharger le CV</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/carlos-s-648057197/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
     <p class="where"><span class="en">Based near Rennes, Brittany · French, English</span><span class="fr">Basé près de Rennes (35) · Français, anglais</span></p>
    </div>
-   <figure class="hero-media">
-     <!-- To change the video, replace the ID in data-yt (the part after "watch?v=" in the YouTube link). -->
-     <div class="hero-video" data-yt="heG0Ak03SLY">
-       <button type="button" class="yt-play" aria-label="Lire la vidéo / Play the video">
-         <img alt="" width="480" height="360">
-         <span class="yt-btn" aria-hidden="true"></span>
-       </button>
-       <noscript><a href="https://www.youtube.com/watch?v=heG0Ak03SLY">YouTube</a></noscript>
-     </div>
-     <figcaption class="hero-cap"><span class="en">Video introduction</span><span class="fr">Présentation en vidéo</span></figcaption>
-   </figure>
+   <div class="hero-globe" id="heroGlobe">
+     <canvas id="globeCanvas" width="560" height="560" role="img" aria-label="Globe interactif des lieux où j'ai travaillé / Interactive globe of the places I have worked with"></canvas>
+     <p class="globe-hint"><span class="en">Drag to turn · click a point</span><span class="fr">Faites tourner · cliquez sur un point</span></p>
+     <div class="globe-panel" id="globePanel" aria-live="polite"></div>
+   </div>
   </div>
 </div>
 
@@ -528,7 +622,7 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
       <h3><span class="en">Working across borders</span><span class="fr">Une collaboration internationale</span></h3>
       <p class="map-cap"><span class="en">Where the teams, partners and vendors I have worked with are based.</span><span class="fr">Les pays et villes des équipes, partenaires et prestataires avec qui j'ai travaillé.</span></p>
       <div class="map" data-map="team"><img src="img/world-dots.png" alt="" width="2000" height="756" loading="lazy"><svg viewBox="0 0 1000 378" aria-hidden="true"></svg></div>
-      <ul class="map-places"><li><span class="en">Delhi</span><span class="fr">Delhi</span></li><li><span class="en">Montreal</span><span class="fr">Montréal</span></li><li><span class="en">Hyderabad (Pakistan)</span><span class="fr">Hyderabad (Pakistan)</span></li><li><span class="en">Romania</span><span class="fr">Roumanie</span></li><li><span class="en">Hong Kong</span><span class="fr">Hong Kong</span></li><li><span class="en">Taiwan</span><span class="fr">Taïwan</span></li><li><span class="en">Manila</span><span class="fr">Manille</span></li><li><span class="en">Cebu</span><span class="fr">Cebu</span></li><li><span class="en">South Africa</span><span class="fr">Afrique du Sud</span></li><li><span class="en">Dubai</span><span class="fr">Dubaï</span></li><li><span class="en">France</span><span class="fr">France</span></li><li><span class="en">Spain</span><span class="fr">Espagne</span></li><li><span class="en">Italy</span><span class="fr">Italie</span></li><li><span class="en">Australia</span><span class="fr">Australie</span></li><li><span class="en">Japan</span><span class="fr">Japon</span></li><li><span class="en">Chicago</span><span class="fr">Chicago</span></li><li><span class="en">Texas</span><span class="fr">Texas</span></li><li><span class="en">Oregon</span><span class="fr">Oregon</span></li><li><span class="en">Shenzhen</span><span class="fr">Shenzhen</span></li><li><span class="en">Shanghai</span><span class="fr">Shanghai</span></li><li><span class="en">Carentoir</span><span class="fr">Carentoir</span></li><li><span class="en">Amsterdam</span><span class="fr">Amsterdam</span></li><li><span class="en">Brussels</span><span class="fr">Bruxelles</span></li></ul>
+      <ul class="map-places"><li><span class="en">Delhi</span><span class="fr">Delhi</span></li><li><span class="en">Montreal</span><span class="fr">Montréal</span></li><li><span class="en">Hyderabad (Pakistan)</span><span class="fr">Hyderabad (Pakistan)</span></li><li><span class="en">Romania</span><span class="fr">Roumanie</span></li><li><span class="en">Hong Kong</span><span class="fr">Hong Kong</span></li><li><span class="en">Taiwan</span><span class="fr">Taïwan</span></li><li><span class="en">Manila</span><span class="fr">Manille</span></li><li><span class="en">Cebu</span><span class="fr">Cebu</span></li><li><span class="en">South Africa</span><span class="fr">Afrique du Sud</span></li><li><span class="en">Dubai</span><span class="fr">Dubaï</span></li><li><span class="en">France</span><span class="fr">France</span></li><li><span class="en">Madrid</span><span class="fr">Madrid</span></li><li><span class="en">Rome</span><span class="fr">Rome</span></li><li><span class="en">Laguna</span><span class="fr">Laguna</span></li><li><span class="en">Australia</span><span class="fr">Australie</span></li><li><span class="en">Japan</span><span class="fr">Japon</span></li><li><span class="en">Chicago</span><span class="fr">Chicago</span></li><li><span class="en">Texas</span><span class="fr">Texas</span></li><li><span class="en">Oregon</span><span class="fr">Oregon</span></li><li><span class="en">Shenzhen</span><span class="fr">Shenzhen</span></li><li><span class="en">Shanghai</span><span class="fr">Shanghai</span></li><li><span class="en">Carentoir</span><span class="fr">Carentoir</span></li><li><span class="en">Amsterdam</span><span class="fr">Amsterdam</span></li><li><span class="en">Brussels</span><span class="fr">Bruxelles</span></li></ul>
     </div>
   </section>
 
@@ -886,6 +980,17 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
 
   </section>
 
+  <!-- PERSONAL PROJECTS: FLIP CARDS -->
+  <section id="street" aria-label="Projets personnels / Personal projects">
+    <div class="sec-head">
+      <div class="k"><span class="en">Personal projects</span><span class="fr">Projets personnels</span></div>
+      <h2><span class="en">Seven projects I built on my own</span><span class="fr">Sept projets construits par moi-même</span></h2>
+      <p class="en">Hover or tap a card to turn it over, then click the back to open the project.</p>
+      <p class="fr">Survolez ou touchez une carte pour la retourner, puis cliquez sur le verso pour ouvrir le projet.</p>
+    </div>
+    <div class="pcards" id="pcards"></div>
+  </section>
+
   <!-- DISCRET -->
   <section id="discret">
     <div class="demo">
@@ -1112,6 +1217,106 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
     </div>
   </section>
 
+  <!-- POWER BI AI SUMMARY TEMPLATE -->
+  <section id="webstory">
+    <div class="demo">
+      <div class="demo-intro"><div>
+      <div class="k"><span class="en">Personal project · Data story</span><span class="fr">Projet personnel · Récit de données</span></div>
+      <h2><span class="en">Power BI AI Summary Template: a report told as a story</span><span class="fr">Power BI AI Summary Template : un rapport raconté comme une histoire</span></h2>
+      <p class="en">A reusable template that turns a Power BI report into an interactive story of 11 chapters, each with a conclusion written as an AI summary. The demo follows WorldElectricBrand, a fictional electronics web shop (laptops, home servers, security, cameras, e-bikes and small electric cars): international buyers, website visitors, and a chat that gives product information, discounts and sale alerts.</p>
+      <p class="fr">Un modèle réutilisable qui transforme un rapport Power BI en histoire interactive de 11 chapitres, chacun conclu par un résumé IA. La démo suit WorldElectricBrand, une boutique en ligne d'électronique fictive (ordinateurs, serveurs domestiques, sécurité, caméras, vélos et petites voitures électriques) : acheteurs internationaux, visiteurs du site, et un chat qui donne des infos produit, des remises et des alertes promo.</p>
+      <span class="status"><span class="en">Fictional data</span><span class="fr">Données fictives</span></span>
+      </div><img src="img/webstory.jpg" alt="WorldElectricBrand data story cover / Couverture du récit de données WorldElectricBrand" loading="lazy" width="1200" height="716"></div>
+
+      <div class="cyn-cols">
+        <div>
+          <p class="cyn-h"><span class="en">What the story shows</span><span class="fr">Ce que montre l'histoire</span></p>
+          <ol class="cyn-steps en">
+            <li><span><b>A rotating globe and an interactive map</b> of buyers in 26 countries.</span></li>
+            <li><span><b>Charts</b> for seasons and sale events, chat hours, topics, the chat-to-purchase funnel and discount impact.</span></li>
+            <li><span><b>Replayed conversations</b> in a phone, six recommended actions, and an "Ask the report" assistant.</span></li>
+          </ol>
+          <ol class="cyn-steps fr">
+            <li><span><b>Un globe en rotation et une carte interactive</b> des acheteurs dans 26 pays.</span></li>
+            <li><span><b>Des graphiques</b> sur les saisons et les soldes, les heures du chat, les sujets, l'entonnoir du chat à l'achat et l'effet des remises.</span></li>
+            <li><span><b>Des conversations rejouées</b> dans un téléphone, six actions recommandées et un assistant « Interroger le rapport ».</span></li>
+          </ol>
+        </div>
+        <div>
+          <p class="cyn-h"><span class="en">How it is built</span><span class="fr">Construction</span></p>
+          <div class="cyn-users">
+            <div class="cyn-user">
+              <h4><span class="en">Fictional dataset</span><span class="fr">Jeu de données fictif</span></h4>
+              <p class="en">A Python script generates one year of visits, orders and chats as a Power BI star schema (7 tables).</p>
+              <p class="fr">Un script Python génère une année de visites, de commandes et de chats sous forme de modèle en étoile Power BI (7 tables).</p>
+            </div>
+            <div class="cyn-user">
+              <h4><span class="en">Story page</span><span class="fr">Page récit</span></h4>
+              <p class="en">HTML, CSS and JavaScript with no library: chapter menu, progress bar, play mode, FR/EN, light and dark themes.</p>
+              <p class="fr">HTML, CSS et JavaScript sans bibliothèque : sommaire des chapitres, barre de progression, mode lecture, FR/EN, thèmes clair et sombre.</p>
+            </div>
+          </div>
+          <div class="cyn-tags"><span>Power BI</span><span>Python</span><span>JavaScript</span><span>SVG · Canvas</span><span><span class="en">AI summaries</span><span class="fr">Résumés IA</span></span></div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="web/index.html"><span class="en">Open the data story</span><span class="fr">Ouvrir le récit de données</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BILINGUAL -->
+  <section id="bilingual">
+    <div class="demo">
+      <div class="demo-intro"><div>
+      <div class="k"><span class="en">Personal project · Full website</span><span class="fr">Projet personnel · Site complet</span></div>
+      <h2><span class="en">Bilingual: French and English communication exercises</span><span class="fr">Bilingual : exercices de communication en français et en anglais</span></h2>
+      <p class="en">A complete static website to practise French and English communication: pronunciation you can listen to, word origins, expressions, exercises, and a communication track (think, write, speak, psychology, game theory). A built-in speaking coach listens to you and measures your delivery.</p>
+      <p class="fr">Un site statique complet pour travailler la communication en français et en anglais : une prononciation à écouter, l'origine des mots, des expressions, des exercices, et un parcours de communication (penser, rédiger, s'exprimer, psychologie, théorie des jeux). Un coach de prise de parole intégré vous écoute et mesure votre élocution.</p>
+      <span class="status ok"><span class="en">Live on this site</span><span class="fr">En ligne sur ce site</span></span>
+      </div><img src="img/bilingual.jpg" alt="Bilingual site, French home page / Site Bilingual, accueil en français" loading="lazy" width="1200" height="750"></div>
+
+      <div class="cyn-cols">
+        <div>
+          <p class="cyn-h"><span class="en">What's inside</span><span class="fr">Contenu</span></p>
+          <ol class="cyn-steps en">
+            <li><span><b>Two tracks, 24 pages:</b> Français (pronunciation, etymology, expressions, exercises) and English (think, compose, deliver, psychology, game theory, practice).</span></li>
+            <li><span><b>Listen to everything:</b> the browser reads words and sentences aloud, with a choice of voice and speed.</span></li>
+            <li><span><b>Speaking coach:</b> timer, live transcript, words per minute, filler and hedge counts, and a recording to play back.</span></li>
+            <li><span><b>Keeps you going:</b> a mascot per lesson, a flip card word of the day, a progress ring, best quiz scores, a weekly checklist, “New set” on every quiz, and a little owl that answers questions.</span></li>
+          </ol>
+          <ol class="cyn-steps fr">
+            <li><span><b>Deux parcours, 24 pages :</b> Français (prononciation, étymologie, expressions, exercices) et English (penser, rédiger, s'exprimer, psychologie, théorie des jeux, entraînement).</span></li>
+            <li><span><b>Tout s'écoute :</b> le navigateur lit les mots et les phrases à voix haute, avec choix de la voix et de la vitesse.</span></li>
+            <li><span><b>Coach de prise de parole :</b> minuteur, transcription en direct, mots par minute, comptage des tics de langage, et enregistrement à réécouter.</span></li>
+            <li><span><b>Pour tenir la distance :</b> une mascotte par leçon, un mot du jour en carte à retourner, un anneau de progression, les meilleurs scores, une checklist de la semaine, « Nouvelle série » sur chaque quiz, et un petit hibou qui répond aux questions.</span></li>
+          </ol>
+        </div>
+        <div>
+          <p class="cyn-h"><span class="en">How it is built</span><span class="fr">Construction</span></p>
+          <div class="cyn-users">
+            <div class="cyn-user">
+              <h4><span class="en">Browser speech</span><span class="fr">Voix du navigateur</span></h4>
+              <p class="en">Speech synthesis and speech recognition run in the browser. Microsoft Edge offers the most natural voices.</p>
+              <p class="fr">La synthèse et la reconnaissance vocales tournent dans le navigateur. Microsoft Edge propose les voix les plus naturelles.</p>
+            </div>
+            <div class="cyn-user">
+              <h4><span class="en">No server</span><span class="fr">Sans serveur</span></h4>
+              <p class="en">Plain HTML5, CSS and JavaScript. Progress and recordings stay in the visitor's browser.</p>
+              <p class="fr">HTML5, CSS et JavaScript. La progression et les enregistrements restent dans le navigateur du visiteur.</p>
+            </div>
+          </div>
+          <div class="cyn-tags"><span>HTML5</span><span>JavaScript</span><span>Web Speech API</span><span>FR / EN</span></div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="bilingual/index.html"><span class="en">Open the full site</span><span class="fr">Ouvrir le site complet</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- EXPERTISE -->
   <section id="expertise">
     <div class="sec-head">
@@ -1245,7 +1450,7 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
   </div>
 </main>
 
-<footer>© <span id="yr">2026</span> Carlos San Luis · <a class="en" href="2025CarlosCVEng.pdf" target="_blank" rel="noopener">CV (EN)</a><a class="fr" href="2025CarlosCVFRE.pdf" target="_blank" rel="noopener">CV (FR)</a> · <span class="en">Photos: Pexels</span><span class="fr">Photos : Pexels</span></footer>
+<footer>© <span id="yr">2026</span> Carlos San Luis · <a class="en" href="2026CarlosCVEng.pdf" target="_blank" rel="noopener">CV (EN)</a><a class="fr" href="2026CarlosCVFRE.pdf" target="_blank" rel="noopener">CV (FR)</a> · <span class="en">Photos: Pexels</span><span class="fr">Photos : Pexels</span></footer>
 
 <!-- CarlosCVBot: scripted questions and answers, no server -->
 <button class="cvbot-launch" id="cvbotLaunch" type="button" aria-controls="cvbot" aria-expanded="false">
@@ -1261,6 +1466,7 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
   <p class="cvbot-foot"><button type="button" id="cvbotReset" class="cvbot-reset"><span class="en">Start over</span><span class="fr">Recommencer</span></button></p>
 </section>
 
+<script src="web/land.js"></script>
 <script>
 (function(){
   var root=document.documentElement, langBtn=document.getElementById('langBtn'), themeBtn=document.getElementById('themeBtn');
@@ -1270,7 +1476,7 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
   var lang=get('lang')||'fr';
   applyLang(lang);
   langBtn.onclick=function(){lang=lang==='en'?'fr':'en';applyLang(lang);set('lang',lang);};
-  var theme=get('theme'); if(theme) root.setAttribute('data-theme',theme);
+  var theme=get('theme')||'dark'; root.setAttribute('data-theme',theme);   // dark by default
   themeBtn.onclick=function(){
     var dark=root.getAttribute('data-theme')==='dark';
     theme=dark?'light':'dark';root.setAttribute('data-theme',theme);set('theme',theme);
@@ -1288,7 +1494,7 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
       ['Delhi','Delhi',28.61,77.21],['Montréal','Montreal',45.50,-73.57],['Hyderabad (Pakistan)','Hyderabad (Pakistan)',25.40,68.37],
       ['Roumanie','Romania',44.43,26.10],['Hong Kong','Hong Kong',22.32,114.17],['Taïwan','Taiwan',25.03,121.56],
       ['Manille','Manila',14.60,120.98],['Cebu','Cebu',10.32,123.89],['Afrique du Sud','South Africa',-26.20,28.05],
-      ['Dubaï','Dubai',25.20,55.27],['Espagne','Spain',40.42,-3.70],['Italie','Italy',41.90,12.50],
+      ['Dubaï','Dubai',25.20,55.27],['Madrid','Madrid',40.42,-3.70],['Rome','Rome',41.90,12.50],['Laguna','Laguna',14.17,121.33],
       ['Australie','Australia',-33.87,151.21],['Japon','Japan',35.68,139.69],
       ['Chicago','Chicago',41.88,-87.63],['Texas','Texas',30.27,-97.74],['Oregon','Oregon',45.52,-122.68],
       ['Shenzhen','Shenzhen',22.54,114.06],['Shanghai','Shanghai',31.23,121.47],['Carentoir','Carentoir',47.82,-2.14],
@@ -1411,9 +1617,9 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
        "I saved €60k per year on licences and storage, handled 1,170+ tickets (737 in support, 440+ changes and fixes), replaced a third-party gateway with about 15 Custom APIs, and co-wrote a development charter followed by five entities.",
        '#projects',"Voir les chiffres","See the figures"],
       ['projects',"Quels sont vos projets personnels ?","What are your personal projects?",
-       "J'en ai quatre : Discret, une extension de navigateur qui floute les données personnelles en partage d'écran ; AssurDemo, un portail d'assurance sur la Power Platform ; Cynth-ia, une application santé avec IA ; et Cabin Report, un site d'affiliation en ligne dont le blog est rédigé par des agents IA.",
-       "I have four: Discret, a browser extension that blurs personal data during screen sharing; AssurDemo, an insurance portal on Power Platform; Cynth-ia, a health app with AI; and Cabin Report, a live affiliate site whose blog is written by AI agents.",
-       '#discret',"Voir mes projets","See my projects"],
+       "J'en ai sept : Discret, une extension qui floute les données personnelles en partage d'écran ; AssurDemo, un portail d'assurance sur la Power Platform ; Cynth-ia, une application santé avec IA ; Cabin Report, un site dont le blog est rédigé par des agents IA ; le chatbot de ce site ; Power BI AI Summary, un rapport raconté comme une histoire ; et Bilingual, un site d'exercices de communication en français et en anglais.",
+       "I have seven: Discret, an extension that blurs personal data during screen sharing; AssurDemo, an insurance portal on Power Platform; Cynth-ia, a health app with AI; Cabin Report, a site whose blog is written by AI agents; this site's chatbot; Power BI AI Summary, a report told as a story; and Bilingual, a French and English communication exercise site.",
+       '#street',"Voir mes projets","See my projects"],
       ['career',"Quel est votre parcours ?","What is your background?",
        "Depuis 2021, je suis développeur web et CRM puis architecte Dynamics 365 dans un groupe international, où j'ai commencé au support technique clients. Avant l'IT, j'ai été chef de cabine en première classe pendant dix ans à Dubaï, et conseiller en assurance vie aux Philippines. Mes diplômes : BTS SIO, titre de technicien informatique et licence en management (équivalent Bac+4).",
        "Since 2021 I've been a web and CRM developer, then Dynamics 365 architect, in an international group where I started in customer technical support. Before IT, I spent ten years as a first-class cabin supervisor in Dubai, and worked in life-insurance sales in the Philippines. My degrees: BTS SIO, state-certified IT technician, and a bachelor's in management (4-year degree).",
@@ -1479,18 +1685,331 @@ button.btn{border:0;cursor:pointer;font-family:var(--font)}
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(); });
     var lb=document.getElementById('langBtn'); if(lb) lb.addEventListener('click',function(){ if(log.children.length) start(); });
   })();
-  // Hero video: show the YouTube thumbnail, load the player only when clicked (keeps the page fast).
+
+
+  // Hero globe: drag to turn, click a pin to see the place, my experience there and related projects.
+  // kind: 'home' | 'work' | 'lived' | 'study' | 'partner'. links: [anchor, label FR, label EN].
+  var GLOBE_PLACES=[
+    {fr:'Bretagne (France)',en:'Brittany (France)',years:'2021–2026',lat:48.11,lon:-1.68,kind:'home',
+     tfr:"Ma base. Je suis le référent technique de la plateforme Dynamics 365 d'un groupe international de cinq entités : architecture, sécurité, développement et gouvernance.",
+     ten:"My base. I'm the technical lead for the Dynamics 365 platform of a five-entity international group: architecture, security, development and governance.",
+     links:[['#projects','Études de cas','Case studies'],['#experience','Parcours','Experience']]},
+    {fr:'Carentoir',en:'Carentoir',years:'2021–2026',lat:47.82,lon:-2.14,kind:'work',
+     tfr:"Siège du groupe. C'est d'ici que je pilote l'architecture, la sécurité et la chaîne de mise en production du CRM pour les cinq entités.",
+     ten:"The group's head office. From here I lead the CRM's architecture, security and release pipeline for the five entities.",
+     links:[['#case-api','Couche d\'API','API layer'],['#case-security','Sécurité','Security'],['#case-alm','ALM','ALM']]},
+    {fr:'Montréal',en:'Montreal',years:'2021–2026',lat:45.50,lon:-73.57,kind:'work',
+     tfr:"Service après-vente du groupe. Ses conseillers utilisent l'espace de travail omnicanal, le chat avec l'assistant IA et les flux automatisés que j'ai mis en place.",
+     ten:"The group's after-sales team. Its agents use the omnichannel workspace, the chat with the AI assistant and the automated flows I set up.",
+     links:[['#case-service','Agents IA','AI agents'],['#case-automation','Power Automate','Power Automate']]},
+    {fr:'Roumanie',en:'Romania',years:'2021–2026',lat:44.43,lon:26.10,kind:'work',
+     tfr:"Service après-vente du groupe : dossiers clients, téléphonie et flux SAV qui créent les commandes de pièces dans l'ERP.",
+     ten:"The group's after-sales team: customer cases, telephony and after-sales flows that create spare-part orders in the ERP.",
+     links:[['#case-automation','Power Automate','Power Automate'],['#case-service','Service client','Customer service']]},
+    {fr:'Hong Kong',en:'Hong Kong',years:'2021–2026',lat:22.32,lon:114.17,kind:'supply',tfr:'Fournisseurs avec qui j\'ai travaillé pour d\'autres entreprises, et équipes commerciales de la région.',ten:'Suppliers I worked with for other companies, and the sales teams in the region.',links:[]},
+    {fr:'Shenzhen',en:'Shenzhen',years:'2021–2026',lat:22.54,lon:114.06,kind:'supply',tfr:'Fournisseurs avec qui j\'ai travaillé pour d\'autres entreprises, et équipes commerciales de la région.',ten:'Suppliers I worked with for other companies, and the sales teams in the region.',links:[]},
+    {fr:'Shanghai',en:'Shanghai',years:'2021–2026',lat:31.23,lon:121.47,kind:'supply',tfr:'Fournisseurs avec qui j\'ai travaillé pour d\'autres entreprises, et équipes commerciales de la région.',ten:'Suppliers I worked with for other companies, and the sales teams in the region.',links:[]},
+    {fr:'Taïwan',en:'Taiwan',years:'2021–2026',lat:25.03,lon:121.56,kind:'supply',tfr:'Fournisseurs avec qui j\'ai travaillé pour d\'autres entreprises, et équipes commerciales de la région.',ten:'Suppliers I worked with for other companies, and the sales teams in the region.',links:[]},
+    {fr:'Dubaï',en:'Dubai',years:'2007–2017',lat:25.2,lon:55.27,kind:'lived',tfr:'J\'y ai vécu dix ans : chef de cabine en première classe dans une compagnie aérienne internationale, puis responsable web et marketing d\'une imprimerie, où j\'ai créé l\'application Insta Prints (Android et iOS, 2012–2017), des sites WordPress et le SEO.',ten:'I lived there for ten years: first-class cabin supervisor with an international airline, then web and marketing manager for a printing company, where I created the Insta Prints app (Android and iOS, 2012–2017), WordPress sites and SEO.',links:[['#experience','Parcours','Experience'],['#service','Culture du service','Service culture']]},
+    {fr:'Manille',en:'Manila',years:'2000–2015',lat:14.6,lon:120.98,kind:'study',tfr:'Licence en management des entreprises à l\'Université de Santo Tomas (prix d\'excellence), conseil en assurance vie, puis des clients pour qui j\'ai créé des sites WordPress et HTML5 statiques avec e-mails et prise de rendez-vous.',ten:'Bachelor\'s in Business Management at the University of Santo Tomas (Excellence Award), life-insurance sales, then clients I built WordPress and static HTML5 websites for, with e-mail and scheduling.',links:[['#education','Formation','Education'],['#experience','Parcours','Experience']]},
+    {fr:'Cebu',en:'Cebu',lat:10.32,lon:123.89,kind:'support',tfr:'Centre de support pour les thèmes et plugins WordPress de mes projets web, pendant mes années de développeur WordPress.',ten:'Support hub for the WordPress themes and plugins in my web projects, during my years as a WordPress developer.',links:[['#experience','Parcours','Experience']]},
+    {fr:'Laguna',en:'Laguna',lat:14.17,lon:121.33,kind:'support',tfr:'Centre de support pour les thèmes et plugins WordPress de mes projets web, et aujourd\'hui partenaire de développement de plugins.',ten:'Support hub for the WordPress themes and plugins in my web projects, and today a plug-in development partner.',links:[['#experience','Parcours','Experience']]},
+    {fr:'Delhi',en:'Delhi',years:'2012–2017',lat:28.61,lon:77.21,kind:'dev',tfr:'Développeurs offshore de mon application Insta Prints, créée à Dubaï : applications Android et iOS.',ten:'Offshore developers for Insta Prints, the app I created in Dubai: Android and iOS apps.',links:[['#experience','Parcours','Experience']]},
+    {fr:'Hyderabad (Pakistan)',en:'Hyderabad (Pakistan)',years:'2012–2017',lat:25.4,lon:68.37,kind:'dev',tfr:'Développeurs offshore de mon application Insta Prints, créée à Dubaï : applications Android et iOS.',ten:'Offshore developers for Insta Prints, the app I created in Dubai: Android and iOS apps.',links:[['#experience','Parcours','Experience']]},
+    {fr:'Chicago',en:'Chicago',years:'2012–2015',lat:41.88,lon:-87.63,kind:'client',tfr:'Client : sites WordPress et HTML5 statiques avec envoi d\'e-mails et prise de rendez-vous.',ten:'Client: WordPress and static HTML5 websites with e-mail and scheduling features.',links:[['#experience','Parcours','Experience']]},
+    {fr:'Texas',en:'Texas',years:'2021–2026',lat:30.27,lon:-97.74,kind:'sales',tfr:'Partenaire commercial pour les ventes aux entreprises, avec des échanges importants sur le support.',ten:'Corporate sales partner, with important interactions on support too.',links:[['#experience','Parcours','Experience']]},
+    {fr:'Oregon',en:'Oregon',lat:45.52,lon:-122.68,kind:'partner',tfr:'Partenaires externes pour des plugins du CRM.',ten:'External partners for CRM plug-ins.',links:[['#expertise','Expertise','Expertise']]},
+    {fr:'Amsterdam',en:'Amsterdam',years:'2021–2026',lat:52.37,lon:4.9,kind:'sales',tfr:'Pôle commercial.',ten:'Sales hub.',links:[]},
+    {fr:'Bruxelles',en:'Brussels',years:'2012–2015',lat:50.85,lon:4.35,kind:'client',tfr:'Client web : un site réalisé pour les besoins d\'un dirigeant.',ten:'Web client: a website built for a CEO\'s needs.',links:[['#experience','Parcours','Experience']]},
+    {fr:'Madrid',en:'Madrid',lat:40.42,lon:-3.7,kind:'dev',tfr:'Développeurs externes avec qui j\'ai travaillé.',ten:'External developers I worked with.',links:[]},
+    {fr:'Rome',en:'Rome',lat:41.9,lon:12.5,kind:'dev',tfr:'Développeurs externes avec qui j\'ai travaillé.',ten:'External developers I worked with.',links:[]},
+    {fr:'Japon',en:'Japan',lat:35.68,lon:139.69,kind:'dev',tfr:'Développeurs externes avec qui j\'ai travaillé.',ten:'External developers I worked with.',links:[]},
+    {fr:'Afrique du Sud',en:'South Africa',lat:-26.2,lon:28.05,kind:'dev',tfr:'Développeurs externes avec qui j\'ai travaillé.',ten:'External developers I worked with.',links:[]},
+    {fr:'Australie',en:'Australia',years:'2012–2015',lat:-33.87,lon:151.21,kind:'client',tfr:'Client commercial pour qui j\'ai réalisé un site web.',ten:'A sales client I built a website for.',links:[]}
+  ];
   (function(){
-    var box=document.querySelector('.hero-video'); if(!box) return;
-    var id=box.getAttribute('data-yt'), btn=box.querySelector('.yt-play');
-    btn.querySelector('img').src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
-    btn.addEventListener('click',function(){
-      var f=document.createElement('iframe');
-      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
-      f.title='Carlos San Luis — vidéo / video';
-      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
-      box.replaceChildren(f);
+    var cv=document.getElementById('globeCanvas'), panel=document.getElementById('globePanel');
+    if(!cv||!window.LAND) return;
+    var KIND={home:['Base','Home base'],work:['Travail','Work'],lived:['Vécu','Lived'],study:['Études et clients','Studies and clients'],partner:['Collaboration','Collaboration'],supply:['Fournisseurs et ventes','Suppliers and sales'],dev:['Développeurs','Developers'],support:['Support','Support'],client:['Client','Client'],sales:['Ventes','Sales']};
+    var dpr=Math.min(2,window.devicePixelRatio||1), S=560; cv.width=S*dpr; cv.height=S*dpr;
+    var ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
+    var R=230, cx=S/2, cy=S/2, rot=10, tilt=25, sel=0, hover=-1, target=null, drag=null, idle=0;
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function en(){ return root.getAttribute('data-lang')==='en'; }
+    function col(v){ return getComputedStyle(root).getPropertyValue(v).trim(); }
+    function proj(lat,lon){ var la=lat*Math.PI/180, lo=(lon+rot)*Math.PI/180, t=tilt*Math.PI/180;
+      var x=Math.cos(la)*Math.sin(lo), y=Math.sin(la), z=Math.cos(la)*Math.cos(lo);
+      var y2=y*Math.cos(t)-z*Math.sin(t), z2=y*Math.sin(t)+z*Math.cos(t);
+      return [cx+R*x, cy-R*y2, z2]; }
+    var pins=[];
+    function draw(){
+      var ink2=col('--ink-2'), line=col('--line'), blue='#4ba3f2', violet='#b39ddb', amber='#f0c46a';
+      ctx.clearRect(0,0,S,S);
+      var g=ctx.createRadialGradient(cx-70,cy-80,30,cx,cy,R); g.addColorStop(0,'rgba(75,163,242,.18)'); g.addColorStop(1,'rgba(134,97,197,.08)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.fill(); ctx.strokeStyle=line; ctx.lineWidth=1; ctx.stroke();
+      ctx.fillStyle=ink2;
+      for(var i=0;i<LAND.length;i++){ var p=proj(LAND[i][0],LAND[i][1]); if(p[2]>0){ ctx.globalAlpha=0.18+0.5*p[2]; ctx.fillRect(p[0]-1.2,p[1]-1.2,2.4,2.4);} }
+      ctx.globalAlpha=1;
+      // arcs from home to the selected place
+      var home=proj(GLOBE_PLACES[0].lat,GLOBE_PLACES[0].lon), sp=GLOBE_PLACES[sel], s2=proj(sp.lat,sp.lon);
+      if(sel>0 && home[2]>0 && s2[2]>0){ ctx.strokeStyle=violet; ctx.lineWidth=2; ctx.globalAlpha=.85; ctx.beginPath();
+        var mx=(home[0]+s2[0])/2, my=(home[1]+s2[1])/2, d=Math.hypot(s2[0]-home[0],s2[1]-home[1]);
+        ctx.moveTo(home[0],home[1]); ctx.quadraticCurveTo(mx+(mx-cx)*.25, my+(my-cy)*.25-d*.25, s2[0], s2[1]); ctx.stroke(); ctx.globalAlpha=1; }
+      pins=[];
+      GLOBE_PLACES.forEach(function(pl,i){ var p=proj(pl.lat,pl.lon); if(p[2]<=0.02) return;
+        var c=pl.kind==='home'?violet:pl.kind==='partner'?blue:amber, r=(i===sel?7:i===hover?6:4.2)*(0.6+0.4*p[2]);
+        ctx.globalAlpha=0.25+0.6*p[2]; ctx.fillStyle=c; ctx.beginPath(); ctx.arc(p[0],p[1],r*2.2,0,Math.PI*2); ctx.fill();
+        ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(p[0],p[1],r,0,Math.PI*2); ctx.fill();
+        if(i===sel||i===hover){ ctx.lineWidth=2; ctx.strokeStyle='#fff'; ctx.stroke();
+          ctx.font='600 13px Segoe UI, Arial, sans-serif'; ctx.fillStyle=col('--ink'); ctx.textAlign='center'; ctx.fillText(en()?pl.en:pl.fr, p[0], p[1]-r-9); }
+        pins.push([i,p[0],p[1]]); });
+    }
+    function tick(){
+      if(target){ var dr=((target[0]-rot+540)%360)-180, dt=target[1]-tilt; rot+=dr*.08; tilt+=dt*.08; if(Math.abs(dr)<.2&&Math.abs(dt)<.2) target=null; }
+      else if(!drag && !reduce && Date.now()-idle>2500) rot+=0.12;
+      draw(); requestAnimationFrame(tick);
+    }
+    function focusOn(i){ sel=i; var pl=GLOBE_PLACES[i]; target=[-pl.lon, Math.max(-35,Math.min(45,pl.lat*0.8))]; idle=Date.now()+4000; paint(); }
+    function paint(){
+      var pl=GLOBE_PLACES[sel], k=KIND[pl.kind];
+      panel.innerHTML='<div class="gp-top"><div><b></b> <span class="gp-years"></span> <span class="gp-kind"></span></div><div class="gp-nav"><button type="button" data-d="-1" aria-label="Previous place / Lieu précédent">‹</button><button type="button" data-d="1" aria-label="Next place / Lieu suivant">›</button></div></div><p></p><div class="gp-links"></div>';
+      panel.querySelector('b').textContent=en()?pl.en:pl.fr; panel.querySelector('.gp-years').textContent=pl.years?'· '+pl.years:''; panel.querySelector('.gp-kind').textContent=en()?k[1]:k[0];
+      panel.querySelector('p').textContent=en()?pl.ten:pl.tfr;
+      var box=panel.querySelector('.gp-links'); pl.links.forEach(function(l){ var a=document.createElement('a'); a.href=l[0]; a.textContent=(en()?l[2]:l[1])+' ›'; box.appendChild(a); });
+      panel.querySelectorAll('.gp-nav button').forEach(function(b){ b.addEventListener('click',function(){ focusOn((sel+ +b.dataset.d+GLOBE_PLACES.length)%GLOBE_PLACES.length); }); });
+    }
+    function local(e){ var r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*S/r.width,(e.clientY-r.top)*S/r.height]; }
+    function hit(pt){ var best=-1, bd=14; pins.forEach(function(p){ var d=Math.hypot(p[1]-pt[0],p[2]-pt[1]); if(d<bd){bd=d;best=p[0];} }); return best; }
+    cv.addEventListener('pointerdown',function(e){ var pt=local(e); drag={x:pt[0],y:pt[1],rot:rot,tilt:tilt,moved:false}; cv.setPointerCapture(e.pointerId); target=null; });
+    cv.addEventListener('pointermove',function(e){ var pt=local(e);
+      if(drag){ var dx=pt[0]-drag.x, dy=pt[1]-drag.y; if(Math.abs(dx)+Math.abs(dy)>4){ drag.moved=true; cv.classList.add('dragging'); }
+        rot=drag.rot+dx*0.35; tilt=Math.max(-60,Math.min(60,drag.tilt+dy*0.25)); idle=Date.now(); return; }
+      hover=hit(pt); cv.classList.toggle('onpin',hover>=0); });
+    cv.addEventListener('pointerup',function(e){ var pt=local(e); cv.classList.remove('dragging');
+      if(drag && !drag.moved){ var h=hit(pt); if(h>=0) focusOn(h); } drag=null; idle=Date.now(); });
+    cv.addEventListener('pointerleave',function(){ hover=-1; });
+    var lb=document.getElementById('langBtn'); if(lb) lb.addEventListener('click',paint);
+    paint(); tick();
+  })();
+
+  // Interactive diagrams: particles flow along the arrows; hover, focus or click a block to highlight
+  // its connections and read what it does. Keys are words found in the block's label.
+  var FLOW_INFO=[
+    ['Websites',"Sites et portails","Websites and portals","Les sites du groupe appellent le CRM pour les comptes clients, la connexion et les dossiers SAV.","The group's websites call the CRM for customer accounts, sign-in and after-sales cases."],
+    ['E-shops',"E-shops","E-shops","Commandes, expéditions, avoirs et factures remontent automatiquement dans le CRM.","Orders, shipments, credit notes and invoices flow into the CRM automatically."],
+    ['Desktop',"Logiciels","Desktop software","Les logiciels du groupe utilisent les mêmes API pour l'enregistrement des produits et les comptes.","The group's software uses the same APIs for product registration and accounts."],
+    ['API Management',"Azure API Management","Azure API Management","Passerelle unique : authentification, quotas, identifiant de corrélation transmis jusqu'au CRM.","Single gateway: authentication, quotas, and a correlation ID passed through to the CRM."],
+    ['Custom APIs',"Custom APIs Dataverse","Dataverse Custom APIs","Une quinzaine d'API maîtrisées en interne, en plug-ins C# déployables séparément pour les sites et les logiciels.","About 15 in-house APIs, as C# plug-ins deployed separately for websites and software."],
+    ['Key Vault',"Azure Key Vault","Azure Key Vault","Les secrets ne sont jamais dans le code : ils sont lus via Managed Identity.","Secrets are never in code: they are read through Managed Identity."],
+    ['Application',"Application Insights","Application Insights","Journalisation et télémétrie : chaque appel est traçable du site jusqu'à l'enregistrement CRM.","Logging and telemetry: every call can be traced from the website to the CRM record."],
+    ['create',"Dataverse (déclencheur)","Dataverse (trigger)","La création ou la mise à jour d'un enregistrement déclenche le flux.","Creating or updating a record triggers the flow."],
+    ['journey',"Parcours e-shop","E-shop journey","Quand le client termine son parcours, le contrat marketing part automatiquement.","When the customer completes the journey, the marketing contract is sent automatically."],
+    ['Excel',"Fichiers Excel","Excel files","Des fichiers reçus d'équipes ou de partenaires sont lus et fusionnés dans Dataverse.","Files from teams or partners are read and merged into Dataverse."],
+    ['Automate',"Power Automate","Power Automate","Flux cloud avec références de connexion, variables d'environnement et alertes en cas d'échec.","Cloud flows with connection references, environment variables and failure alerts."],
+    ['E-mails',"E-mails","E-mails","Contrats et notifications envoyés sans action manuelle.","Contracts and notices sent with no manual step."],
+    ['merged',"Dataverse (données fusionnées)","Dataverse (merged data)","Les données Excel arrivent propres et dédoublonnées dans le CRM.","Excel data lands in the CRM cleaned and de-duplicated."],
+    ['gateway',"Passerelle de données locale","On-premises data gateway","Relie les flux cloud à l'ERP interne sans rien ouvrir sur Internet.","Connects cloud flows to the internal ERP without opening anything to the internet."],
+    ['ERP',"ERP sur site","On-premises ERP","Les dossiers SAV y créent automatiquement les commandes de pièces détachées.","After-sales cases automatically create spare-part orders there."],
+    ['Customer',"Client","Customer","Le client écrit sur le chat des sites de support et des e-shops.","The customer writes in the chat on support sites and e-shops."],
+    ['Ariann',"Ariann, assistant IA","Ariann, AI assistant","Répond en premier, en plusieurs langues, avec protection contre les robots.","Answers first, in several languages, with protection against bot traffic."],
+    ['Live Assist',"Live Assist","Live Assist","Passe la conversation à un humain quand l'IA ne suffit pas, avec l'historique.","Hands the conversation to a human when AI isn't enough, with the history."],
+    ['Human',"Conseiller","Human agent","Reprend le chat dans le Customer Service Workspace, avec routage par langue.","Takes over the chat in the Customer Service Workspace, with routing by language."],
+    ['Internal',"Équipes internes","Internal teams","Support, ventes et marketing travaillent avec Copilot au quotidien.","Support, sales and marketing work with Copilot every day."],
+    ['Copilot',"Copilot","Copilot","Déployé auprès des équipes pour rédiger, résumer et rechercher plus vite.","Rolled out to the teams to draft, summarise and search faster."]
+  ];
+  (function(){
+    var NS='http://www.w3.org/2000/svg', reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function en(){ return root.getAttribute('data-lang')==='en'; }
+    document.querySelectorAll('.diagram svg').forEach(function(svg){
+      var rects=[].slice.call(svg.querySelectorAll('rect.box, rect.box-a, rect.box-t'));
+      if(!rects.length) return;
+      var texts=[].slice.call(svg.querySelectorAll('text'));
+      var nodes=rects.map(function(r){
+        var x=+r.getAttribute('x'), y=+r.getAttribute('y'), w=+r.getAttribute('width'), h=+r.getAttribute('height');
+        var g=document.createElementNS(NS,'g'); g.setAttribute('class','node'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+        r.parentNode.insertBefore(g,r); g.appendChild(r);
+        var label=[];
+        texts.forEach(function(t){ var tx=+t.getAttribute('x'), ty=+t.getAttribute('y'); if(tx>=x&&tx<=x+w&&ty>=y&&ty<=y+h+2){ g.appendChild(t); label.push(t.textContent); } });
+        var key=label.join(' '), info=FLOW_INFO.find(function(f){ return key.indexOf(f[0])>=0; });
+        g.setAttribute('aria-label',key);
+        return {g:g,x:x,y:y,w:w,h:h,label:key,info:info,edges:[]};
+      });
+      function at(pt){ return nodes.find(function(n){ return pt.x>=n.x-10&&pt.x<=n.x+n.w+10&&pt.y>=n.y-10&&pt.y<=n.y+n.h+10; }); }
+      var edges=[];
+      svg.querySelectorAll('path.arrow, path.arrow-a').forEach(function(pth){
+        var L=pth.getTotalLength(), a=at(pth.getPointAtLength(0)), b=at(pth.getPointAtLength(L));
+        if(!a||!b) return;
+        pth.classList.add('edge');
+        var e={p:pth,a:a,b:b,L:L,alt:pth.classList.contains('arrow-a'),dots:[]};
+        a.edges.push(e); b.edges.push(e); edges.push(e);
+        for(var k=0;k<2;k++){ var c=document.createElementNS(NS,'circle'); c.setAttribute('r','3'); c.setAttribute('class','particle'+(e.alt?' alt':'')); svg.appendChild(c); e.dots.push({c:c,o:k/2+Math.random()*.2}); }
+      });
+      // info box under the diagram
+      var box=document.createElement('div'); box.className='flow-info'; svg.closest('.diagram').after(box);
+      function idle(){ box.innerHTML='<span class="hint">'+(en()?'Hover or tap a block to see what it does.':'Survolez ou touchez un bloc pour voir son rôle.')+'</span>'; }
+      var pinned=null;
+      function show(n){
+        svg.classList.add('dim'); nodes.forEach(function(m){ m.g.classList.remove('hl'); }); edges.forEach(function(e){ e.p.classList.remove('hl'); e.dots.forEach(function(d){ d.c.classList.remove('hl'); }); });
+        n.g.classList.add('hl'); n.edges.forEach(function(e){ e.p.classList.add('hl'); e.a.g.classList.add('hl'); e.b.g.classList.add('hl'); e.dots.forEach(function(d){ d.c.classList.add('hl'); }); });
+        var i=n.info; box.innerHTML='';
+        var b=document.createElement('b'); b.textContent=i?(en()?i[2]:i[1]):n.label; var sp=document.createElement('span'); sp.textContent=i?(en()?i[4]:i[3]):'';
+        box.appendChild(b); box.appendChild(sp);
+      }
+      function clear(){ if(pinned) return show(pinned); svg.classList.remove('dim'); nodes.forEach(function(m){ m.g.classList.remove('hl'); }); edges.forEach(function(e){ e.p.classList.remove('hl'); e.dots.forEach(function(d){ d.c.classList.remove('hl'); }); }); idle(); }
+      nodes.forEach(function(n){
+        n.g.addEventListener('mouseenter',function(){ show(n); }); n.g.addEventListener('mouseleave',clear);
+        n.g.addEventListener('focus',function(){ show(n); }); n.g.addEventListener('blur',clear);
+        n.g.addEventListener('click',function(){ pinned=pinned===n?null:n; pinned?show(n):clear(); });
+        n.g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pinned=pinned===n?null:n; pinned?show(n):clear(); } });
+      });
+      idle();
+      var lb=document.getElementById('langBtn'); if(lb) lb.addEventListener('click',function(){ pinned?show(pinned):idle(); });
+      if(reduce){ edges.forEach(function(e){ e.dots.forEach(function(d){ d.c.style.display='none'; }); }); return; }
+      var visible=false; new IntersectionObserver(function(en){ visible=en[0].isIntersecting; }).observe(svg);
+      (function anim(t){ if(visible){ edges.forEach(function(e){ e.dots.forEach(function(d){ var f=((t/2400)+d.o)%1, pt=e.p.getPointAtLength(f*e.L); d.c.setAttribute('cx',pt.x); d.c.setAttribute('cy',pt.y); }); }); }
+        requestAnimationFrame(anim); })(0);
     });
+  })();
+
+
+  // Personal projects: flip cards. Front = logo, title, one line. Back = details; click it to open the section.
+  var ICONS={
+    discret:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 24c5-8 11.5-12 19-12s14 4 19 12c-5 8-11.5 12-19 12S10 32 5 24z"/><circle cx="24" cy="24" r="6"/><path d="M8 40L40 8"/></svg>',
+    demo:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6.5 17.5-15 21-8.5-3.5-15-11-15-21V11z"/><path d="M17 25l7-6 7 6v8H17z"/></svg>',
+    cynthia:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S7 31 7 18a9 9 0 0117-4 9 9 0 0117 4c0 13-17 23-17 23z"/><path d="M12 24h7l3-5 4 9 3-4h7"/></svg>',
+    cabinreport:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 27l36-15-9 26-8-9-9 4 3-8z"/><path d="M25 29l17-17"/></svg>',
+    chatbot:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8 10h32v22H20l-9 7v-7H8z"/><circle cx="18" cy="21" r="1.6" fill="currentColor"/><circle cx="24" cy="21" r="1.6" fill="currentColor"/><circle cx="30" cy="21" r="1.6" fill="currentColor"/></svg>',
+    bilingual:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M5 8h22v15H14l-6 5v-5H5z"/><path d="M21 23v4h13l6 5v-5h3V13H32"/><path d="M11 19l5-9 5 9M12.8 16h6.4" stroke-width="2.2" stroke-linecap="round"/><path d="M28 19h9M32.5 19c0 3-2 6-5 7M31 22c1.5 2 3.5 3.5 6 4" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    webstory:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 40V26M19 40V18M28 40V30M37 40V22"/><path d="M33 6l1.8 4.2L39 12l-4.2 1.8L33 18l-1.8-4.2L27 12l4.2-1.8z" fill="currentColor" stroke="none"/></svg>'
+  };
+  var PROJECT_CARDS=[
+    {id:'discret',color:'#4ba3f2',name:'Discret',sfr:'Prototype',sen:'Prototype',
+     lfr:"Aucune donnée personnelle sur un écran partagé.",len:"No personal data on a shared screen.",
+     dfr:["Floute e-mails, téléphones, IBAN, cartes et n° de sécurité sociale d'un raccourci","Copie une valeur en un clic, même masquée","Conçue pour Dynamics 365, fonctionne sur toute application web","Rien ne quitte le navigateur"],
+     den:["Blurs e-mails, phones, IBANs, cards and social security numbers with one shortcut","Copies a value in one click, even while masked","Built for Dynamics 365, works on any web app","Nothing leaves the browser"],tags:['JavaScript','Manifest V3','Edge / Chrome']},
+    {id:'demo',color:'#b39ddb',name:'AssurDemo',sfr:'En cours',sen:'In progress',
+     lfr:"Un portail client d'assurance sur la Power Platform.",len:"An insurance customer portal on Power Platform.",
+     dfr:["Assistant Copilot Studio","Connexion sécurisée, devis et sinistres","Analyse IA des photos et lecture de PDF","Validation par un conseiller"],
+     den:["Copilot Studio assistant","Secure sign-in, quotes and claims","AI photo analysis and PDF reading","Advisor approval"],tags:['Copilot Studio','Power Pages','AI Builder']},
+    {id:'cynthia',color:'#3fc7b0',name:'Cynth-ia',sfr:'Prototype',sen:'Prototype',
+     lfr:"Du compte rendu radio au plan de rééducation signé.",len:"From X-ray findings to a signed rehab plan.",
+     dfr:["L'IA lit les comptes rendus radio et IRM","Elle rédige un plan de rééducation","Le soignant relit et signe","Notifications pour le soignant et le patient"],
+     den:["AI reads X-ray and MRI findings","It drafts a rehab plan","The clinician reviews and signs","Notifications for clinician and patient"],tags:['Python','AWS','OVHcloud']},
+    {id:'cabinreport',color:'#f0c46a',name:'Cabin Report',sfr:'En ligne',sen:'Live',
+     lfr:"Un site d'aviation privée dont le blog est écrit par des agents IA.",len:"A private-aviation site whose blog is written by AI agents.",
+     dfr:["Site d'affiliation en ligne (cabinreport.com)","Agents IA en Python, exécutés en local","Publication via des connecteurs WordPress","Trafic par référencement naturel"],
+     den:["Live affiliate site (cabinreport.com)","Python AI agents run locally","Published through WordPress connectors","Traffic from organic search"],tags:['Python','WordPress','SEO']},
+    {id:'chatbot',color:'#6fd3a0',name:'Static Website Chatbot',sfr:'Sur ce site',sen:'On this site',
+     lfr:"Un chat qui répond aux recruteurs, sans serveur.",len:"A chat that answers recruiters, with no server.",
+     dfr:["Questions-réponses FR/EN à la première personne","Fenêtre flottante, liens vers les sections","Toujours exact : réponses préparées","Essayez « Discutez avec moi »"],
+     den:["First-person FR/EN questions and answers","Floating window, links to sections","Always accurate: prepared answers","Try “Chat with me”"],tags:['JavaScript','HTML5','GitHub Pages']},
+    {id:'webstory',color:'#8661c5',name:'Power BI AI Summary',sfr:'Données fictives',sen:'Fictional data',
+     lfr:"Un rapport raconté comme une histoire.",len:"A report told as a story.",
+     dfr:["11 chapitres, chacun conclu par un résumé IA","Globe, carte interactive et graphiques","Conversations rejouées dans un téléphone","Boutique fictive : WorldElectricBrand"],
+     den:["11 chapters, each ending with an AI summary","Globe, interactive map and charts","Conversations replayed in a phone","Fictional shop: WorldElectricBrand"],tags:['Power BI','Python','Canvas · SVG']},
+    {id:'bilingual',color:'#ff8a65',name:'Bilingual',sfr:'Site complet',sen:'Full website',
+     lfr:"Exercices de communication en français et en anglais.",len:"French and English communication exercises.",
+     dfr:["Deux parcours, 24 pages","Prononciation à écouter, voix et vitesse au choix","Coach de prise de parole : transcription, mots par minute, tics de langage","Quiz à rejouer, checklist de la semaine, anneau de progression"],
+     den:["Two tracks, 24 pages","Pronunciation to listen to, choice of voice and speed","Speaking coach: transcript, words per minute, filler words","Replayable quizzes, weekly checklist, progress ring"],tags:['HTML5','Web Speech API','FR / EN']}
+  ];
+  (function(){
+    var grid=document.getElementById('pcards'); if(!grid) return;
+    function en(){ return root.getAttribute('data-lang')==='en'; }
+    function build(){
+      grid.innerHTML='';
+      PROJECT_CARDS.forEach(function(c){
+        var card=document.createElement('div'); card.className='pcard'; card.style.setProperty('--pc',c.color);
+        card.tabIndex=0; card.setAttribute('role','button');
+        card.setAttribute('aria-label',c.name+' — '+(en()?'press Enter to turn the card':'appuyez sur Entrée pour retourner la carte'));
+        card.innerHTML='<div class="pcard-in"><div class="pface front"><span class="plogo">'+ICONS[c.id]+'</span><div><h3></h3><p class="pline"></p></div><div class="pmeta"><span class="pstatus"></span><span class="turn"></span></div></div>'
+          +'<div class="pface back"><h4><i></i><span></span></h4><ul></ul><div class="ptags"></div><div class="pgo"><span></span><button type="button" class="pflip">↺</button></div></div></div>';
+        card.querySelector('.front h3').textContent=c.name;
+        card.querySelector('.pline').textContent=en()?c.len:c.lfr;
+        card.querySelector('.pstatus').textContent=en()?c.sen:c.sfr;
+        card.querySelector('.turn').textContent=en()?'Turn over ↻':'Retourner ↻';
+        card.querySelector('.back h4 span').textContent=c.name;
+        var ul=card.querySelector('.back ul'); (en()?c.den:c.dfr).forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
+        var tg=card.querySelector('.ptags'); c.tags.forEach(function(t){ var sp=document.createElement('span'); sp.textContent=t; tg.appendChild(sp); });
+        card.querySelector('.pgo span').textContent=(en()?'Open the project':'Ouvrir le projet')+' ›';
+        var flipBtn=card.querySelector('.pflip'); flipBtn.setAttribute('aria-label',en()?'Turn back':'Retourner');
+        function open(){ var t=document.getElementById(c.id); if(t) t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+        card.querySelector('.front').addEventListener('click',function(){ card.classList.add('flipped'); });
+        card.querySelector('.back').addEventListener('click',function(e){ if(e.target===flipBtn) return; open(); });
+        flipBtn.addEventListener('click',function(e){ e.stopPropagation(); card.classList.remove('flipped'); card.focus(); });
+        card.addEventListener('keydown',function(e){
+          if(e.target!==card) return;
+          if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(card.classList.contains('flipped')) open(); else card.classList.add('flipped'); }
+          else if(e.key==='Escape'){ card.classList.remove('flipped'); }
+        });
+        card.addEventListener('mouseleave',function(){ card.classList.remove('flipped'); });
+        grid.appendChild(card);
+      });
+    }
+    build();
+    var lb=document.getElementById('langBtn'); if(lb) lb.addEventListener('click',build);
+  })();
+  // Story navigation: chapter overview, current chapter, previous / play / next, progress, dots.
+  (function(){
+    var CH=[
+      ['top','Accueil','Home','Vidéo et chiffres clés','Video and key figures'],
+      ['world','International','International','22 lieux de collaboration','22 places worked with'],
+      ['projects','Études de cas','Case studies','Architecture, sécurité, IA, ALM','Architecture, security, AI, ALM'],
+      ['experience','Parcours','Experience','De l\'aviation au CRM','From aviation to CRM'],
+      ['street','Projets personnels','Personal projects','Sept projets en cartes','Seven projects as cards'],
+      ['discret','Discret','Discret','Extension de navigateur','Browser extension'],
+      ['demo','AssurDemo','AssurDemo','Portail d\'assurance Power Platform','Power Platform insurance portal'],
+      ['cynthia','Cynth-ia','Cynth-ia','Application santé avec IA','Health app with AI'],
+      ['cabinreport','Cabin Report','Cabin Report','Blog rédigé par des agents IA','Blog written by AI agents'],
+      ['chatbot','Chatbot','Chatbot','Chatbot de site statique','Static website chatbot'],
+      ['webstory','Power BI AI Summary','Power BI AI Summary','Rapport raconté comme une histoire','A report told as a story'],
+      ['bilingual','Bilingual','Bilingual','Communication en français et en anglais','French and English communication'],
+      ['expertise','Expertise','Expertise','Ce que je fais','What I do'],
+      ['service','Culture du service','Service culture','Aviation et assurance','Aviation and insurance'],
+      ['stack','Technologies','Technologies','Ma boîte à outils','My toolbox'],
+      ['education','Formation','Education','Diplômes','Degrees'],
+      ['contact','Contact','Contact','Parlons-en','Let\'s talk']
+    ].filter(function(c){ return document.getElementById(c[0]); });
+    var label=document.getElementById('storyLabel'), dots=document.getElementById('storyDots'), grid=document.getElementById('storyGrid'),
+        menu=document.getElementById('storyMenu'), prog=document.getElementById('storyProgress');
+    var cur=0;
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function en(){ return root.getAttribute('data-lang')==='en'; }
+    function name(c){ return en()?c[2]:c[1]; }
+    function go(i){ i=Math.max(0,Math.min(CH.length-1,i)); document.getElementById(CH[i][0]).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
+    function paint(){
+      label.textContent=(en()?'Chapter ':'Chapitre ')+(cur+1)+(en()?' of ':' sur ')+CH.length+' · '+name(CH[cur]);
+      dots.querySelectorAll('button').forEach(function(b,k){ b.classList.toggle('on',k===cur); });
+      grid.querySelectorAll('button').forEach(function(b,k){ b.classList.toggle('on',k===cur); });
+    }
+    function build(){
+      dots.innerHTML=''; grid.innerHTML='';
+      CH.forEach(function(c,i){
+        var d=document.createElement('button'); d.type='button'; d.title=name(c); d.setAttribute('aria-label',name(c));
+        d.addEventListener('click',function(){ go(i); }); dots.appendChild(d);
+        var g=document.createElement('button'); g.type='button';
+        g.innerHTML='<i>'+String(i+1).padStart(2,'0')+'</i><b></b><span></span>';
+        g.querySelector('b').textContent=name(c); g.querySelector('span').textContent=en()?c[4]:c[3];
+        g.addEventListener('click',function(){ toggle(false); go(i); }); grid.appendChild(g);
+      });
+      paint();
+    }
+    function toggle(show){ menu.hidden=show===undefined?!menu.hidden:!show; }
+    document.getElementById('storyMenuBtn').addEventListener('click',function(){ toggle(); });
+    menu.addEventListener('click',function(e){ if(e.target===menu) toggle(false); });
+    document.getElementById('storyPrev').addEventListener('click',function(){ go(cur-1); });
+    document.getElementById('storyNext').addEventListener('click',function(){ go(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(e.target.closest&&e.target.closest('input,textarea,select,.cvbot')) return;
+      if(e.key==='m'||e.key==='M'){ toggle(); }
+      else if(e.key==='Escape'){ toggle(false); }
+    });
+    addEventListener('scroll',function(){
+      var h=document.documentElement.scrollHeight-innerHeight; prog.style.width=(h>0?scrollY/h*100:0)+'%';
+      var idx=0, mid=innerHeight*0.35; CH.forEach(function(c,i){ if(document.getElementById(c[0]).getBoundingClientRect().top<=mid) idx=i; });
+      if(idx!==cur){ cur=idx; paint(); }
+    },{passive:true});
+    var lb=document.getElementById('langBtn'); if(lb) lb.addEventListener('click',build);
+    build();
   })();
   var REVEAL='.sec-head,.stat,.card,.case,.band,.item,.demo-intro,.cyn-cols,.cyn-shots figure,.demo-mods a,.service-photo,.contact > div,.ba-card,.map';
   // Header tightens and casts a stronger shadow once the page scrolls.

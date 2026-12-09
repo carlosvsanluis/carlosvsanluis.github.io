@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Etymology</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body class="en">
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>Etymology &mdash; roots that multiply your vocabulary</h1>
+<p class="lead">Learn one Latin or Greek root and you unlock ten English words &mdash; and usually the French ones too.
+Each flow: <b>root &rarr; prefix + root &rarr; English word</b>, with the French twin (blue).</p>
+
+<h2>1. Ten roots, a hundred words</h2>
+<div id="roots"></div>
+
+<h2>2. Prefixes &mdash; the switches</h2>
+<div class="table-wrap"><table id="pre"></table></div>
+
+<h2>3. Two registers: Germanic (plain) vs Latin/French (formal)</h2>
+<p>In emails and documents, the right column sounds professional; in conversation, the left sounds natural. Phrasal verbs are always the plain one.</p>
+<div class="table-wrap"><table id="reg"></table></div>
+
+<h2>4. Word stories worth remembering</h2>
+<div class="grid" id="stories"></div>
+</div>
+<script>
+L.nav("en", "etymology.html");
+function R(root, lang, meaning, rows, note) { return { root: root, lang: lang, meaning: meaning, rows: rows, note: note, cols: ["Prefix + root", "Français", "English"] }; }
+function c(w, g) { return { w: w, g: g || "" }; }
+L.flows("roots", [
+  R("spect / spic", "Latin specere", "“to look”", [[c("in + spect", "look into"), c("inspecter"), c("inspect")], [c("re + spect", "look back at"), c("le respect"), c("respect")], [c("pro + spect", "look forward"), c("la prospection"), c("prospect")], [c("sus + pect", "look from below"), c("suspect"), c("suspect")], [c("spec + trum", "an appearance"), c("le spectre"), c("spectrum, spectre")]], "Also hidden in <i>despise</i> (look down on), <i>species</i> (what it looks like), <i>spy</i>."),
+  R("port", "Latin portare", "“to carry”", [[c("ex + port", "carry out"), c("exporter"), c("export")], [c("im + port", "carry in"), c("importer"), c("import")], [c("re + port", "carry back"), c("le rapport"), c("report")], [c("sup + port", "carry from below"), c("le support"), c("support")], [c("trans + port", "carry across"), c("transporter"), c("transport")]], "In your job every day: <i>export a solution, import a solution, report, support</i>."),
+  R("dict", "Latin dicere", "“to say”", [[c("pre + dict", "say before"), c("prédire"), c("predict")], [c("contra + dict", "say against"), c("contredire"), c("contradict")], [c("dict + ionary", "book of sayings"), c("le dictionnaire"), c("dictionary")], [c("ver + dict", "true saying"), c("le verdict"), c("verdict")]], "French <i>dire</i> is the same verb worn down: <i>dicere → dire</i>."),
+  R("duc / duct", "Latin ducere", "“to lead”", [[c("pro + duce", "lead forward"), c("produire, la production"), c("produce, production")], [c("re + duce", "lead back"), c("réduire"), c("reduce")], [c("intro + duce", "lead inside"), c("introduire"), c("introduce")], [c("e + duc + ate", "lead out"), c("éduquer"), c("educate")]], "<b>Faux ami:</b> French <i>introduire</i> = insert; to introduce a person = <i>présenter</i>."),
+  R("mit / miss", "Latin mittere", "“to send”", [[c("sub + mit", "send under"), c("soumettre"), c("submit")], [c("com + mit", "send together"), c("commettre"), c("commit (git!)")], [c("trans + mit", "send across"), c("transmettre"), c("transmit")], [c("e + mit", "send out"), c("émettre"), c("emit")], [c("per + mit", "send through"), c("permettre, la permission"), c("permit, permission")]], "French <i>mettre</i> (to put) is the same verb. A git <i>commit</i> = things “sent together”."),
+  R("scrib / script", "Latin scribere", "“to write”", [[c("de + scribe", "write down"), c("décrire"), c("describe")], [c("sub + scribe", "write under (sign)"), c("souscrire, l'abonnement"), c("subscribe, subscription")], [c("script", "a writing"), c("le script"), c("script")], [c("pre + scribe", "write before"), c("prescrire"), c("prescribe")]], "French <i>écrire</i> = <i>scribere</i> with the initial é that replaced S (see French Étymologie)."),
+  R("struct", "Latin struere", "“to build, pile up”", [[c("con + struct", "build together"), c("construire"), c("construct")], [c("de + struct + ion", "un-build"), c("la destruction"), c("destruction")], [c("in + struct", "build inside (the mind)"), c("instruire"), c("instruct")], [c("infra + struct + ure", "built below"), c("l'infrastructure"), c("infrastructure")]]),
+  R("ject", "Latin iacere", "“to throw”", [[c("pro + ject", "throw forward"), c("le projet"), c("project")], [c("re + ject", "throw back"), c("rejeter"), c("reject")], [c("in + ject", "throw in"), c("injecter"), c("inject (SQL injection)")], [c("ob + ject", "thrown in the way"), c("l'objet"), c("object")]], "A <i>project</i> is literally something you throw forward into the future."),
+  R("vert / vers", "Latin vertere", "“to turn”", [[c("con + vert", "turn completely"), c("convertir"), c("convert")], [c("re + vert", "turn back"), c("revenir (different!)"), c("revert (git revert)")], [c("versio", "a turning"), c("la version"), c("version")], [c("in + vert", "turn in/upside down"), c("inverser"), c("invert")]]),
+  R("cred", "Latin credere", "“to believe, trust”", [[c("cred + ential", "what makes you trusted"), c("les identifiants"), c("credentials")], [c("cred + it", "trust given"), c("le crédit"), c("credit")], [c("in + cred + ible", "not believable"), c("incroyable"), c("incredible")], [c("cred + o", "I believe"), c("croire, le credo"), c("creed")]], "Your Azure <i>credentials</i> = the things that make the system <i>believe</i> you.")
+]);
+document.getElementById("pre").innerHTML = "<tr><th>Prefix</th><th>Meaning</th><th>Examples</th></tr>" + [
+  ["re-", "back, again", "return, rewrite, redeploy"], ["pre-", "before", "preview, predict, prerequisite"], ["sub-", "under", "submit, subscription, subnet"],
+  ["trans-", "across", "transfer, translate, transaction"], ["inter-", "between", "interface, internet, interact"], ["de-", "down, undo", "decrease, deprecate, deactivate"],
+  ["ex- / e-", "out", "export, extract, emit"], ["con- / com-", "together", "connect, compile, commit"], ["mis-", "wrongly", "misconfigure, misunderstand"], ["un-", "not / undo", "unmanaged, unpack, unlock"]
+].map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("");
+document.getElementById("reg").innerHTML = "<tr><th>Plain (Germanic)</th><th>Formal (Latin / French)</th><th>French</th></tr>" + [
+  ["ask", "inquire, request", "demander, enquêter"], ["begin / start", "commence, initiate", "commencer"], ["help", "assist", "aider, assister"], ["find out", "discover, determine", "découvrir"],
+  ["set up", "configure, establish", "configurer, établir"], ["look into", "investigate, examine", "examiner"], ["go up", "increase", "augmenter"], ["fix", "resolve, remedy", "résoudre"],
+  ["need", "require", "requérir, nécessiter"], ["get", "obtain, receive", "obtenir, recevoir"], ["buy", "purchase", "acheter (pourchasser = to chase!)"], ["freedom", "liberty", "la liberté"]
+].map(function (r) { return "<tr><td>" + r[0] + "</td><td><b>" + r[1] + "</b></td><td>" + r[2] + "</td></tr>"; }).join("");
+document.getElementById("stories").innerHTML = [
+  ["salary", "From Latin <i>sal</i>, salt. Roman soldiers' pay was linked to salt (the details are debated, the root is not). French: <i>le salaire</i>."],
+  ["deadline", "In a US Civil War prison camp, a line prisoners could not cross without being shot. Now: a due date. French: <i>la date butoir, l'échéance</i>."],
+  ["bug", "Engineers said “bug” by Edison's time. In 1947 Grace Hopper's team taped a real moth into their logbook: “First actual case of bug being found” — a joke on a word already in use."],
+  ["robot", "Czech <i>robota</i>, forced labour, from Karel Čapek's play <i>R.U.R.</i> (1920)."],
+  ["spam", "From a Monty Python sketch (1970) where the word Spam drowns out every conversation."],
+  ["boot", "Short for <i>bootstrap</i>: “pulling yourself up by your bootstraps” — a computer starting itself."],
+  ["nice", "Latin <i>nescius</i>, ignorant. Over 700 years: foolish → shy → precise → pleasant. French <i>niais</i> (silly) kept the old sense."],
+  ["silly", "Old English <i>sælig</i>, blessed, happy (German <i>selig</i>). Blessed → innocent → foolish."],
+  ["clue", "<i>clew</i>, a ball of thread — Theseus followed one out of the labyrinth. A clue leads you out of a problem."],
+  ["muscle", "Latin <i>musculus</i>, little mouse: a flexed bicep looks like a mouse under the skin. French: <i>le muscle</i>."],
+  ["disaster", "Italian <i>dis-astro</i>, bad star — blamed on astrology. French: <i>le désastre</i>."],
+  ["companion", "<i>com</i> + <i>panis</i>: the one you share bread with. French: <i>le copain, le compagnon</i>. Same with <i>company</i>."]
+].map(function (s) { return '<div class="card"><b>' + s[0] + "</b> " + L.sayBtn(s[0], "en-GB") + '<p class="small">' + s[1] + "</p></div>"; }).join("");
+</script>
+</body>
+</html>

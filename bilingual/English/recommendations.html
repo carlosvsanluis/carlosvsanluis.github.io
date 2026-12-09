@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books, Videos, Films</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body class="en">
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>Books, videos, films &mdash; and why each one</h1>
+<p class="lead">Chosen for the four skills: <b>think</b>, <b>compose</b>, <b>deliver</b>, <b>connect</b>. If you only pick three, start with
+<i>How to Speak</i> (video), <i>Never Split the Difference</i> and <i>Think Faster, Talk Smarter</i>.</p>
+<div id="recs"></div>
+<p class="small">Availability changes &mdash; search the title. Evidence note: popular books mix research and anecdote; the Psychology page labels what holds up.</p>
+</div>
+<script>
+L.nav("en", "recommendations.html");
+var R = [
+  ["Videos & talks", [
+    ["How to Speak — Patrick Winston (MIT)", "YouTube, ~1 h lecture", "Deliver, think", "A legendary MIT lecture on how to start, structure and end a talk, and why most slides hurt. Dense with techniques you can use the next day."],
+    ["How to speak so that people want to listen — Julian Treasure", "TED, 10 min", "Deliver", "Voice tools (register, timbre, prosody, pace, pitch, volume) and the habits that make people stop listening. Includes a vocal warm-up."],
+    ["Vinh Giang", "YouTube channel", "Deliver", "Practical vocal variety: pace, pause, pitch, with before/after demonstrations. Good companion to the teleprompter trainer."],
+    ["Think Fast, Talk Smart — Matt Abrahams (Stanford GSB)", "Podcast, ~25 min", "Think, deliver", "Short episodes with researchers and coaches on impromptu speaking, anxiety and structure. Fits a commute."],
+    ["Charisma on Command", "YouTube channel", "Connect", "Breaks down how charismatic people talk, using film and interview clips. Entertaining; treat it as observation, not science."],
+    ["Game Theory 101 — William Spaniel", "YouTube playlist", "Game theory", "Clear short lessons from the prisoner's dilemma to Nash equilibrium. The best free introduction."]
+  ]],
+  ["Books — thinking & composition", [
+    ["The Pyramid Principle — Barbara Minto", "Business classic", "Think, compose", "The source of “answer first” and SCQA. Dry but it changes how you write every email and slide."],
+    ["Think Faster, Talk Smarter — Matt Abrahams (2023)", "Practical", "Think on your feet", "How to handle Q&A, toasts, feedback and surprises with simple frames. The book behind the Practice page."],
+    ["Smart Brevity — VandeHei, Allen & Schwartz (2022)", "Practical", "Compose", "The Axios method: short, scannable, point first. Exactly what Teams and ticket comments need."],
+    ["On Writing Well — William Zinsser", "Classic", "Compose", "The best book on clutter and clear sentences. Short chapters; read one per week."],
+    ["Made to Stick — Chip & Dan Heath", "Popular science", "Think, connect", "Why some ideas are remembered: simple, unexpected, concrete, credible, emotional, stories. Includes the curse of knowledge “tapper” study."]
+  ]],
+  ["Books — psychology & persuasion", [
+    ["Influence (new and expanded, 2021) — Robert Cialdini", "Classic", "Connect", "The seven principles of persuasion, with the research behind them. Read it to use them honestly and to spot them used on you."],
+    ["Never Split the Difference — Chris Voss", "Negotiation", "Connect", "Former FBI hostage negotiator: labelling, mirroring, calibrated questions. The most practical negotiation book there is."],
+    ["Getting to Yes — Fisher, Ury & Patton", "Negotiation classic", "Connect", "Interests not positions, BATNA, objective criteria. The Harvard method; shorter and calmer than Voss."],
+    ["Crucial Conversations — Patterson, Grenny, McMillan, Switzler", "Practical", "Hard conversations", "How to talk when stakes are high and emotions run strong, without fight or silence."],
+    ["Supercommunicators — Charles Duhigg (2024)", "Popular science", "Connect", "Recent research on how people connect: matching the kind of conversation (practical, emotional, social) the other person is having."],
+    ["Thinking, Fast and Slow — Daniel Kahneman", "Psychology", "Think", "Framing, anchoring, loss aversion, planning fallacy — from the Nobel laureate who found them. Note: a few chapters (priming) didn't replicate well."],
+    ["Nonviolent Communication — Marshall Rosenberg", "Practical", "Connect", "Observation → feeling → need → request. Feels unnatural at first, then becomes your calmest tool for conflict."]
+  ]],
+  ["Books — game theory", [
+    ["The Evolution of Cooperation — Robert Axelrod", "Classic", "Game theory", "The tournaments behind Tit for Tat, and why nice-but-firm strategies win in repeated relationships."],
+    ["The Art of Strategy — Dixit & Nalebuff", "Accessible", "Game theory", "Game theory through everyday stories: commitments, threats, signalling, negotiations. No heavy maths."]
+  ]],
+  ["Films & series — watch the techniques", [
+    ["12 Angry Men (1957)", "Film", "Persuasion", "One juror turns eleven others, using questions, doubt and patience instead of force. A masterclass in influence in one room."],
+    ["The King's Speech (2010)", "Film", "Deliver", "Breathing, rhythm and confidence work, shown step by step."],
+    ["Thirteen Days (2000)", "Film", "Game theory", "The Cuban Missile Crisis as a game of chicken: signalling, face-saving exits, back channels."],
+    ["Margin Call (2011)", "Film", "Compose, deliver", "How to explain complex risk to bosses in plain words, under pressure. “Speak as you might to a young child.”"],
+    ["Thank You for Smoking (2005)", "Film", "Framing", "A tobacco lobbyist wins every argument by changing the question. Learn the tricks to resist them."],
+    ["Moneyball (2011)", "Film", "Persuasion with data", "Selling a data-driven idea to people who trust instinct. Familiar for anyone in IT."]
+  ]]
+];
+document.getElementById("recs").innerHTML = R.map(function (s) {
+  return "<h2>" + s[0] + '</h2><div class="grid">' + s[1].map(function (r) {
+    return '<div class="card rec"><h3>' + r[0] + '</h3><div class="meta">' + r[1] + '</div><p class="why"><b>Trains:</b> ' + r[2] + '</p><p class="why"><b>Why:</b> ' + r[3] + "</p></div>";
+  }).join("") + "</div>";
+}).join("");
+</script>
+</body>
+</html>

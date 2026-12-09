@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prononciation française</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>Prononciation</h1>
+<p class="lead">Click &#128264; to hear each word. Listen, repeat out loud, then record yourself (Windows: <i>Voice Recorder</i>) and compare.
+Best voices: open this page in <b>Microsoft Edge</b> and pick a voice whose name contains <i>Natural</i> or <i>Online</i>.</p>
+
+<div class="tip"><b>How to train (10 min/day):</b> 1. play the pair &middot; 2. repeat each word 5 times &middot; 3. do the
+<a href="exercices.html">listening quiz</a> &middot; 4. read one sentence from section 7 aloud, record, compare.</div>
+
+<h2>1. The four contrasts that change the meaning</h2>
+<p>These are not "accent" details: getting them wrong changes the word. Learn them first.</p>
+<div id="pairs"></div>
+
+<h2>2. Le R fran&ccedil;ais</h2>
+<div class="card">
+<p>The French R is made at the <b>back of the throat</b> (like a soft gargle), never with the tip of the tongue.
+Trick: say <b>"k"</b>, then say it again <i>without closing</i> &mdash; the friction you feel is the R. Start with R between vowels, then at the end, then after a consonant.</p>
+<p id="rwords"></p>
+</div>
+
+<h2>3. Silent letters &mdash; the rules that cover 90&nbsp;%</h2>
+<div class="table-wrap"><table>
+<tr><th>Rule</th><th>Examples</th></tr>
+<tr><td>Final consonants are usually <b>silent</b>.</td><td id="r1"></td></tr>
+<tr><td>Exception <b>C, R, F, L</b> ("CaReFuL") are usually pronounced at the end.</td><td id="r2"></td></tr>
+<tr><td>&hellip;but <b>-er</b> at the end of verbs = [e] (R silent).</td><td id="r3"></td></tr>
+<tr><td>Verb ending <b>-ent</b> (ils/elles) is completely silent. <i>Ils parlent</i> sounds like <i>il parle</i>.</td><td id="r4"></td></tr>
+<tr><td><b>H</b> is never pronounced.</td><td id="r5"></td></tr>
+</table></div>
+
+<h2>4. Liaison &mdash; when words glue together</h2>
+<p>A silent final consonant is pronounced when the next word starts with a vowel. S/X become <b>[z]</b>, D becomes [t].</p>
+<div class="table-wrap"><table>
+<tr><th>Type</th><th>Examples</th><th>Why it matters</th></tr>
+<tr><td><b>Mandatory</b></td><td id="l1"></td><td><i>ils ont</i> [ilz&#596;&#771;] (they have) &ne; <i>ils sont</i> [ils&#596;&#771;] (they are). The liaison IS the grammar.</td></tr>
+<tr><td><b>Forbidden</b></td><td id="l2"></td><td>Never after <i>et</i>. Never before an "h aspir&eacute;": <i>les h&eacute;ros</i> without liaison, otherwise you say <i>les z&eacute;ros</i>.</td></tr>
+<tr><td><b>S = [s] or [z]</b></td><td id="l3"></td><td>Between two vowels, one S = [z]; double SS = [s]. <i>poison</i> &ne; <i>poisson</i>.</td></tr>
+</table></div>
+
+<h2>5. Numbers and small words that change their sound</h2>
+<div class="table-wrap"><table>
+<tr><th>Word</th><th>Alone</th><th>Before a consonant</th><th>Before a vowel</th></tr>
+<tbody id="nums"></tbody>
+</table></div>
+<div class="tip"><b>plus</b> has 3 sounds: <i>je n'en veux plus</i> [ply] = no more &middot; <i>j'en veux plus</i> [plys] = I want more &middot;
+<i>plus important</i> [plyz]. In speech the S is your only clue.</div>
+
+<h2>6. Work vocabulary to say perfectly</h2>
+<p>Words you use every week at work. Say them until they come out without hesitation.</p>
+<div class="grid" id="work"></div>
+<h3>English words the French way</h3>
+<p>In a French meeting, English IT words are pronounced the French way. Saying them "too English" sounds odd.</p>
+<div class="grid" id="angl"></div>
+
+<h2>7. Rhythm: stress the LAST syllable of each group</h2>
+<div class="card">
+<p>English stresses words; French stresses <b>groups</b>, always on the last syllable, and links everything else flat and smooth.
+Read each sentence slowly with the bar <b>/</b> as a small pause, then at normal speed.</p>
+<div id="rhythm"></div>
+</div>
+
+<p class="small" style="margin-top:2em">IPA: [y] = u in <i>tu</i> &middot; [u] = ou &middot; [&#593;&#771;] an/en &middot; [&#596;&#771;] on &middot; [&#603;&#771;] in/ain &middot; [&#601;] e muet &middot; [&#640;] the French R.</p>
+</div>
+
+<script>
+L.nav("fr", "prononciation.html");
+var F = "fr-FR";
+function w(t, ipa) { return '<span style="white-space:nowrap"><b>' + L.esc(t) + "</b> " + (ipa ? '<span class="ipa">[' + ipa + "]</span> " : "") + L.sayBtn(t, F) + "</span>"; }
+
+var PAIRS = [
+  { title: "u [y] vs ou [u]", how: "For <b>u</b>: say \"ee\" (as in <i>see</i>) and round your lips like a kiss without moving the tongue. <b>ou</b> is the English \"oo\".",
+    rows: [["tu", "ty", "tout", "tu"], ["dessus", "dəsy", "dessous", "dəsu"], ["rue", "ʁy", "roue", "ʁu"], ["vu", "vy", "vous", "vu"], ["pur", "pyʁ", "pour", "puʁ"], ["le bureau", "lə byʁo", "le bourreau", "lə buʁo"]] },
+  { title: "Nasals: an/en [ɑ̃] · on [ɔ̃] · in/ain [ɛ̃]", how: "Never pronounce the N. The vowel goes through the nose. <b>an</b> = open mouth, <b>on</b> = round lips, <b>in</b> = smile.",
+    rows: [["lent", "lɑ̃", "long", "lɔ̃"], ["vent", "vɑ̃", "vin", "vɛ̃"], ["sans", "sɑ̃", "son", "sɔ̃"], ["blanc", "blɑ̃", "blond", "blɔ̃"], ["ils vont", "il vɔ̃", "ils vendent", "il vɑ̃d"], ["le pain", "lə pɛ̃", "le pont", "lə pɔ̃"]] },
+  { title: "le [ə] · les [e] · lait [ɛ]", how: "Singular or plural is often heard ONLY in the article. <b>le/de/ce</b> = short neutral sound; <b>les/des/ces</b> = closed smile [e].",
+    rows: [["le fichier", "lə fiʃje", "les fichiers", "le fiʃje"], ["ce serveur", "sə sɛʁvœʁ", "ces serveurs", "se sɛʁvœʁ"], ["de", "də", "des", "de"]] },
+  { title: "é [e] vs è/ai [ɛ] — past tenses", how: "é = closed, smiling. è = more open (as in English <i>bed</i>). This is the difference between two past tenses.",
+    rows: [["j'ai parlé", "ʒe paʁle", "je parlais", "ʒə paʁlɛ"], ["j'ai travaillé", "ʒe tʁavaje", "je travaillais", "ʒə tʁavajɛ"], ["dé", "de", "dais", "dɛ"]] }
+];
+document.getElementById("pairs").innerHTML = PAIRS.map(function (p) {
+  return '<div class="card" style="margin:12px 0"><h3>' + p.title + '</h3><p class="small">' + p.how + "</p>" +
+    '<div class="table-wrap"><table>' + p.rows.map(function (r) {
+      return "<tr><td>" + w(r[0], r[1]) + "</td><td>" + w(r[2], r[3]) + "</td><td>" + L.sayBtn(r[0] + ". " + r[2] + ". " + r[0] + ". " + r[2], F, "both") + "</td></tr>";
+    }).join("") + "</table></div></div>";
+}).join("");
+
+function list(id, words) { document.getElementById(id).innerHTML = words.map(function (x) { return w(x[0], x[1]); }).join(" &nbsp; "); }
+list("rwords", [["Paris", "paʁi"], ["rouge", "ʁuʒ"], ["réseau", "ʁezo"], ["serveur", "sɛʁvœʁ"], ["très", "tʁɛ"], ["mercredi", "mɛʁkʁədi"], ["la recette", "la ʁəsɛt"]]);
+list("r1", [["petit", "pəti"], ["le prix", "lə pʁi"], ["trop", "tʁo"], ["le client", "lə klijɑ̃"], ["d'accord", "dakɔʁ"]]);
+list("r2", [["avec", "avɛk"], ["le sac", "lə sak"], ["le chef", "lə ʃɛf"], ["le sel", "lə sɛl"], ["la mer", "la mɛʁ"], ["l'hiver", "livɛʁ"]]);
+list("r3", [["parler", "paʁle"], ["déployer", "deplwaje"], ["le fichier", "lə fiʃje"], ["le premier", "lə pʁəmje"]]);
+list("r4", [["il parle", "il paʁl"], ["ils parlent", "il paʁl"], ["elles travaillent", "ɛl tʁavaj"]]);
+list("r5", [["l'hôtel", "lotɛl"], ["l'heure", "lœʁ"], ["le haut", "lə o"]]);
+list("l1", [["les amis", "lez ami"], ["vous avez", "vuz ave"], ["ils ont", "ilz ɔ̃"], ["ils sont", "il sɔ̃"], ["un grand homme", "œ̃ gʁɑ̃t ɔm"]]);
+list("l2", [["et ensuite", "e ɑ̃sɥit"], ["les héros", "le eʁo"], ["les zéros", "le zeʁo"], ["les haricots", "le aʁiko"]]);
+list("l3", [["poisson", "pwasɔ̃"], ["poison", "pwazɔ̃"], ["dessert", "desɛʁ"], ["désert", "dezɛʁ"], ["nous sommes", "nu sɔm"], ["nous avons", "nuz avɔ̃"]]);
+
+var NUMS = [["six", "sis", "six jours", "si", "six ans", "siz"], ["dix", "dis", "dix minutes", "di", "dix heures", "diz"], ["huit", "ɥit", "huit jours", "ɥi", "huit ans", "ɥit"],
+  ["neuf", "nœf", "neuf mois", "nœf", "neuf ans", "nœv"], ["vingt", "vɛ̃", "vingt jours", "vɛ̃", "vingt-et-un", "vɛ̃t"], ["tous (pronom)", "tus", "tous les jours", "tu", "ils sont tous là", "tus"]];
+document.getElementById("nums").innerHTML = NUMS.map(function (n) {
+  return "<tr><td><b>" + n[0] + "</b></td><td>" + w(n[0].replace(/ \(.*\)/, ""), n[1]) + "</td><td>" + w(n[2], n[3]) + "</td><td>" + w(n[4], n[5]) + "</td></tr>";
+}).join("");
+
+function cards(id, items) {
+  document.getElementById(id).innerHTML = items.map(function (x) {
+    return '<div class="card"><b>' + L.esc(x[0]) + "</b> " + L.sayBtn(x[0], F) + '<br><span class="ipa">[' + x[1] + ']</span><br><span class="small">' + x[2] + "</span></div>";
+  }).join("");
+}
+cards("work", [
+  ["un logiciel", "œ̃ lɔʒisjɛl", "software"], ["un fichier", "œ̃ fiʃje", "a file"], ["un serveur", "œ̃ sɛʁvœʁ", "a server"],
+  ["le réseau", "lə ʁezo", "the network"], ["une base de données", "yn baz də dɔne", "a database"], ["un mot de passe", "œ̃ mo də pas", "a password"],
+  ["une requête", "yn ʁəkɛt", "a query / a request"], ["une mise à jour", "yn miz a ʒuʁ", "an update"], ["une sauvegarde", "yn sovgaʁd", "a backup"],
+  ["le déploiement", "lə deplwamɑ̃", "the deployment"], ["l'environnement de recette", "lɑ̃viʁɔnmɑ̃ də ʁəsɛt", "the UAT/test environment"],
+  ["la mise en production", "la miz ɑ̃ pʁɔdyksjɔ̃", "go-live"], ["une réunion", "yn ʁeynjɔ̃", "a meeting"], ["le compte rendu", "lə kɔ̃t ʁɑ̃dy", "the minutes"],
+  ["l'ordre du jour", "lɔʁdʁ dy ʒuʁ", "the agenda"], ["le cahier des charges", "lə kaje de ʃaʁʒ", "the specifications"], ["un livrable", "œ̃ livʁabl", "a deliverable"],
+  ["un utilisateur", "œ̃n ytilizatœʁ", "a user"], ["le pare-feu", "lə paʁfø", "the firewall"], ["un identifiant", "œ̃n idɑ̃tifjɑ̃", "a login / ID"]
+]);
+cards("angl", [
+  ["un mail", "œ̃ mɛl", "rhymes with <i>belle</i>; official word: <i>un courriel</i>"], ["un bug", "œ̃ bœg", "vowel of <i>neuf</i>; official: <i>un bogue</i>"],
+  ["le cloud", "lə klawd", "close to English; official: <i>l'informatique en nuage</i>"], ["le planning", "lə planiŋ", "means schedule, stress at the end"],
+  ["un ticket", "œ̃ tikɛ", "final T silent, like a French word"], ["le business", "lə biznes", "stress on the end: biz-NESS"]
+]);
+
+var RHY = ["Je travaille / sur le serveur / de recette.", "On a déployé / la mise à jour / hier soir.", "Est-ce que vous avez reçu / mon compte rendu / de la réunion ?",
+  "Il faudrait / qu'on en parle / avant la mise en production.", "Je reviens vers vous / dès que j'ai / plus d'informations."];
+document.getElementById("rhythm").innerHTML = RHY.map(function (s) {
+  return '<p><b>' + s.replace(/ \/ /g, ' <span style="color:var(--accent-2)">/</span> ') + "</b> " + L.sayBtn(s.replace(/ \/ /g, " "), F) + "</p>";
+}).join("");
+</script>
+</body>
+</html>

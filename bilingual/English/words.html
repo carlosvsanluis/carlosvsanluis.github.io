@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Collection</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .filters button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .filters button.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .wordcard .w { font-size: 1.25rem; font-weight: 700; }
+  .roots { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 8px 0; font-size: .88rem; }
+  .roots .r { background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--muted); border-radius: 6px; padding: 2px 7px; }
+  .roots .r i { color: var(--muted); font-style: normal; font-size: .8rem; }
+  .roots .eq { color: var(--muted); font-weight: 700; }
+  .roots .res { border-left-color: var(--en); font-weight: 600; }
+  .frlink { font-size: .88rem; border-left: 3px solid #2b5fd9; padding-left: 8px; margin: 6px 0; }
+  .st-dict { background: var(--ok-bg); color: var(--ok); }
+  .st-rare { background: var(--chip); }
+  .st-coin { background: var(--bad-bg); color: var(--bad); }
+  body.hide .reveal { filter: blur(6px); cursor: pointer; }
+  body.hide .reveal.shown { filter: none; }
+</style>
+</head>
+<body class="en">
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>Word collection</h1>
+<p class="lead">Rare and evocative words, each broken into its parts (the "data flow"), with a French link to make it stick, and an honest label:</p>
+<p class="small"><span class="tag st-dict">in dictionaries</span> standard English, usable &middot;
+<span class="tag st-rare">rare / archaic</span> real but almost nobody knows it &middot;
+<span class="tag st-coin">coined / not English</span> invented recently or borrowed from another language &mdash; fun, but people may not understand.<br>
+&#9733;&#9733;&#9733; = worth using at work or in conversation &middot; &#9733; = party trick.</p>
+<div class="filters" id="filters"></div>
+<label class="small"><input type="checkbox" id="hide"> Test yourself: blur meanings (click to reveal)</label>
+<div class="grid" id="list" style="margin-top:14px"></div>
+
+<h2>Quiz</h2>
+<div id="q-words"></div>
+<p class="small">Want more? Paste a list in Claude Code and ask to add it to the Word collection.</p>
+</div>
+<script>
+L.nav("en", "words.html");
+// cat, word, ipa, meaning, roots [[part, gloss]...], status d|r|c, stars, french link, example, tidbit
+var W = [
+  ["Poetic & sensory", "apricity", "əˈprɪsɪti", "The warmth of the sun in winter.", [["apricus", "Latin: sunny"], ["-ity", "state of"]], "r", 1, "French has no single word: <i>la douceur du soleil d'hiver</i>.", "We ate lunch outside, enjoying the apricity.", "Recorded once in 1623 and then forgotten until internet word-lovers revived it."],
+  ["Poetic & sensory", "petrichor", "ˈpɛtrɪkɔːr", "The earthy smell of rain on dry ground.", [["petra", "Greek: stone"], ["ichor", "Greek: the fluid in the gods' veins"]], "d", 2, "French: <i>l'odeur de la pluie</i>, or the scientific <i>pétrichor</i>. <i>Pétrole</i> = stone-oil, same <i>petra</i>.", "After the storm, the whole car park smelled of petrichor.", "Coined in 1964 by two Australian chemists (Bear and Thomas) who studied the oil behind the smell."],
+  ["Poetic & sensory", "susurrus", "suːˈsʌrəs", "A soft whispering or rustling sound.", [["susurrus", "Latin: a whisper (the word imitates the sound)"]], "r", 1, "French has it as a common verb: <b>susurrer</b> = to whisper softly.", "The susurrus of the server room fans.", ""],
+  ["Poetic & sensory", "tintinnabulation", "ˌtɪntɪˌnæbjʊˈleɪʃən", "A ringing of bells.", [["tintinnabulum", "Latin: little bell"], ["tintinnare", "to ring (imitates ding-ding)"], ["-ation", "the action"]], "d", 1, "French <b>tinter</b> = to ring/clink; <i>le tintement</i>.", "The tintinnabulation of the church bells on Sunday morning.", "Made famous by Edgar Allan Poe's poem <i>The Bells</i> (1849)."],
+  ["Poetic & sensory", "syzygy", "ˈsɪzɪdʒi", "Three celestial bodies in a straight line (sun, moon, earth).", [["syn", "Greek: together"], ["zygon", "Greek: yoke"]], "d", 1, "French: <b>la syzygie</b>. <i>Zygon</i> (yoke) is the same Indo-European root as Latin <i>jugum</i> → French <i>joug</i>, English <i>yoke</i>.", "Eclipses only happen during a syzygy.", "Famous in word games: three Y's, no other vowel."],
+  ["Quirky & fun", "absquatulate", "æbˈskwɒtʃʊleɪt", "To leave abruptly.", [["ab-", "Latin: away"], ["squat", "to settle"], ["-ulate", "fake Latin ending"]], "r", 1, "French equivalent: <i>filer à l'anglaise</i> (to leave the English way!) — and English says <i>to take French leave</i>.", "When the boss asked for a volunteer, Tom absquatulated.", "1830s American joke word: mock-Latin to sound important."],
+  ["Quirky & fun", "kerfuffle", "kəˈfʌfəl", "A small commotion or fuss.", [["car-", "Scots: wrong, awry"], ["fuffle", "Scots: to throw into disorder"]], "d", 3, "French: <i>un remue-ménage</i>, <i>du grabuge</i>, familiar <i>un bazar</i>.", "There was a bit of a kerfuffle about who deleted the view.", "Very common in British English — you can use it in a meeting."],
+  ["Quirky & fun", "bumbershoot", "ˈbʌmbərʃuːt", "Playful word for an umbrella.", [["bumber", "funny version of umbrella"], ["-shoot", "from para<b>chute</b>"]], "d", 1, "<i>Parachute</i> is French: <i>para-</i> (protect against) + <i>chute</i> (fall) — same <i>para-</i> as <i>parapluie</i> (against rain)! So a bumbershoot is half a parapluie.", "Don't forget your bumbershoot, it's pouring.", "1890s American slang."],
+  ["Quirky & fun", "nudiustertian", "ˌnjuːdiəsˈtɜːʃən", "Of the day before yesterday.", [["nudius", "Latin: it is now (the day)"], ["tertius", "Latin: third"]], "r", 1, "French has a plain word for it: <b>avant-hier</b>. (And <i>après-demain</i> for the day after tomorrow.)", "My nudiustertian deployment is still running.", "Used once by a 17th-century writer; English never needed it."],
+  ["Quirky & fun", "sesquipedalian", "ˌsɛskwɪpɪˈdeɪliən", "Using long words; or a very long word.", [["sesqui-", "Latin: one and a half"], ["pes, pedis", "Latin: foot"]], "d", 2, "<i>pedis</i> = French <b>pied</b>, <i>pédale</i>, <i>pédestre</i>. A “foot-and-a-half-long” word.", "His sesquipedalian emails need a dictionary.", "From the Roman poet Horace, who mocked <i>sesquipedalia verba</i>, words a foot and a half long."],
+  ["Feelings & ideas", "accismus", "ækˈsɪzməs", "Pretending not to want what you actually want.", [["akkismos", "Greek: coyness, affected refusal"]], "r", 1, "French: <i>faire des manières</i>, <i>se faire prier</i>.", "“Oh no, I couldn't possibly take the last slice…” — pure accismus.", "A term of rhetoric, mostly found in style manuals."],
+  ["Feelings & ideas", "ataraxia", "ˌætəˈræksiə", "Calm freedom from worry.", [["a-", "Greek: not"], ["tarassein", "Greek: to disturb"]], "d", 2, "French: <b>l'ataraxie</b> (used in philosophy class in France).", "After the go-live finally worked, a deep ataraxia.", "The goal of life for the Epicurean and Stoic philosophers."],
+  ["Feelings & ideas", "desuetude", "dɪˈsjuːɪtjuːd", "A state of disuse.", [["de-", "Latin: away from"], ["suescere", "Latin: to get used to"]], "d", 3, "Common in French: <b>tomber en désuétude</b> = fall into disuse. Also <i>désuet</i> = outdated.", "That old workflow fell into desuetude after the migration to Power Automate.", "Perfect at work for old processes — and you already know the French."],
+  ["Feelings & ideas", "floccinaucinihilipilification", "ˌflɒksɪˌnɔːsɪˌnaɪhɪlɪˌpɪlɪfɪˈkeɪʃən", "Judging something as worthless.", [["flocci", "a wisp of wool"], ["nauci", "a trifle"], ["nihili", "nothing"], ["pili", "a hair"], ["-fication", "making"]], "r", 1, "<i>nihil</i> → French <b>nihiliste</b>; <i>pilus</i> (hair) → <b>poil</b>, <i>épiler</i>.", "His floccinaucinihilipilification of my proposal was unfair.", "A schoolboy joke (Eton, 1741): four Latin words for “worthless” glued together."],
+  ["Atmospheric & visual", "chatoyant", "ʃəˈtɔɪənt", "With a shifting sheen, like a cat's eye.", [["chat", "French: cat"], ["chatoyer", "French: to shine like a cat's eye"]], "d", 2, "It IS French: <b>chatoyant, chatoyer</b>. Say it the English way: sha-TOY-ant.", "The chatoyant silk of her scarf.", ""],
+  ["Atmospheric & visual", "crapulence", "ˈkræpjʊləns", "Feeling sick from eating or drinking too much.", [["crapula", "Latin: drunkenness"], ["kraipalē", "Greek: hangover"]], "r", 1, "<b>Faux ami trap:</b> French <i>une crapule</i> = a crook, same root (a drunkard → a lowlife). French for the feeling: <i>la gueule de bois</i>.", "The morning after the Christmas party: pure crapulence.", ""],
+  ["Atmospheric & visual", "lethologica", "ˌlɛθəˈlɒdʒɪkə", "Not finding a word that's on the tip of your tongue.", [["lēthē", "Greek: forgetting (river Lethe)"], ["logos", "Greek: word"]], "r", 2, "French: <b>avoir le mot sur le bout de la langue</b> — you will need this one when learning French!", "Classic lethologica: I know the French word for <i>deadline</i>… <i>échéance</i>!", "Often attributed to Carl Jung."],
+  ["Atmospheric & visual", "nefelibata", "ˌnɛfɛlɪˈbɑːtə", "A cloud-walker; a dreamer who ignores convention.", [["nephelē", "Greek: cloud"], ["batēs", "Greek: walker"]], "c", 1, "Not English: it's Portuguese/Spanish. French: <b>avoir la tête dans les nuages</b>, <i>un rêveur</i>.", "He's a nefelibata — brilliant ideas, never delivered.", "Most English speakers won't know it. Use <i>a dreamer</i> or <i>head in the clouds</i>."],
+  ["Atmospheric & visual", "vellichor", "ˈvɛlɪkɔːr", "The wistfulness of second-hand bookshops.", [["vellum", "parchment"], ["ichor", "the gods' blood (from petrichor)"]], "c", 1, "French: the feeling of a <i>bouquiniste</i> stall on the Seine.", "The vellichor of the old bookshop in Rennes.", "Invented around 2014 by John Koenig for his <i>Dictionary of Obscure Sorrows</i> — not in standard dictionaries."],
+  ["Playful & unusual", "brouhaha", "ˈbruːhɑːhɑː", "A noisy uproar over something minor.", [["brouhaha", "French (16th c.): noise of a crowd"]], "d", 3, "It IS French: <b>un brouhaha</b> = the hubbub of a crowd. English kept it with a sense of fuss.", "All this brouhaha over a renamed column.", "Possibly from a Hebrew greeting heard in church; uncertain."],
+  ["Playful & unusual", "flibbertigibbet", "ˈflɪbərtiˌdʒɪbɪt", "A flighty, over-talkative person.", [["flibbertigibbet", "imitates fast chatter"]], "d", 1, "French: <i>une pipelette</i>, <i>un moulin à paroles</i> (a word mill).", "“A flibbertigibbet, a will-o'-the-wisp, a clown!”", "Name of a devil in Shakespeare's <i>King Lear</i>; sung about Maria in <i>The Sound of Music</i>."],
+  ["Playful & unusual", "gobbledygook", "ˈɡɒbəldiˌɡʊk", "Meaningless jargon.", [["gobble", "the noise of a turkey"], ["-gook", "nonsense ending"]], "d", 3, "French: <b>du charabia</b>, <i>du jargon</i>, <i>la langue de bois</i> (political doublespeak).", "The vendor's proposal was pure gobbledygook.", "Coined in 1944 by Texas congressman Maury Maverick about bureaucratic writing that sounded like turkeys gobbling. Very useful in IT."],
+  ["Playful & unusual", "snollygoster", "ˈsnɒliˌɡɒstər", "A shrewd, unprincipled person, often a politician.", [["snollygoster", "19th-c. American, origin unknown"]], "r", 1, "French: <i>un magouilleur</i>, <i>une crapule</i>.", "Only a snollygoster would sell that licence twice.", "President Truman used it about his opponents."],
+  ["Playful & unusual", "widdershins", "ˈwɪdərʃɪnz", "Counter-clockwise; traditionally unlucky.", [["wider", "Middle German: against"], ["sin", "direction, way"]], "r", 2, "French: <i>dans le sens inverse des aiguilles d'une montre</i>.", "Stir it widdershins and the spell breaks.", "Opposite: <i>deasil</i> or <i>sunwise</i>."],
+  ["Nuanced states", "defenestration", "diːˌfɛnɪˈstreɪʃən", "Throwing someone out of a window.", [["de-", "Latin: out of"], ["fenestra", "Latin: window"]], "d", 2, "<i>fenestra</i> → <b>fenêtre</b>: the circumflex = the lost S! (see the French Étymologie page).", "Watch out, my laptop is close to defenestration.", "The Defenestrations of Prague (1419, 1618) — the second one started the Thirty Years' War. Jokingly used for firing someone."],
+  ["Nuanced states", "ephemeral", "ɪˈfɛmərəl", "Lasting a very short time.", [["epi", "Greek: on"], ["hēmera", "Greek: day"]], "d", 3, "French: <b>éphémère</b>, also a noun: <i>une éphémère</i> = a mayfly (lives one day).", "Teams messages are ephemeral; put decisions in the ticket.", "In IT: <i>ephemeral environment</i>, <i>ephemeral port</i>."],
+  ["Nuanced states", "quixotic", "kwɪkˈsɒtɪk", "Idealistic to the point of impractical.", [["Don Quixote", "Cervantes' hero (1605)"], ["-ic", "like"]], "d", 3, "French: <i>donquichottesque</i>, <i>se battre contre des moulins à vent</i>. <b>Pronounce the English way:</b> kwik-SOT-ik, not “kee-HO-tic”.", "Rewriting the whole CRM in one sprint is a quixotic plan.", "Don Quixote attacked windmills he thought were giants."],
+  ["Nuanced states", "sonder", "ˈsɒndər", "Realising every passer-by has a life as complex as yours.", [["sonder", "German/French: to probe"]], "c", 1, "<b>Faux ami:</b> French <i>sonder</i> = to survey, probe (<i>un sondage</i> = a poll).", "Sitting at the station, I felt a wave of sonder.", "Invented in 2012 by John Koenig (<i>Dictionary of Obscure Sorrows</i>). Not in standard dictionaries."],
+  ["Nuanced states", "ultracrepidarian", "ˌʌltrəˌkrɛpɪˈdɛəriən", "Giving opinions outside your expertise.", [["ultra", "Latin: beyond"], ["crepida", "Latin: sandal"]], "r", 2, "French equivalent saying: <i>à chacun son métier</i>. Latin <i>ultra</i> → French <b>outre</b> (<i>outre-mer</i> = overseas).", "Every meeting has one ultracrepidarian with opinions on Azure networking.", "The painter Apelles told a shoemaker who criticised his painting: “Cobbler, not beyond the sandal!”"]
+];
+var cats = ["All"].concat(W.map(function (w) { return w[0]; }).filter(function (c, i, a) { return a.indexOf(c) === i; })).concat(["★★★ useful"]);
+var cur = "All";
+var ST = { d: ["st-dict", "in dictionaries"], r: ["st-rare", "rare / archaic"], c: ["st-coin", "coined / not English"] };
+function draw() {
+  document.getElementById("filters").innerHTML = cats.map(function (c) { return '<button type="button" class="' + (c === cur ? "on" : "") + '" data-c="' + c + '">' + c + "</button>"; }).join("");
+  document.getElementById("list").innerHTML = W.filter(function (w) { return cur === "All" || w[0] === cur || (cur.indexOf("useful") > 0 && w[6] === 3); }).map(function (w) {
+    return '<div class="card wordcard"><span class="w">' + w[1] + "</span> " + L.sayBtn(w[1], "en-GB") + " " + L.sayBtn(w[1], "en-US", "US") +
+      '<br><span class="ipa">/' + w[2] + '/</span><br><span class="tag ' + ST[w[5]][0] + '">' + ST[w[5]][1] + '</span><span class="tag">' + "★".repeat(w[6]) + "</span>" +
+      '<p class="reveal"><b>' + w[3] + "</b></p>" +
+      '<div class="roots">' + w[4].map(function (r) { return '<span class="r">' + r[0] + " <i>" + r[1] + "</i></span>"; }).join('<span class="eq">+</span>') +
+      '<span class="eq">&rarr;</span><span class="r res">' + w[1] + "</span></div>" +
+      '<div class="frlink">&#127467;&#127479; ' + w[7] + "</div>" +
+      '<div class="small">&ldquo;' + w[8] + "&rdquo; " + L.sayBtn(w[8].replace(/<[^>]+>/g, ""), "en-GB") + "</div>" +
+      (w[9] ? '<div class="small" style="margin-top:6px">&#128161; ' + w[9] + "</div>" : "") + "</div>";
+  }).join("");
+}
+document.getElementById("filters").addEventListener("click", function (e) { var c = e.target.getAttribute("data-c"); if (c) { cur = c; draw(); } });
+document.getElementById("hide").onchange = function () { document.body.classList.toggle("hide", this.checked); };
+document.getElementById("list").addEventListener("click", function (e) { var r = e.target.closest(".reveal"); if (r) r.classList.toggle("shown"); });
+draw();
+
+L.quiz({ id: "q-words", title: "Word collection", kind: "mc", lang: "en-GB", questions: W.map(function (w, i) {
+  var others = W.filter(function (x, j) { return j !== i; }).sort(function () { return Math.random() - .5; }).slice(0, 2).map(function (x) { return x[3]; });
+  return { q: w[1], say: w[1], choices: [w[3]].concat(others), a: 0, why: "Origin: " + w[4].map(function (r) { return "<b>" + r[0] + "</b> (" + r[1] + ")"; }).join(" + ") };
+}) });
+</script>
+</body>
+</html>

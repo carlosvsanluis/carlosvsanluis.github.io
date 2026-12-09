@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psychologie de la communication</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>4. Psychologie &mdash; sympathie, influence, conversations difficiles</h1>
+<p class="lead">Ce que la recherche dit sur la fa&ccedil;on dont les autres vous entendent. Chaque point a un niveau de preuve, car ce domaine est plein
+de psychologie populaire qui ne s'est pas confirm&eacute;e :</p>
+<p class="small"><span class="ev strong">solide</span> r&eacute;pliqu&eacute;, bien &eacute;tabli &middot; <span class="ev mixed">mitig&eacute;</span> effet r&eacute;el mais plus faible ou d&eacute;pendant du contexte &middot;
+<span class="ev myth">mythe</span> populaire mais faux ou mal cit&eacute; &middot; <span class="ev practice">pratique</span> technique de praticien, peu test&eacute;e en laboratoire</p>
+<div class="tip"><b>Influence ou manipulation ?</b> Seriez-vous &agrave; l'aise si l'autre savait exactement ce que vous faites et pourquoi ? Si oui, c'est de l'influence.
+Ces outils servent &agrave; &ecirc;tre <i>compris</i> et &agrave; trouver de vrais accords &mdash; utilis&eacute;s comme des ruses, ils se retournent contre vous.</div>
+
+<h2>&#127467;&#127479; Communiquer avec des Fran&ccedil;ais &mdash; la carte culturelle</h2>
+<p class="small">D'apr&egrave;s Erin Meyer (<i>The Culture Map</i>, 2014 ; en fran&ccedil;ais <i>La Carte des diff&eacute;rences culturelles</i>). Ce sont des tendances moyennes,
+pas des r&egrave;gles : chaque personne est diff&eacute;rente.</p>
+<div class="table-wrap"><table id="culture"></table></div>
+
+<h2>Sympathie et lien</h2>
+<div class="grid" id="like"></div>
+
+<h2>Persuasion : les sept principes de Cialdini</h2>
+<p class="small"><i>Influence</i> (Robert Cialdini, 1984 ; 7e principe ajout&eacute; en 2021). Chacun avec un usage honn&ecirc;te au travail.</p>
+<div class="table-wrap"><table id="cial"></table></div>
+
+<h2>Cadrage et demandes</h2>
+<div class="grid" id="frame"></div>
+
+<h2>Conversations difficiles et n&eacute;gociation</h2>
+<div class="grid" id="neg"></div>
+
+<h2>Les biais qui sabotent les r&eacute;unions</h2>
+<div class="table-wrap"><table id="bias"></table></div>
+
+<h2>Mythes &agrave; ne plus r&eacute;p&eacute;ter</h2>
+<div class="grid" id="myth"></div>
+
+<h2>Testez-vous</h2>
+<div id="q-psy"></div>
+
+<h2>Glossaire</h2>
+<div class="table-wrap"><table id="glo"></table></div>
+</div>
+
+<script>
+L.nav("fr", "psychologie.html");
+var F = "fr-FR";
+var LBL = { strong: "solide", mixed: "mitigé", myth: "mythe", practice: "pratique" };
+function cards(id, list) {
+  document.getElementById(id).innerHTML = list.map(function (x) {
+    return '<div class="card"><h3>' + x[0] + ' <span class="ev ' + x[1] + '">' + LBL[x[1]] + "</span></h3>" +
+      '<p class="small">' + x[2] + "</p>" + (x[3] ? '<p class="small"><b>En pratique :</b> ' + x[3] + " " + (x[4] ? L.sayBtn(x[4], F) : "") + "</p>" : "") + "</div>";
+  }).join("");
+}
+document.getElementById("culture").innerHTML = "<tr><th>Dimension</th><th>Tendance française</th><th>Ce que ça change pour vous</th></tr>" + [
+  ["Persuader", "Principe d'abord : le raisonnement avant la conclusion (héritage de la dissertation).", "Annoncez la conclusion en une phrase, puis justifiez. Une conclusion sans « pourquoi » paraît légère."],
+  ["Communiquer", "Plutôt implicite : beaucoup de sens entre les lignes, goût pour la nuance et le second degré.", "Reformulez pour vérifier : « Si je comprends bien, vous préférez… ? »"],
+  ["Critiquer", "Critique négative assez directe ; compliments discrets. « Pas mal » peut être un vrai compliment.", "Ne prenez pas une critique franche pour une attaque personnelle. Et ne surinterprétez pas l'absence de compliments."],
+  ["Contredire", "Le débat est valorisé : on attaque l'idée, pas la personne. Un désaccord vif n'abîme pas forcément la relation.", "Osez « Je ne suis pas d'accord, parce que… ». L'argument compte plus que la diplomatie."],
+  ["Diriger / décider", "Plutôt hiérarchique : on discute beaucoup, mais le chef tranche souvent.", "Identifiez qui décide vraiment, et préparez-le avant la réunion."],
+  ["Faire confiance", "Confiance basée sur la relation autant que sur le résultat : déjeuner, café, discussion hors sujet.", "Le déjeuner et la pause café ne sont pas du temps perdu : c'est là que se crée la confiance."]
+].map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td class=\"small\">" + r[1] + '</td><td class="small">' + r[2] + "</td></tr>"; }).join("");
+
+cards("like", [
+  ["Poser des questions de relance", "strong", "Les personnes qui posent plus de questions — surtout des relances sur ce que l'autre vient de dire — sont jugées plus sympathiques (Huang et al., Harvard, 2017).", "Relancez, puis écoutez vraiment.", "Qu'est-ce qui t'a posé le plus de difficultés ?"],
+  ["L'écart de sympathie", "strong", "Après une conversation, on sous-estime systématiquement combien l'autre nous a apprécié (Boothby et al., 2018).", "Vous faites meilleure impression que vous ne le pensez. Engagez plus de conversations."],
+  ["La chaleur avant la compétence", "strong", "On juge les autres sur deux axes : chaleur (bonnes intentions ?) et compétence. La chaleur est jugée en premier (Fiske, Cuddy & Glick, 2007).", "Commencez une réunion tendue par un signe de bonne volonté.", "Je veux que ça marche aussi pour ton équipe."],
+  ["La similarité", "strong", "Nous apprécions ceux qui nous ressemblent : opinions, parcours, petites choses.", "Trouvez un vrai point commun tôt — la même frustration avec un outil compte."],
+  ["L'effet de simple exposition", "strong", "La familiarité crée la sympathie (Zajonc, 1968).", "De petits contacts réguliers valent mieux qu'un gros effort ponctuel."],
+  ["L'effet projecteur", "strong", "Les autres remarquent beaucoup moins vos erreurs, votre accent ou vos maladresses que vous ne le croyez (Gilovich et al., 2000).", "Corrigez en deux mots et continuez.", "Pardon, je reprends."],
+  ["L'effet gaffe (pratfall)", "mixed", "Une personne très compétente qui fait une petite erreur peut devenir plus sympathique (Aronson, 1966) — seulement si sa compétence est déjà reconnue.", "Reconnaître ouvertement une petite erreur aide, une fois la confiance installée."],
+  ["L'effet Benjamin Franklin", "mixed", "Demander un petit service peut augmenter la sympathie de l'autre envers vous (Jecker & Landy, 1969) ; preuves anciennes et limitées.", "Demandez son avis à un collègue sceptique.", "J'aimerais ton avis sur cette partie du plan."]
+]);
+document.getElementById("cial").innerHTML = "<tr><th>Principe</th><th>Idée</th><th>Usage honnête</th></tr>" + [
+  ["Réciprocité", "On rend ce qu'on reçoit.", "Aidez d'abord, sans compter : relisez son ticket, partagez votre script."],
+  ["Engagement et cohérence", "On agit en accord avec ce qu'on a dit, surtout en public ou par écrit.", "Faites valider par écrit : « Donc nous sommes d'accord sur le 15 ? » dans le compte rendu."],
+  ["Preuve sociale", "On suit ce que font des personnes semblables.", "« L'équipe logistique utilise déjà cette vue. »"],
+  ["Autorité", "On fait confiance aux experts crédibles.", "Montrez brièvement votre base : « La documentation Microsoft recommande… »"],
+  ["Sympathie", "On dit oui à ceux qu'on apprécie.", "Voir ci-dessus : chaleur, points communs, intérêt sincère."],
+  ["Rareté", "Ce qui est rare ou va disparaître semble plus précieux.", "Seulement si c'est vrai : « La fenêtre de livraison ferme vendredi. »"],
+  ["Unité", "On favorise ceux qu'on voit comme « des nôtres ».", "Dites « nous » pour les objectifs communs : « Comment on livre ça sans risque ? »"]
+].map(function (r) { return "<tr><td><b>" + r[0] + '</b> <span class="ev strong">solide</span></td><td>' + r[1] + '</td><td class="small">' + r[2] + "</td></tr>"; }).join("");
+
+cards("frame", [
+  ["« Mais vous êtes libre »", "strong", "Ajouter « mais vous êtes libre de refuser » à une demande a fortement augmenté l'acceptation dans l'étude française d'origine (Guéguen & Pascual, 2000, Université de Bretagne-Sud). Une méta-analyse de 42 études de nombreux laboratoires l'a confirmé (Carpenter, 2013). Attention : plusieurs <i>autres</i> articles de Guéguen ont été retirés ; cet effet-ci repose sur les études indépendantes.", "Respecter l'autonomie réduit la résistance.", "Tu pourrais tester ça aujourd'hui ? Bien sûr, tu es libre de dire non si tu es débordé."],
+  ["Gain ou perte", "strong", "Les mêmes faits pèsent différemment selon qu'on parle de gain ou de perte ; on est plus motivé à éviter une perte (Tversky & Kahneman, 1981).", "Présentez le risque de perte, sans exagérer.", "Sans sauvegarde, on risque de perdre une journée de données."],
+  ["L'ancrage", "strong", "Le premier chiffre cité attire toutes les estimations suivantes (Tversky & Kahneman, 1974).", "Donnez votre estimation argumentée en premier. Si l'autre ancre, nommez-le et recentrez.", "Repartons du périmètre réel."],
+  ["Le pied dans la porte", "mixed", "Accepter une petite demande rend une plus grande plus probable (Freedman & Fraser, 1966). Popularisé en France par Joule et Beauvois, <i>Petit traité de manipulation à l'usage des honnêtes gens</i> (1987).", "Demandez 15 minutes pour montrer un prototype avant de demander un projet."],
+  ["L'amorçage", "mixed", "Obtenir un accord, puis révéler un coût caché : les gens maintiennent souvent leur accord (Cialdini et al., 1978 ; Joule & Beauvois). Efficace mais déloyal.", "À reconnaître pour vous en protéger : redemandez toutes les conditions avant de vous engager."],
+  ["Donner une raison (« parce que »)", "mixed", "Dans l'étude de la photocopieuse (Langer, 1978), même une raison faible augmentait l'acceptation d'une petite demande. Pour une grande demande, la raison doit être réelle.", "Ajoutez toujours le pourquoi.", "…parce que la comptabilité clôture le 5."]
+]);
+cards("neg", [
+  ["Les intérêts, pas les positions", "strong", "<i>Comment réussir une négociation</i> (Fisher & Ury, Harvard, 1981). La position est ce qu'on exige ; l'intérêt est le pourquoi.", "Cherchez le pourquoi derrière la demande.", "Qu'est-ce qui est important pour vous dans cette date ?"],
+  ["Connaître sa MESORE (BATNA)", "strong", "Meilleure Solution de Rechange : ce que vous ferez sans accord. Elle fixe votre limite et vous rend calme.", "Avant de demander un budget ou un délai, préparez votre plan B."],
+  ["Étiqueter l'émotion", "strong", "Nommer une émotion en réduit l'intensité (Lieberman et al., 2007). Chris Voss (ex-négociateur du FBI) en a fait une technique.", "Nommez, puis taisez-vous.", "On dirait que cette livraison a été vraiment pénible pour ton équipe."],
+  ["Le miroir", "practice", "Répéter les 1 à 3 derniers mots clés sur un ton interrogatif invite l'autre à développer (Voss, <i>Ne coupez jamais la poire en deux</i>).", "— On ne peut pas livrer sans l'export. — Sans l'export ?", "Sans l'export ?"],
+  ["Les questions calibrées", "practice", "Des questions ouvertes en « Comment… ? » / « Qu'est-ce qui… ? » confient le problème à l'autre au lieu de dire non.", "Remplacez le non par une question.", "Comment je peux faire ça d'ici vendredi ?"],
+  ["La Communication NonViolente (CNV)", "practice", "Marshall Rosenberg : Observation (sans jugement) → Sentiment → Besoin → Demande. Livre français : <i>Les mots sont des fenêtres (ou bien ce sont des murs)</i>.", "Suivez les quatre étapes.", "Quand la livraison a eu lieu sans ticket, j'étais inquiet, parce que j'ai besoin de tracer chaque changement. Est-ce qu'on peut toujours en ouvrir un avant ?"],
+  ["Le non positif", "practice", "William Ury : Oui (à votre intérêt) → Non (à la demande) → Oui (une alternative).", "Proposez toujours une sortie.", "Je veux que ce rapport soit juste, donc je ne peux pas l'ajouter à ce sprint. Je peux le livrer le 20, ou te faire un export rapide aujourd'hui."],
+  ["Reformuler avant de contredire", "practice", "Résumez la position de l'autre si bien qu'il l'approuve — puis donnez votre désaccord. On n'écoute qu'après s'être senti compris.", "Très efficace dans une culture de débat.", "Si je te suis bien, ton inquiétude, c'est le délai. C'est ça ? Voilà où je vois les choses autrement."]
+]);
+document.getElementById("bias").innerHTML = "<tr><th>Biais</th><th>Ce qui se passe</th><th>Parade</th></tr>" + [
+  ["Malédiction du savoir", "L'expert n'imagine plus ne pas savoir. Dans l'étude de Newton (1990), ceux qui tapotaient un air pensaient que 50 % seraient reconnus ; 2,5 % l'ont été.", "Un exemple concret avant toute abstraction."],
+  ["Biais de confirmation", "On remarque ce qui confirme notre avis.", "Demandez : « Qu'est-ce qui prouverait que j'ai tort ? »"],
+  ["Erreur de planification", "On sous-estime la durée de nos propres tâches.", "Estimez à partir de tâches passées similaires."],
+  ["Coûts irrécupérables", "On continue à cause de ce qu'on a déjà investi.", "« Si on démarrait aujourd'hui, choisirait-on cela ? »"],
+  ["Pensée de groupe", "Le groupe s'aligne sur l'avis du plus haut gradé.", "Recueillez les avis avant que le chef parle, ou par écrit."]
+].map(function (r) { return "<tr><td><b>" + r[0] + '</b></td><td class="small">' + r[1] + '</td><td class="small">' + r[2] + "</td></tr>"; }).join("");
+cards("myth", [
+  ["« 93 % de la communication est non verbale »", "myth", "Les chiffres 7-38-55 de Mehrabian viennent d'expériences sur des mots isolés exprimant un sentiment, quand le ton contredisait le mot. Lui-même dit que ça ne s'applique pas à la communication ordinaire. Les mots comptent."],
+  ["Les postures de pouvoir changent vos hormones", "myth", "L'effet hormonal annoncé en 2010 ne s'est pas répliqué. Un petit effet sur le sentiment de puissance existe peut-être ; pas sur les hormones."],
+  ["Copier la gestuelle de l'autre", "mixed", "L'imitation naturelle accompagne le lien. L'imitation volontaire peut se remarquer et se retourner contre vous."],
+  ["La critique en sandwich", "mixed", "Compliment – critique – compliment noie souvent le message. Soyez clair et bienveillant : fait précis, impact, demande."]
+]);
+
+L.quiz({ id: "q-psy", title: "Quelle technique ?", kind: "mc", questions: [
+  { q: "Un utilisateur dit, en colère : « Ce formulaire est nul. » Meilleure première réponse ?", choices: ["« On dirait que ce formulaire vous fait perdre beaucoup de temps. »", "« Le formulaire est très bien, il faut une formation. »", "« Pourquoi vous dites ça ? »"], a: 0, why: "Étiqueter l'émotion d'abord. « Pourquoi » sonne comme une accusation." },
+  { q: "Votre manager veut une fonctionnalité pour vendredi ; c'est impossible.", choices: ["« Comment je peux faire ça d'ici vendredi avec les tests nécessaires ? »", "« Non. »", "« Pas de souci. »"], a: 0, why: "Une question calibrée lui confie la contrainte et ouvre des options." },
+  { q: "Quelle affirmation est un mythe ?", choices: ["93 % de la communication est non verbale", "Les questions de relance augmentent la sympathie", "Le premier chiffre ancre les estimations"], a: 0 },
+  { q: "Un collègue français critique franchement votre proposition en réunion.", choices: ["C'est souvent un débat d'idées, pas une attaque personnelle", "Il ne vous apprécie pas", "Il faut éviter le sujet"], a: 0, why: "Culture du débat : on attaque l'idée, pas la personne (Meyer)." },
+  { q: "Vous présentez une décision importante à un comité français.", choices: ["Conclusion en une phrase, puis le raisonnement", "Uniquement la conclusion", "Le raisonnement pendant 20 minutes, la conclusion à la fin"], a: 0, why: "Compromis : annoncer, puis justifier." },
+  { q: "« Il nous faut le champ pour lundi. » Quelle question révèle l'intérêt ?", choices: ["« Qu'est-ce qui détermine la date de lundi ? »", "« C'est impossible. »", "« Quel type de champ ? »"], a: 0 },
+  { q: "CNV : laquelle est une observation, pas un jugement ?", choices: ["« Les deux dernières livraisons n'avaient pas de ticket. »", "« Tu es négligent. »", "« Tu ne respectes jamais le processus. »"], a: 0 },
+  { q: "Vous voulez de l'aide. Quelle phrase utilise l'effet « vous êtes libre » ?", choices: ["« Tu peux tester ça ? Tu es libre de dire non si tu es débordé. »", "« Tu dois tester ça aujourd'hui. »", "« Tout le monde l'a déjà fait. »"], a: 0 }
+] });
+
+document.getElementById("glo").innerHTML = "<tr><th>Français</th><th>English</th></tr>" + [
+  ["la sympathie", "likability"], ["la preuve sociale", "social proof"], ["l'ancrage", "anchoring"], ["le cadrage", "framing"], ["un biais cognitif", "a cognitive bias"],
+  ["la négociation", "negotiation"], ["trancher", "to make the final call"], ["le second degré", "irony, tongue-in-cheek"], ["une relance", "a follow-up"], ["déloyal", "unfair, underhand"]
+].map(function (g) { return "<tr><td><b>" + g[0] + "</b> " + L.sayBtn(g[0], F) + "</td><td>" + g[1] + "</td></tr>"; }).join("");
+</script>
+</body>
+</html>

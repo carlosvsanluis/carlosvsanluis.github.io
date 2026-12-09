@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fran&ccedil;ais &mdash; accueil</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>Fran&ccedil;ais</h1>
+<p class="lead">Pronunciation first, then words with their story, then practice. 15 minutes a day beats 2 hours on Sunday.</p>
+<div class="card" style="margin-bottom:16px">
+<b>Mot du jour</b> <span id="motd"></span>
+</div>
+<div class="grid">
+  <a class="card" href="prononciation.html"><h3>&#128483; Prononciation</h3><p class="small">u/ou, nasals, le/les, R, liaisons, silent letters, office words. Click to hear everything.</p></a>
+  <a class="card" href="etymologie.html"><h3>&#128256; &Eacute;tymologie</h3><p class="small">Data flows from Latin to French and English. Decoder rules: &ecirc; = lost S, gu = w.</p></a>
+  <a class="card" href="expressions.html"><h3>&#128172; Expressions</h3><p class="small">Idioms with their literal picture, office phrases for emails and meetings.</p></a>
+  <a class="card" href="exercices.html"><h3>&#9997; Exercices</h3><p class="small">Listening quizzes, dict&eacute;e, faux amis, genders, register.</p></a>
+  <a class="card" href="recommandations.html"><h3>&#127916; Livres, vid&eacute;os, films</h3><p class="small">Each with what it trains and why.</p></a>
+</div>
+<h2>Communication &mdash; en fran&ccedil;ais</h2>
+<p class="small">The same communication track as in English, written in simple French, with glossaries and French culture notes.</p>
+<div class="grid">
+  <a class="card" href="penser.html"><h3>1 &middot; Penser</h3><p class="small">L'essentiel d'abord, plan en deux parties, th&egrave;se-antith&egrave;se-synth&egrave;se, r&eacute;pondre &agrave; chaud.</p></a>
+  <a class="card" href="rediger.html"><h3>2 &middot; R&eacute;diger</h3><p class="small">Dix r&egrave;gles, &laquo; au niveau de &raquo;, d&eacute;tecteur de lourdeurs, r&eacute;&eacute;criture.</p></a>
+  <a class="card" href="sexprimer.html"><h3>3 &middot; S'exprimer</h3><p class="small">M&eacute;lodie fran&ccedil;aise, mise en relief, prompteur, respiration, virelangues.</p></a>
+  <a class="card" href="psychologie.html"><h3>4 &middot; Psychologie</h3><p class="small">Carte culturelle fran&ccedil;aise, sympathie, Cialdini, n&eacute;gociation, biais, mythes.</p></a>
+  <a class="card" href="theorie-des-jeux.html"><h3>5 &middot; Th&eacute;orie des jeux</h3><p class="small">Dilemme du prisonnier jouable, tournoi avec bruit, huit jeux au travail.</p></a>
+  <a class="card" href="entrainement.html"><h3>&#127908; Entra&icirc;nement</h3><p class="small">Questions improvis&eacute;es, transcription, d&eacute;bit, &laquo; euh / du coup &raquo;, enregistrement.</p></a>
+</div>
+<h2>Weekly plan</h2>
+<div class="table-wrap"><table>
+<tr><th>Day</th><th>15 minutes</th></tr>
+<tr><td>Mon</td><td>Prononciation: one section, repeat aloud, record yourself &middot; Listening quiz</td></tr>
+<tr><td>Tue</td><td>&Eacute;tymologie: one flow &middot; faux amis quiz</td></tr>
+<tr><td>Wed</td><td>Dict&eacute;e &middot; one episode of <i>Cam&eacute;ra Caf&eacute;</i> with French subtitles</td></tr>
+<tr><td>Thu</td><td>Expressions: pick one, use it today &middot; genders quiz</td></tr>
+<tr><td>Fri</td><td>RFI <i>Journal en fran&ccedil;ais facile</i> &middot; dict&eacute;e again</td></tr>
+<tr><td>Weekend</td><td>A film or 20 pages of a book from the list</td></tr>
+</table></div>
+</div>
+<script>
+L.nav("fr", "index.html");
+var M = [["désormais", "from now on"], ["en revanche", "on the other hand"], ["d'ailleurs", "besides, by the way"], ["néanmoins", "nevertheless"],
+  ["auparavant", "beforehand"], ["dorénavant", "from now on (formal)"], ["en l'occurrence", "in this case"], ["quasiment", "almost"],
+  ["préalable", "prior, prerequisite"], ["échéance", "deadline, due date"], ["chantier", "building site → big ongoing project"], ["aboutir", "to succeed, to come to an end"],
+  ["une piste", "a lead, a track to explore"], ["un enjeu", "what's at stake"], ["un délai", "a time allowed (not a delay!)"], ["un retard", "a delay"]];
+var d = M[Math.floor(Date.now() / 86400000) % M.length];
+document.getElementById("motd").innerHTML = "<b>" + d[0] + "</b> " + L.sayBtn(d[0], "fr-FR") + " &mdash; " + d[1];
+</script>
+</body>
+</html>

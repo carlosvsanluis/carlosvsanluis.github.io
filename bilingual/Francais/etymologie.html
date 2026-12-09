@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&Eacute;tymologie fran&ccedil;aise</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>&Eacute;tymologie &mdash; how words flowed</h1>
+<p class="lead">Your English is already a French dictionary in disguise: after 1066 the Normans ruled England in French for 300 years,
+and roughly a third of English vocabulary came through French. Each flow below starts from one source and shows where it landed
+in French (blue) and English (green). Remember the <b>pattern</b>, and you get dozens of words for free.</p>
+
+<h2>1. Decoder rules &mdash; English to French in one step</h2>
+<div class="card" style="margin-bottom:12px">
+<h3>A circumflex (&ecirc; &ocirc; &icirc; &acirc; &ucirc;) = an S that disappeared</h3>
+<p class="small">The S was dropped in French pronunciation in the Middle Ages, then in spelling (1740), replaced by the hat. English kept the S.</p>
+<div class="pattern" id="circ"></div>
+</div>
+<div class="card" style="margin-bottom:12px">
+<h3>Initial &eacute;- = an S that disappeared</h3>
+<p class="small">Latin <i>sc-, sp-, st-</i> became <i>esc-, esp-, est-</i>, then the S fell: <i>schola &rarr; escole &rarr; &eacute;cole</i>.</p>
+<div class="pattern" id="eS"></div>
+</div>
+<div class="card" style="margin-bottom:12px">
+<h3>G(u)- in French = W- in English</h3>
+<p class="small">Germanic <i>w-</i> became <i>gu-</i> in French; English kept the W (or took the Norman form with W). Same name: <b>Guillaume = William</b> &mdash; and the bird
+<b>guillemot</b> is very probably a little "Guillaume".</p>
+<div class="pattern" id="gw"></div>
+</div>
+<div class="card">
+<h3>Suffixes that map 1-to-1</h3>
+<div class="table-wrap"><table id="suf"></table></div>
+</div>
+
+<h2>2. Word families as data flows</h2>
+<div id="flows"></div>
+
+<h2>3. Twins: the same Latin word entered French twice</h2>
+<p>Once by mouth (worn down over 1000 years, short) and once copied from books by scholars (close to the Latin). Two words, two meanings.</p>
+<div id="twins"></div>
+
+<h2>4. The butcher's table &mdash; why English has two words</h2>
+<div class="card">
+<p>After 1066 the Saxon peasants raised the animals (English word), the Norman lords ate the meat (French word). It is still there today:</p>
+<div class="table-wrap"><table id="meat"></table></div>
+<p class="small">Same pattern in all English: the plain word is Germanic, the formal word is French &mdash; <i>ask / inquire (enqu&eacute;rir)</i>, <i>begin / commence</i>, <i>help / aid</i>,
+<i>freedom / liberty</i>. That is why French helps you sound formal in English, and English helps you guess formal French.</p>
+</div>
+
+<h2>5. IT words &mdash; French made its own</h2>
+<div class="grid" id="it"></div>
+</div>
+
+<script>
+L.nav("fr", "etymologie.html");
+function pairs(id, list) {
+  document.getElementById(id).innerHTML = list.map(function (p) {
+    return '<span class="pair"><span class="a">' + p[0] + "</span> " + L.sayBtn(p[0], "fr-FR") + ' &harr; <span class="b">' + p[1] + "</span></span>";
+  }).join("");
+}
+pairs("circ", [["la forêt", "forest"], ["la fête", "feast"], ["la bête", "beast"], ["l'hôpital", "hospital"], ["la côte", "coast"], ["l'île", "isle"],
+  ["le château", "castle"], ["la pâte", "paste / pasta"], ["l'ancêtre", "ancestor"], ["maître", "master"], ["intérêt", "interest"], ["la quête / la requête", "quest / request"]]);
+pairs("eS", [["l'école", "school"], ["l'étudiant", "student"], ["l'état", "state"], ["étrange", "strange"], ["l'écran", "screen"], ["l'épice", "spice"],
+  ["l'éponge", "sponge"], ["épouse", "spouse"], ["établir", "establish"], ["l'étoffe", "stuff"]]);
+pairs("gw", [["la guerre", "war"], ["garder", "ward / guard"], ["la garantie", "warranty / guarantee"], ["la guêpe", "wasp"], ["la gaufre", "waffle"], ["guetter", "wait / watch"], ["Guillaume", "William"]]);
+document.getElementById("suf").innerHTML = "<tr><th>French</th><th>English</th><th>Examples</th></tr>" + [
+  ["-ité", "-ity", "la sécurité, la disponibilité (availability), la priorité"],
+  ["-eux / -euse", "-ous", "dangereux, sérieux, nombreux (numerous)"],
+  ["-ique", "-ic / -ical", "informatique, logique, technique"],
+  ["-ment (adverb)", "-ly", "rapidement, exactement, finalement"],
+  ["-tenir", "-tain", "maintenir, obtenir, contenir, retenir"],
+  ["-er (verb)", "-(ate) / -", "valider (validate), créer (create), activer (activate)"],
+  ["-oire", "-ory", "obligatoire, histoire, mémoire"]
+].map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("");
+
+L.flows("flows", [
+  { root: "caput", lang: "Latin", meaning: "“head”",
+    rows: [[{ w: "caput → chef (old French)", g: "the head of a group" }, { w: "le chef", g: "boss, head; the cook's “head”" }, { w: "chief, chef", g: "English took it twice: 1300 and 1840" }],
+           [{ w: "capitulum", g: "little head = heading" }, { w: "le chapitre", g: "chapter" }, { w: "chapter", g: "" }],
+           [{ w: "capitalis", g: "of the head → main" }, { w: "le capital, la capitale", g: "money that heads a business; main city" }, { w: "capital", g: "" }],
+           [{ w: "capitale → Norman catel", g: "your main property = animals" }, { w: "le cheptel", g: "livestock" }, { w: "cattle", g: "" }],
+           [{ w: "couvre-chef", g: "cover-head" }, { w: "le couvre-chef", g: "hat (funny, old)" }, { w: "kerchief, handkerchief", g: "head-cover → hand-head-cover!" }]],
+    note: "<b>Memory hook:</b> the <i>chef</i> holds the <i>capital</i> and counts the <i>cattle</i> chapter by chapter." },
+  { root: "computare", lang: "Latin", meaning: "“to reckon, calculate together”",
+    rows: [[{ w: "computare → conter", g: "to count, then to tell (a story is counted out)" }, { w: "conter, un conte", g: "to tell; a tale" }, { w: "to recount, account", g: "" }],
+           [{ w: "computare → compter", g: "same verb, spelling re-Latinised" }, { w: "compter, le compte, la comptabilité", g: "count; account; accounting" }, { w: "count, account, accountant", g: "" }],
+           [{ w: "compte rendu", g: "account given back" }, { w: "le compte rendu", g: "minutes of a meeting, report" }, { w: "report / minutes", g: "" }],
+           [{ w: "computare (book Latin)", g: "" }, { w: "— (rare)", g: "French said NO to this one…" }, { w: "compute, computer", g: "" }],
+           [{ w: "ordinator", g: "“the one who puts in order” (God, in church Latin)" }, { w: "l'ordinateur", g: "coined 1955 for IBM France by Prof. Jacques Perret" }, { w: "computer", g: "" }]],
+    note: "<b>Memory hook:</b> English computes, French <i>puts things in order</i>. <i>Compte</i> = count, <i>conte</i> = tale: same sound [kɔ̃t], same origin." },
+  { root: "tenere", lang: "Latin", meaning: "“to hold”",
+    rows: [[{ w: "tenere → tenir", g: "" }, { w: "tenir, tenez !", g: "hold; “here, take this!”" }, { w: "tennis", g: "medieval players shouted “tenez !” when serving" }],
+           [{ w: "manu tenere", g: "hold in the hand" }, { w: "maintenir, la maintenance", g: "" }, { w: "maintain, maintenance", g: "" }],
+           [{ w: "obtinere", g: "hold onto" }, { w: "obtenir", g: "" }, { w: "obtain", g: "" }],
+           [{ w: "tenens", g: "the one holding" }, { w: "le tenant, le locataire", g: "holder; tenant (renter)" }, { w: "tenant", g: "" }]],
+    note: "<b>Rule:</b> French <i>-tenir</i> = English <i>-tain</i>: con<b>tenir</b>/con<b>tain</b>, re<b>tenir</b>/re<b>tain</b>, sou<b>tenir</b>/sus<b>tain</b>." },
+  { root: "hospes", lang: "Latin", meaning: "“stranger, guest — and the one who receives him”",
+    rows: [[{ w: "hospes → hoste", g: "" }, { w: "l'hôte", g: "host AND guest (same word!)" }, { w: "host", g: "also a server that hosts sites" }],
+           [{ w: "hospitale → hostel", g: "guest house" }, { w: "l'hôtel", g: "hotel; also town hall: <i>hôtel de ville</i>" }, { w: "hotel, hostel", g: "" }],
+           [{ w: "hospitale (learned)", g: "" }, { w: "l'hôpital", g: "" }, { w: "hospital", g: "" }],
+           [{ w: "hospitalitas", g: "" }, { w: "l'hébergement", g: "IT: hosting — different root (Germanic <i>heriberga</i>)" }, { w: "hosting", g: "" }]],
+    note: "<b>At work:</b> <i>l'hébergement</i> = hosting, <i>hébergé sur Azure</i> = hosted on Azure, <i>l'hébergeur</i> = the hosting provider." },
+  { root: "Ping-pong words", lang: "French → English → French", meaning: "left France, came back wearing English clothes",
+    cols: ["Old French", "French today (back from English)", "English"],
+    rows: [[{ w: "bougette", g: "small leather bag (for money)" }, { w: "le budget", g: "returned in the 1700s" }, { w: "budget", g: "" }],
+           [{ w: "desport", g: "fun, entertainment" }, { w: "le sport", g: "" }, { w: "sport", g: "" }],
+           [{ w: "fleureter", g: "to go from flower to flower" }, { w: "le flirt", g: "" }, { w: "flirt", g: "" }],
+           [{ w: "estiquet", g: "a label stuck on" }, { w: "le ticket / l'étiquette", g: "one came back, one stayed" }, { w: "ticket / etiquette", g: "" }],
+           [{ w: "tostée", g: "grilled bread" }, { w: "le toast", g: "" }, { w: "toast", g: "" }]],
+    note: "Next time someone complains about anglicisms in a meeting: <i>budget</i> and <i>ticket</i> are French words coming home." },
+  { root: "datum / digitus", lang: "Latin", meaning: "“given” / “finger”",
+    rows: [[{ w: "data = things given", g: "" }, { w: "les données", g: "French translated it literally" }, { w: "data", g: "" }],
+           [{ w: "digitus = finger", g: "you count on fingers → digit" }, { w: "numérique", g: "<i>digital</i> in French = of the finger: <i>empreinte digitale</i>" }, { w: "digital", g: "" }],
+           [{ w: "informatio + automatique", g: "word made in 1962 (Ph. Dreyfus)" }, { w: "l'informatique", g: "" }, { w: "IT, computing", g: "" }],
+           [{ w: "logique + -iel (from matériel)", g: "official word 1969" }, { w: "le logiciel / le matériel", g: "" }, { w: "software / hardware", g: "" }],
+           [{ w: "courrier électronique", g: "created in Québec" }, { w: "le courriel", g: "formal; people say <i>un mail</i>" }, { w: "e-mail", g: "" }]],
+    note: "Purists say <i>numérique</i>, everybody says <i>digital</i>. In a written doc for DSI, <i>numérique</i> and <i>données</i> are safe." }
+]);
+
+L.flows("twins", [
+  { root: "Doublets", lang: "Latin → French ×2", meaning: "popular (spoken) vs learned (copied)", cols: ["Latin", "Popular word (old, worn)", "Learned word (copied later)"], speak: ["fr-FR", "fr-FR"], arrow: "/",
+    rows: [[{ w: "liberare", g: "to set free" }, { w: "livrer, le livrable", g: "deliver (hand over); deliverable" }, { w: "libérer", g: "to free" }],
+           [{ w: "hospitalem", g: "" }, { w: "l'hôtel", g: "" }, { w: "l'hôpital", g: "" }],
+           [{ w: "potionem", g: "a drink" }, { w: "le poison", g: "" }, { w: "la potion", g: "" }],
+           [{ w: "fragilem", g: "" }, { w: "frêle", g: "slender, delicate" }, { w: "fragile", g: "" }],
+           [{ w: "securitatem", g: "" }, { w: "la sûreté", g: "safety, reliability" }, { w: "la sécurité", g: "security" }],
+           [{ w: "directum", g: "" }, { w: "droit", g: "straight; right; law" }, { w: "direct", g: "" }],
+           [{ w: "auscultare", g: "to listen" }, { w: "écouter", g: "to listen" }, { w: "ausculter", g: "doctor listening to your chest" }],
+           [{ w: "mobilem", g: "movable" }, { w: "le meuble", g: "furniture (you can move it)" }, { w: "mobile", g: "" }]],
+    note: "<b>Hook:</b> a <i>livrable</i> is what you <i>set free</i> to the client &mdash; same root as <i>libérer</i>." }
+]);
+
+document.getElementById("meat").innerHTML = "<tr><th>Animal (English, Saxon)</th><th>Meat (English from French)</th><th>French today</th></tr>" +
+  [["cow", "beef", "le bœuf"], ["pig / swine", "pork", "le porc"], ["sheep", "mutton", "le mouton"], ["calf", "veal", "le veau"], ["deer", "venison", "la venaison"], ["chicken", "poultry", "le poulet, la volaille"]]
+  .map(function (r) { return "<tr><td>" + r[0] + "</td><td><b>" + r[1] + "</b></td><td>" + r[2] + " " + L.sayBtn(r[2], "fr-FR") + "</td></tr>"; }).join("");
+
+document.getElementById("it").innerHTML = [
+  ["le pare-feu", "<b>pare-</b> = stops (parer un coup): pare-feu, pare-brise (windscreen), parapluie, parachute. Same logic in English <i>fire-wall</i>."],
+  ["un bogue", "official French for <i>bug</i>; a <i>bogue</i> is also the spiky shell of a chestnut. Clever: it stings."],
+  ["la souris", "mouse; <i>cliquer</i>, <i>glisser-déposer</i> = drag-and-drop."],
+  ["une mise à jour", "<i>mettre à jour</i> = put to the day = up-to-date."],
+  ["le nuage", "official for <i>cloud</i>; nobody says it at work &mdash; but you'll read it in official texts."],
+  ["la recette", "from <i>recevoir</i>: the client <i>receives</i> (accepts) the work = UAT. Also <i>recipe</i> and <i>takings</i> (money received)."]
+].map(function (x) { return '<div class="card"><b>' + x[0] + "</b> " + L.sayBtn(x[0], "fr-FR") + '<p class="small">' + x[1] + "</p></div>"; }).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilingual: French &amp; English communication</title>
+<meta name="description" content="French lessons and English communication skills: listen, practise, quiz yourself and track your progress.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="home-hero">
+  <div>
+    <span class="sticker">🦜 Bilingual · FR / EN</span>
+    <h1>Speak better, <em>in both languages</em></h1>
+    <p class="lead">French lessons for English speakers, and communication skills in English. Listen to every word, practise out loud, quiz yourself, and tick off your week. Fifteen minutes a day is enough.</p>
+    <div class="row" style="margin-top:14px">
+      <a class="btn" href="Francais/index.html" style="text-decoration:none">🐓 Start in French</a>
+      <a class="btn ghost" href="English/index.html" style="text-decoration:none">🦁 Start in English</a>
+    </div>
+  </div>
+  <div class="blob" aria-hidden="true"><span class="a">🐓</span><span class="b">🦁</span><span class="c">💬</span></div>
+</div>
+
+<div class="lang-cards">
+  <a class="card fr-card" href="Francais/index.html">
+    <span class="critter" aria-hidden="true">🐓</span>
+    <h3>Français</h3>
+    <p class="small">Prononciation · Étymologie · Expressions · Exercices · Penser · Rédiger · S'exprimer · Psychologie · Théorie des jeux · Entraînement · Livres, vidéos, films</p>
+    <p class="small" data-progress="fr"></p>
+  </a>
+  <a class="card en-card" href="English/index.html">
+    <span class="critter" aria-hidden="true">🦁</span>
+    <h3>English</h3>
+    <p class="small">Think · Compose · Deliver · Psychology · Game theory · Practice · Words · Etymology · Books, videos, films</p>
+    <p class="small" data-progress="en"></p>
+  </a>
+</div>
+
+<h2>How it works</h2>
+<div class="grid">
+  <div class="card"><h3>🔊 Listen to everything</h3><p class="small">Every word and sentence has a play button. Choose the voice and the speed in the menu bar.</p></div>
+  <div class="card"><h3>🐝 Quiz, then shuffle</h3><p class="small">Each quiz keeps your best score. Press “🔄 New set” for a fresh order whenever you like.</p></div>
+  <div class="card"><h3>🎙️ Speak and measure</h3><p class="small">The speaking coach shows a live transcript, your words per minute and your filler words.</p></div>
+  <div class="card"><h3>✅ Tick your week</h3><p class="small">A weekly checklist on each home page, and a progress ring that grows as you mark lessons done.</p></div>
+</div>
+
+<div class="tip"><b>No French voice?</b> Windows Settings → Time &amp; language → Speech → Add voices → Français (France). Microsoft Edge also has online “Natural” voices without installing anything.</div>
+</div>
+<script>
+(function () {
+  var n = { fr: 11, en: 9 };
+  document.querySelectorAll("[data-progress]").forEach(function (p) {
+    var lang = p.getAttribute("data-progress"), done = 0;
+    try { for (var k = 0; k < localStorage.length; k++) { var key = localStorage.key(k); if (key.indexOf("done-" + lang + "-") === 0 && JSON.parse(localStorage.getItem(key))) done++; } } catch (e) {}
+    p.innerHTML = done ? "<b>" + done + " / " + n[lang] + "</b> lessons done ✓" : "Not started yet: your progress will show here.";
+  });
+})();
+</script>
+</body>
+</html>

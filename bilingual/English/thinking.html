@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think Before Speaking</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body class="en">
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>1. Think &mdash; gather and structure your thoughts</h1>
+<p class="lead">Most unclear speaking is unclear thinking delivered live. The fix is not more words, it is a <b>shape</b>:
+decide the one point, then hang everything on it. Listeners can follow almost anything if they know where it is going.</p>
+
+<h2>The core rule: answer first</h2>
+<div class="card">
+<p>Barbara Minto's <b>Pyramid Principle</b> (McKinsey, 1970s) and the military's <b>BLUF</b> (Bottom Line Up Front) say the same thing:
+start with the conclusion, then the 2&ndash;4 reasons, then the evidence. We naturally <i>think</i> bottom-up (facts &rarr; conclusion),
+but listeners <i>understand</i> top-down.</p>
+<div class="pyramid">
+  <div class="lvl"><div class="box top">Main point: &ldquo;We should postpone Friday's release to Tuesday.&rdquo;</div></div>
+  <div class="lvl"><div class="box">Reason 1: UAT found 2 blocking bugs</div><div class="box">Reason 2: Friday deploys have no weekend support</div><div class="box">Reason 3: Tuesday costs users nothing</div></div>
+  <div class="lvl"><div class="box">bug IDs, test log</div><div class="box">last incident took 6 h</div><div class="box">no deadline before 15th</div></div>
+</div>
+<p class="small"><b>Check your pyramid:</b> each level answers &ldquo;why?&rdquo; or &ldquo;how?&rdquo; about the level above. Items at one level are
+<b>MECE</b> &mdash; mutually exclusive (no overlap), collectively exhaustive (nothing big missing).</p>
+</div>
+
+<h2>Eight frames &mdash; pick one before you open your mouth</h2>
+<p>A frame is a container you fill in a few seconds. You don't need all eight: master <b>PREP</b>, <b>What / So what / Now what</b> and <b>SCQA</b> first.</p>
+<div class="table-wrap"><table id="frames"></table></div>
+
+<h2>Before a meeting: the 3-question prep (2 minutes)</h2>
+<div class="grid">
+  <div class="card"><h3>1. Who is listening?</h3><p class="small">What do they already know, what do they care about (cost, risk, time, their users)? A manager wants decision + risk. A developer wants the mechanism.</p></div>
+  <div class="card"><h3>2. What should they do, know or feel after?</h3><p class="small">One verb. &ldquo;Approve the delay.&rdquo; &ldquo;Know the root cause.&rdquo; &ldquo;Feel confident about go-live.&rdquo; If you can't name it, you're not ready.</p></div>
+  <div class="card"><h3>3. What is my one sentence?</h3><p class="small">If the meeting ended after your first sentence, would they have what they need? Write it down. Everything else is support.</p></div>
+</div>
+
+<h2>From mess to message: brain dump &rarr; cluster &rarr; order</h2>
+<div class="card">
+<ol>
+<li><b>Dump</b> (2 min): write every thought, no order, no judging.</li>
+<li><b>Cluster</b>: group items that answer the same question. Name each group in a few words. Aim for 3 groups (rarely more than 4).</li>
+<li><b>Order</b>: by importance (most important first), by time (before / now / next) or by logic (problem &rarr; cause &rarr; fix).</li>
+<li><b>Top it</b>: write the one sentence that the groups support. That is your opening line.</li>
+<li><b>Cut</b>: anything that doesn't support the top goes in the appendix or nowhere.</li>
+</ol>
+</div>
+
+<h2>Under pressure: answering on the spot</h2>
+<div class="table-wrap"><table>
+<tr><th>Step</th><th>What to do</th><th>Say</th></tr>
+<tr><td>1. Pause</td><td>2 seconds of silence reads as thoughtful, not lost.</td><td><i>(breathe)</i></td></tr>
+<tr><td>2. Confirm or narrow</td><td>Paraphrase the question; pick the part you'll answer.</td><td>&ldquo;So the question is whether we can go live this month.&rdquo;</td></tr>
+<tr><td>3. Signpost</td><td>Commit to a number. It forces structure and tells them when you'll finish.</td><td>&ldquo;Short answer: yes, with one condition. Two reasons&hellip;&rdquo;</td></tr>
+<tr><td>4. Fill the frame</td><td>PREP or What / So what / Now what.</td><td>&ldquo;First&hellip; Second&hellip;&rdquo;</td></tr>
+<tr><td>5. Land and stop</td><td>Repeat the point in one line, then stop talking. Silence after is fine.</td><td>&ldquo;So: yes, if the UAT fix lands by Thursday.&rdquo;</td></tr>
+</table></div>
+<div class="tip"><b>When you don't know:</b> &ldquo;I don't know yet. What I do know is X. I'll confirm Y by Thursday.&rdquo; &mdash; known, unknown, next step.
+This sounds <i>more</i> competent than guessing.</div>
+
+<h2>Structure builder</h2>
+<p>Pick a frame, fill the boxes, then read the result aloud or listen to it. Try it with something real from this week.</p>
+<div class="quiz">
+<div class="row"><label class="small" for="fsel">Frame</label><select id="fsel" class="field" style="width:auto"></select></div>
+<div id="fbox"></div>
+<div class="quiz-actions"><button class="btn" id="fbuild">Assemble</button><button class="btn ghost" id="fclear">Clear</button></div>
+<div id="fout" class="transcript" style="margin-top:10px"></div>
+</div>
+</div>
+
+<script>
+L.nav("en", "thinking.html");
+var FR = [
+  { k: "PREP", use: "Giving an opinion in a meeting", parts: ["Point", "Reason", "Example", "Point (again)"],
+    ex: ["I'd keep the approval step in the flow.", "It's our only control before data reaches finance.", "Last quarter it caught three wrong invoices before export.", "So let's keep it, and make it faster instead."] },
+  { k: "What / So what / Now what", use: "Status updates, incidents, retros", parts: ["What happened", "So what (impact)", "Now what (next step)"],
+    ex: ["The nightly sync failed at 2 a.m.", "Sales won't see yesterday's orders until it reruns.", "I've restarted it; it'll finish by 10, and I'm adding an alert."] },
+  { k: "SCQA", use: "Proposals, explaining a problem to management", parts: ["Situation (agreed fact)", "Complication (what changed)", "Question (it raises)", "Answer (your proposal)"],
+    ex: ["We deploy to production every two weeks.", "Two of the last three releases needed a hotfix.", "How do we reduce that risk without slowing down?", "Add a 30-minute automated check before each release."] },
+  { k: "BLUF", use: "Emails, Teams messages", parts: ["Bottom line (decision / ask)", "Key details (2–3)", "Next step / deadline"],
+    ex: ["I need your approval to move the release to Tuesday.", "UAT found two blocking bugs; fixes are ready; Tuesday has full support.", "Could you confirm by 3 p.m. today?"] },
+  { k: "Problem – Solution – Benefit", use: "Pitching an idea", parts: ["Problem", "Solution", "Benefit"],
+    ex: ["Users re-type customer data in two forms.", "One shared form with a quick-create button.", "About 5 minutes saved per order, and fewer typos."] },
+  { k: "STAR", use: "Telling a work story, interviews", parts: ["Situation", "Task", "Action", "Result"],
+    ex: ["A role change broke access for 40 users.", "I had to restore access before the morning shift.", "I compared the role privileges across environments and scripted the fix.", "Access was back in 30 minutes; we now export roles before changes."] },
+  { k: "Past – Present – Future", use: "Impromptu “tell us about…”", parts: ["Past (where we were)", "Present (where we are)", "Future (where we're going)"],
+    ex: ["We used to manage requests by email.", "Now they're tickets with clear owners.", "Next, we'll measure response times."] },
+  { k: "Rule of three", use: "Any list, any closing", parts: ["One", "Two", "Three"],
+    ex: ["It's faster.", "It's safer.", "And it costs nothing."] }
+];
+document.getElementById("frames").innerHTML = "<tr><th>Frame</th><th>Use it for</th><th>Shape</th><th>Example (listen)</th></tr>" + FR.map(function (f) {
+  var text = f.ex.join(" ");
+  return "<tr><td><b>" + f.k + "</b></td><td>" + f.use + "</td><td class=\"small\">" + f.parts.join(" &rarr; ") + "</td><td class=\"small\">" + L.esc(text) + " " + L.sayBtn(text, "en-GB") + "</td></tr>";
+}).join("");
+var sel = document.getElementById("fsel");
+sel.innerHTML = FR.map(function (f, i) { return '<option value="' + i + '">' + f.k + "</option>"; }).join("");
+function boxes() {
+  var f = FR[+sel.value];
+  document.getElementById("fbox").innerHTML = f.parts.map(function (p, i) {
+    return '<label class="lbl">' + p + '</label><input class="field" data-i="' + i + '" placeholder="' + L.esc(f.ex[i]) + '">';
+  }).join("");
+  document.getElementById("fout").innerHTML = '<span class="small">Placeholders show an example. Your text replaces them.</span>';
+}
+sel.onchange = boxes; boxes();
+document.getElementById("fbuild").onclick = function () {
+  var parts = [].map.call(document.querySelectorAll("#fbox input"), function (x) { return x.value.trim() || x.placeholder; });
+  var text = parts.join(" ");
+  var words = text.split(/\s+/).length;
+  document.getElementById("fout").innerHTML = L.esc(text) + "<br>" + L.sayBtn(text, "en-GB", "listen") +
+    ' <span class="small">' + words + " words ≈ " + Math.round(words / 150 * 60) + " s spoken. " +
+    (words > 90 ? "Long: can you cut a third?" : "Good length.") + "</span>";
+};
+document.getElementById("fclear").onclick = boxes;
+</script>
+</body>
+</html>

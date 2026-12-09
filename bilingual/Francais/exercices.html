@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices de fran&ccedil;ais</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>Exercices</h1>
+<p class="lead">Each exercise shuffles its questions every time. Your best score stays in this browser.
+Turn the sound on &mdash; half of these are listening.</p>
+<div class="tip"><b>Routine:</b> Monday/Wednesday/Friday &rarr; 1 listening + the dictation. Tuesday/Thursday &rarr; faux amis, genders, expressions.
+Aim for 100&nbsp;% twice in a row before moving on.</div>
+
+<h2>1. &Eacute;coute : u / ou / nasales</h2>
+<div id="q-listen"></div>
+
+<h2>2. &Eacute;coute : singulier ou pluriel ? &middot; ils ont ou ils sont ?</h2>
+<div id="q-plural"></div>
+
+<h2>3. Dict&eacute;e (phrases du travail)</h2>
+<p class="small">Accents count for the full point. Use the &#128034; slow button as often as you need.</p>
+<div id="q-dict"></div>
+
+<h2>4. Faux amis</h2>
+<div id="q-faux"></div>
+
+<h2>5. Le ou la ? (vocabulaire informatique)</h2>
+<div id="q-genre"></div>
+
+<h2>6. Expressions : que veut dire&hellip; ?</h2>
+<div id="q-expr"></div>
+
+<h2>7. Le bon registre</h2>
+<div id="q-reg"></div>
+</div>
+
+<script>
+L.nav("fr", "exercices.html");
+
+function listenFrom(groups, why) {
+  var out = [];
+  groups.forEach(function (g) {
+    g.forEach(function (w, k) { out.push({ audio: w, choices: g, a: k, why: why(g, k) }); });
+  });
+  return out;
+}
+L.quiz({ id: "q-listen", title: "Listening — vowels", kind: "listen", questions: listenFrom([
+  ["tu", "tout"], ["dessus", "dessous"], ["la rue", "la roue"], ["pur", "pour"], ["vu", "vous"],
+  ["lent", "long", "lin"], ["vent", "vont", "vin"], ["sans", "son", "saint"], ["blanc", "blond"]
+], function (g, k) { return "It was <b>" + g[k] + "</b>. u = lips rounded + tongue forward; ou = English oo; an = open, on = round, in = smile."; }) });
+
+L.quiz({ id: "q-plural", title: "Listening — grammar you hear", kind: "listen", questions: listenFrom([
+  ["le fichier", "les fichiers"], ["ce serveur", "ces serveurs"], ["le client", "les clients"],
+  ["ils ont", "ils sont"], ["elles ont fini", "elles sont finies"], ["nous avons", "nous savons"],
+  ["j'ai parlé", "je parlais"], ["les héros", "les zéros"]
+], function (g, k) { return "It was <b>" + g[k] + "</b>. The article (le [lə] / les [le]) or the [z] liaison is the only clue."; }) });
+
+L.quiz({ id: "q-dict", title: "Dictée", kind: "dictation", questions: [
+  { text: "Le déploiement est prévu jeudi après-midi." },
+  { text: "J'ai mis à jour le fichier sur le serveur." },
+  { text: "Est-ce que tu as reçu mon message ?" },
+  { text: "Les utilisateurs ne peuvent plus se connecter." },
+  { text: "On fait le point demain matin à dix heures." },
+  { text: "Il faut tester en recette avant la mise en production." },
+  { text: "Je reviens vers vous dès que possible." },
+  { text: "Ils ont validé le cahier des charges.", why: "<i>ils ont</i> with [z]: they have. Past participle <i>validé</i> [e]." },
+  { text: "La base de données est très lente aujourd'hui." },
+  { text: "Pourriez-vous m'envoyer le compte rendu de la réunion ?" }
+] });
+
+L.quiz({ id: "q-faux", title: "Faux amis", kind: "mc", questions: [
+  { q: "<i>Actuellement</i>, je travaille sur Dataverse.", say: "Actuellement, je travaille sur Dataverse.", choices: ["Currently", "Actually"], a: 0, why: "<i>actuellement</i> = now. <b>Actually</b> = <i>en fait</i>." },
+  { q: "Je viendrai <i>éventuellement</i> à la réunion.", say: "Je viendrai éventuellement à la réunion.", choices: ["Possibly", "Eventually"], a: 0, why: "<i>éventuellement</i> = maybe. <b>Eventually</b> = <i>finalement, à la fin</i>." },
+  { q: "J'ai suivi une <i>formation</i> Azure.", say: "J'ai suivi une formation Azure.", choices: ["Training course", "Formation (shape)"], a: 0, why: "<i>une formation</i> = training." },
+  { q: "J'ai <i>assisté</i> à la réunion.", say: "J'ai assisté à la réunion.", choices: ["I attended", "I helped"], a: 0, why: "<i>assister à</i> = to attend. To help = <i>aider</i>." },
+  { q: "Je vais <i>réaliser</i> le développement.", say: "Je vais réaliser le développement.", choices: ["Carry out", "Realise (understand)"], a: 0, why: "<i>réaliser</i> = make, carry out. To realise = <i>se rendre compte</i>." },
+  { q: "Il est très <i>sensible</i>.", say: "Il est très sensible.", choices: ["Sensitive", "Sensible (reasonable)"], a: 0, why: "Sensible (EN) = <i>raisonnable, sensé</i>." },
+  { q: "On a une <i>librairie</i> en bas.", say: "On a une librairie en bas.", choices: ["Bookshop", "Library"], a: 0, why: "Library = <i>la bibliothèque</i>. (In code: <i>une bibliothèque</i> too, though devs say <i>une librairie</i>.)" },
+  { q: "La <i>location</i> de la salle coûte cher.", say: "La location de la salle coûte cher.", choices: ["Rental", "Location (place)"], a: 0, why: "<i>louer</i> = to rent. Location = <i>l'emplacement, le lieu</i>." },
+  { q: "Je dois <i>contrôler</i> les accès.", say: "Je dois contrôler les accès.", choices: ["Check / verify", "Control (command)"], a: 0, why: "<i>contrôler</i> = mostly to check. To control (manage) = <i>maîtriser, piloter</i>." },
+  { q: "Le projet est <i>achevé</i>.", say: "Le projet est achevé.", choices: ["Finished", "Achieved"], a: 0, why: "<i>achever</i> = to finish. To achieve = <i>atteindre, réussir</i>." },
+  { q: "J'ai une <i>opportunité</i>… vs une <i>occasion</i>. Which one is “a bargain / second-hand”?", choices: ["une occasion", "une opportunité"], a: 0, why: "<i>une voiture d'occasion</i> = used car. <i>Occasion</i> also = chance." },
+  { q: "Tu peux me <i>demander</i>.", say: "Tu peux me demander.", choices: ["Ask", "Demand"], a: 0, why: "To demand = <i>exiger</i>." }
+] });
+
+var G = [["logiciel", "le"], ["base de données", "la"], ["serveur", "le"], ["requête", "la"], ["fichier", "le"], ["mise à jour", "la"], ["réseau", "le"],
+  ["sauvegarde", "la"], ["mot de passe", "le"], ["clé", "la"], ["tableau de bord", "le"], ["vue", "la"], ["formulaire", "le"], ["colonne", "la"], ["flux", "le"], ["donnée", "la"]];
+L.quiz({ id: "q-genre", title: "Genders", kind: "mc", questions: G.map(function (g) {
+  return { q: "___ " + g[0], choices: ["le", "la"], a: g[1] === "le" ? 0 : 1, why: "<b>" + g[1] + " " + g[0] + "</b> " + L.sayBtn(g[1] + " " + g[0], "fr-FR") +
+    ". Tips: -tion, -té, -ure, -ade, -ence → feminine; -eur (machine), -ment, -age, -eau → masculine." };
+}) });
+
+L.quiz({ id: "q-expr", title: "Expressions", kind: "mc", questions: [
+  { q: "Ce n'est pas la mer à boire.", say: "Ce n'est pas la mer à boire.", choices: ["It's not that hard", "It's impossible", "It's too expensive"], a: 0 },
+  { q: "Il m'a posé un lapin.", say: "Il m'a posé un lapin.", choices: ["He stood me up", "He gave me a gift", "He lied to me"], a: 0 },
+  { q: "On a du pain sur la planche.", say: "On a du pain sur la planche.", choices: ["We have a lot of work", "We are hungry", "We are ready"], a: 0 },
+  { q: "Revenons à nos moutons.", say: "Revenons à nos moutons.", choices: ["Back to the subject", "Let's go home", "Let's count again"], a: 0 },
+  { q: "Il y a anguille sous roche.", say: "Il y a anguille sous roche.", choices: ["Something's fishy", "It's raining", "It's easy"], a: 0 },
+  { q: "Coupons la poire en deux.", say: "Coupons la poire en deux.", choices: ["Let's compromise", "Let's stop", "Let's share lunch"], a: 0 },
+  { q: "Ne cherche pas midi à quatorze heures.", say: "Ne cherche pas midi à quatorze heures.", choices: ["Don't overcomplicate it", "Don't be late", "Don't work at lunch"], a: 0 },
+  { q: "Les carottes sont cuites.", say: "Les carottes sont cuites.", choices: ["It's over, too late", "Lunch is ready", "It's going well"], a: 0 },
+  { q: "J'ai la flemme.", say: "J'ai la flemme.", choices: ["I can't be bothered", "I'm sick", "I'm angry"], a: 0 },
+  { q: "Ça tombe à pic.", say: "Ça tombe à pic.", choices: ["Perfect timing", "It's falling apart", "It's urgent"], a: 0 }
+] });
+
+L.quiz({ id: "q-reg", title: "Register", kind: "mc", questions: [
+  { q: "First email to an external supplier. Closing?", choices: ["Bien cordialement,", "Bises,", "À plus !"], a: 0, why: "<i>Bises</i> = friends/family only. <i>À plus</i> = chat with a close colleague." },
+  { q: "Nobody answered your email for a week. Polite reminder?", choices: ["Je me permets de vous relancer concernant ma demande du 2 décembre.", "Vous n'avez toujours pas répondu.", "Alors, ça vient ?"], a: 0, why: "<i>Je me permets de…</i> softens anything." },
+  { q: "In a meeting you didn't understand. You say…", choices: ["Je n'ai pas bien saisi, tu peux reformuler ?", "Quoi ?", "Hein ?"], a: 0, why: "<i>Quoi ?</i> / <i>Hein ?</i> are rude in a meeting." },
+  { q: "A colleague asks you to check a ticket. Natural, friendly answer?", choices: ["Pas de souci, je regarde ça.", "Je vous prie d'agréer…", "Ok d'acc."], a: 0, why: "<i>Je vous prie d'agréer…</i> is for formal letters only." },
+  { q: "You disagree with your manager, politely.", choices: ["Je ne suis pas tout à fait d'accord, parce que…", "N'importe quoi.", "C'est faux."], a: 0 },
+  { q: "Formal “Please find attached”:", choices: ["Vous trouverez ci-joint…", "Je t'envoie le truc…", "Voilà le doc."], a: 0 }
+] });
+</script>
+</body>
+</html>

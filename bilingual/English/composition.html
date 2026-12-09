@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentence Composition</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body class="en">
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>2. Compose &mdash; sentences that land</h1>
+<p class="lead">Clear sentences are built, not found. These rules work the same for a Teams message, a document and a sentence said out loud,
+because the listener's brain has the same limit: it holds one idea at a time.</p>
+
+<h2>Ten rules, before &rarr; after</h2>
+<div id="rules"></div>
+
+<h2>Orwell's six rules (1946)</h2>
+<div class="card">
+<p class="small">From <i>Politics and the English Language</i>, still the shortest style guide there is (summarised):</p>
+<ol>
+<li>Never use a metaphor or figure of speech you are used to seeing in print.</li>
+<li>Never use a long word where a short one will do.</li>
+<li>If it is possible to cut a word out, cut it out.</li>
+<li>Never use the passive where you can use the active.</li>
+<li>Never use a foreign phrase, a scientific word or jargon if you can think of an everyday English equivalent.</li>
+<li>Break any of these rules sooner than say anything outright barbarous.</li>
+</ol>
+<p class="small">Rule 6 matters: rules serve clarity, not the other way round. &ldquo;Leverage&rdquo; in a DevOps ticket is fine if that's the team's word.</p>
+</div>
+
+<h2>Clutter detector</h2>
+<p>Paste an email, a ticket comment, or a speech draft. It highlights
+<span class="hl-filler">filler words</span>, <span class="hl-hedge">hedges</span>, <span class="hl-passive">possible passives</span>,
+<span class="hl-long">sentences over 25 words</span> and wordy phrases with their short version.</p>
+<textarea id="src" style="min-height:140px">I just wanted to quickly reach out in order to let you know that the deployment was not able to be completed due to the fact that there were some issues that were identified during the testing phase. I think it would maybe be a good idea to make a decision about the new date at this point in time. Please do not hesitate to reach out if you have any questions.</textarea>
+<div class="quiz-actions"><button class="btn" id="go">Analyse</button></div>
+<div id="stats"></div>
+<div id="out" class="transcript" style="line-height:1.8"></div>
+<div id="tips" class="small" style="margin-top:8px"></div>
+
+<h2>Rewrite drills</h2>
+<p>Write your version first, then compare. There's more than one good answer; aim for fewer words and a named actor.</p>
+<div id="drills"></div>
+</div>
+
+<script>
+L.nav("en", "composition.html");
+var RULES = [
+  ["Front-load the point", "Put the conclusion or the ask in the first sentence, and the key word early in each sentence.", "Following the review of the logs from last night and after discussing with the team, we think the sync should be rerun.", "Let's rerun the sync. Last night's logs show it stopped halfway."],
+  ["One idea per sentence", "Aim for 15–20 words on average. Two ideas? Two sentences.", "The import failed because the connection reference was missing which happened because it was removed from the solution last week when we cleaned up.", "The import failed: a connection reference was missing. It was removed during last week's clean-up."],
+  ["Name the actor (active voice)", "Passive hides who did what. Use it only when the actor really doesn't matter.", "Mistakes were made and the data was overwritten.", "The script overwrote the data."],
+  ["Verbs, not nouns", "Turn “make a decision / carry out an analysis” back into the verb.", "We need to make a decision after we carry out an analysis of the impact.", "We'll decide after we analyse the impact."],
+  ["Cut hedges", "“Just, maybe, I think, a bit” make you sound unsure. Keep one if it's true uncertainty.", "I just think maybe we could possibly look at moving the date a bit.", "I suggest moving the date."],
+  ["Concrete beats abstract", "Numbers, names, examples.", "There were significant performance issues impacting users.", "Forms took 12 seconds to open for 300 sales users."],
+  ["Old before new", "Start a sentence with what the reader already knows; put the new information at the end, where stress falls (Gopen & Swan, 1990).", "A new validation rule is what we added to the Account form.", "On the Account form, we added a new validation rule."],
+  ["Positive form", "Say what to do, not what not to do.", "Don't forget to not deploy on Fridays.", "Deploy Monday to Thursday."],
+  ["Parallel lists", "Same grammar for every item.", "The plan: testing the import, then we deploy, and documentation.", "The plan: test the import, deploy, document."],
+  ["Vary the rhythm", "A run of long sentences, then a short one. The short one hits.", "The migration took three weeks and required changes to forty forms and twelve flows and was finally completed yesterday.", "The migration took three weeks. Forty forms, twelve flows. It's done."]
+];
+document.getElementById("rules").innerHTML = RULES.map(function (r, i) {
+  return '<div class="card" style="margin:10px 0"><h3>' + (i + 1) + ". " + r[0] + '</h3><p class="small">' + r[1] + '</p><div class="before-after">' +
+    '<div class="b4">&#10007; ' + L.esc(r[2]) + '</div><div class="af">&#10003; ' + L.esc(r[3]) + " " + L.sayBtn(r[3], "en-GB") + "</div></div></div>";
+}).join("");
+
+var WORDY = [["in order to", "to"], ["due to the fact that", "because"], ["at this point in time", "now"], ["in the event that", "if"], ["with regard to", "about"],
+  ["a large number of", "many"], ["prior to", "before"], ["is able to", "can"], ["was not able to", "couldn't"], ["make a decision", "decide"], ["carry out", "do"],
+  ["please do not hesitate to", "please"], ["i wanted to reach out", "(cut)"], ["reach out", "contact / ask"], ["it is important to note that", "(cut)"],
+  ["going forward", "from now on"], ["for the purpose of", "for"], ["in spite of the fact that", "although"], ["take into consideration", "consider"], ["has the ability to", "can"]];
+var FILL = ["just", "really", "very", "quite", "basically", "actually", "literally", "simply", "quickly"];
+var HEDGE = ["i think", "i believe", "i feel", "maybe", "perhaps", "possibly", "probably", "sort of", "kind of", "a bit", "somewhat", "it seems"];
+function esc(s) { return L.esc(s); }
+document.getElementById("go").onclick = function () {
+  var text = document.getElementById("src").value.trim();
+  if (!text) return;
+  var sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
+  var words = text.split(/\s+/).filter(Boolean).length;
+  var found = { f: 0, h: 0, p: 0, l: 0, w: [] };
+  var html = sentences.map(function (s) {
+    var n = s.trim().split(/\s+/).length, h = esc(s);
+    WORDY.forEach(function (w) {
+      var re = new RegExp("\\b(" + w[0] + ")\\b(?![^<]*</span>)", "gi");
+      if (re.test(h)) { found.w.push(w); h = h.replace(re, '<span class="hl-filler" title="→ ' + w[1] + '">$1</span>'); }
+    });
+    FILL.forEach(function (w) { h = h.replace(new RegExp("\\b(" + w + ")\\b(?![^<]*</span>)", "gi"), function (m) { found.f++; return '<span class="hl-filler">' + m + "</span>"; }); });
+    HEDGE.forEach(function (w) { h = h.replace(new RegExp("\\b(" + w + ")\\b(?![^<]*</span>)", "gi"), function (m) { found.h++; return '<span class="hl-hedge">' + m + "</span>"; }); });
+    h = h.replace(/\b((?:is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?\w+(?:ed|en))\b(?![^<]*<\/span>)/gi, function (m) { found.p++; return '<span class="hl-passive">' + m + "</span>"; });
+    if (n > 25) { found.l++; h = '<span class="hl-long" title="' + n + ' words">' + h + "</span>"; }
+    return h;
+  }).join(" ");
+  var avg = Math.round(words / sentences.length);
+  document.getElementById("stats").innerHTML = '<div class="stats">' +
+    [[words, "words"], [sentences.length, "sentences"], [avg, "avg words / sentence"], [found.f, "fillers"], [found.h, "hedges"], [found.p, "possible passives"], [found.l, "long sentences"]]
+      .map(function (s) { return '<div class="stat"><div class="v">' + s[0] + '</div><div class="k">' + s[1] + "</div></div>"; }).join("") + "</div>";
+  document.getElementById("out").innerHTML = html;
+  var seen = {};
+  document.getElementById("tips").innerHTML = (found.w.length ? "<b>Shorter:</b> " + found.w.filter(function (w) { if (seen[w[0]]) return false; seen[w[0]] = 1; return true; })
+    .map(function (w) { return "<i>" + w[0] + "</i> &rarr; <b>" + w[1] + "</b>"; }).join(" &middot; ") + "<br>" : "") +
+    (avg > 20 ? "Average sentence is long: split the longest ones. " : "Sentence length is fine. ") +
+    (found.p ? "Check each passive: who did it? Name them. " : "") + "Then ask: is the main point in the first sentence?";
+};
+document.getElementById("go").click();
+
+var DR = [
+  ["I was wondering if it might be possible for you to maybe have a look at the ticket when you get a chance.", "Could you look at ticket 4821 by Thursday?"],
+  ["The decision was made to postpone the release due to the fact that a number of issues were identified.", "We postponed the release: testing found three blocking bugs."],
+  ["It is important to note that users should not under any circumstances share their passwords.", "Never share your password."],
+  ["After a lot of investigation and many tests across environments, which took most of the week, we found the cause, which is the role.", "The cause is the security role. It took a week of tests across environments to find."],
+  ["We are in the process of conducting an evaluation of the various different options that are available.", "We're evaluating three options."],
+  ["Sorry to bother you, I know you're busy, but I just had a quick question if you have a sec.", "Quick question: which environment should I test in?"]
+];
+document.getElementById("drills").innerHTML = DR.map(function (d, i) {
+  return '<div class="card" style="margin:10px 0"><div class="small">Rewrite:</div><p><b>' + L.esc(d[0]) + '</b></p><textarea data-i="' + i + '" style="min-height:60px" placeholder="Your version"></textarea>' +
+    '<div class="quiz-actions"><button class="btn ghost" data-show="' + i + '">Compare</button></div><div class="feedback" id="dr' + i + '"></div></div>';
+}).join("");
+document.getElementById("drills").addEventListener("click", function (e) {
+  var i = e.target.getAttribute("data-show"); if (i === null) return;
+  var mine = document.querySelector('textarea[data-i="' + i + '"]').value.trim();
+  var a = DR[i][0].split(/\s+/).length, b = mine ? mine.split(/\s+/).length : 0, m = DR[i][1].split(/\s+/).length;
+  var fb = document.getElementById("dr" + i);
+  fb.innerHTML = "<b>One good version:</b> " + L.esc(DR[i][1]) + " " + L.sayBtn(DR[i][1], "en-GB") + '<br><span class="small">Original ' + a + " words &middot; yours " + b + " &middot; model " + m + ".</span>";
+  fb.classList.add("show");
+});
+</script>
+</body>
+</html>

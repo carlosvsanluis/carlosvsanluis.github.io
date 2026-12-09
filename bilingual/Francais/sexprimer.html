@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voix et diction</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>3. S'exprimer &mdash; voix, rythme, diction</h1>
+<p class="lead">Cinq r&eacute;glages : <b>d&eacute;bit</b>, <b>pauses</b>, <b>mise en relief</b>, <b>m&eacute;lodie</b>, <b>articulation</b>. Les sons eux-m&ecirc;mes
+sont sur la page <a href="prononciation.html">Prononciation</a> ; ici, on travaille la fa&ccedil;on de porter un message. Enregistrez-vous sur la page <a href="entrainement.html">Entra&icirc;nement</a>.</p>
+
+<h2>&Eacute;chauffement (3 minutes avant un appel important)</h2>
+<div class="grid">
+  <div class="card"><h3>1. Respiration</h3><p class="small">Respirez bas : main sur le ventre, il gonfle &agrave; l'inspiration, les &eacute;paules ne bougent pas. Parlez sur l'expiration.</p></div>
+  <div class="card"><h3>2. L&egrave;vres et m&acirc;choire</h3><p class="small">Faites vibrer les l&egrave;vres (&laquo; brrr &raquo;) en montant et descendant, 20 s. Un grand b&acirc;illement. Massez la m&acirc;choire.</p></div>
+  <div class="card"><h3>3. R&eacute;sonance</h3><p class="small">Fredonnez &laquo; mmm &raquo; jusqu'&agrave; sentir vibrer les l&egrave;vres, puis ouvrez en &laquo; mmm-a &raquo;.</p></div>
+  <div class="card"><h3>4. Articulation</h3><p class="small">Trois virelangues ci-dessous : lentement et en exag&eacute;rant, puis &agrave; vitesse normale. La pr&eacute;cision avant la vitesse.</p></div>
+</div>
+
+<h2>Calmer le trac : la respiration</h2>
+<div class="grid">
+<div class="card">
+<h3>Respiration carr&eacute;e <span class="ev practice">pratique</span></h3>
+<p class="small">Inspirer 4 &middot; bloquer 4 &middot; expirer 4 &middot; bloquer 4. Trois &agrave; cinq cycles avant une r&eacute;union.</p>
+<div class="breath" id="circle">Pr&ecirc;t</div>
+<div class="row" style="justify-content:center"><button class="btn" id="bstart">D&eacute;marrer</button><button class="btn ghost" id="bstop">Arr&ecirc;ter</button></div>
+</div>
+<div class="card">
+<h3>Le soupir physiologique <span class="ev strong">solide</span></h3>
+<p class="small">Deux inspirations par le nez (une pleine, puis une petite en plus), une longue expiration lente par la bouche. Deux ou trois fois.
+Dans une &eacute;tude de Stanford (Balban et al., 2023), 5 minutes par jour de respiration centr&eacute;e sur l'expiration ont am&eacute;lior&eacute; l'humeur davantage que la m&eacute;ditation de pleine conscience.</p>
+<p class="small"><b>Bon &agrave; savoir :</b> votre trac se voit beaucoup moins que vous ne le ressentez (<i>illusion de transparence</i>, Gilovich et al., 1998).
+Se dire &laquo; je suis enthousiaste &raquo; marche mieux que &laquo; je suis calme &raquo; (Brooks, 2014).</p>
+</div>
+</div>
+
+<h2>La m&eacute;lodie du fran&ccedil;ais &mdash; tr&egrave;s diff&eacute;rente de l'anglais</h2>
+<div class="grid">
+<div class="card"><h3>Monter &agrave; la fin de chaque groupe</h3><p class="small">En fran&ccedil;ais, la voix <b>monte</b> &agrave; la fin de chaque groupe de mots qui n'est pas le dernier (&laquo; je continue &raquo;),
+puis <b>descend</b> &agrave; la fin de la phrase. En anglais, monter &agrave; la fin sonne comme une question ; en fran&ccedil;ais, c'est normal au milieu.</p>
+<p id="melody"></p></div>
+<div class="card"><h3>Pas d'accent de mot</h3><p class="small">L'anglais accentue des syllabes dans chaque mot (<i>deVElopment</i>). Le fran&ccedil;ais garde toutes les syllabes &eacute;gales
+et allonge seulement la <b>derni&egrave;re syllabe du groupe</b>. Si vous accentuez &agrave; l'anglaise, on entend l'accent tout de suite.</p></div>
+<div class="card"><h3>Finir en descendant</h3><p class="small">Une affirmation se termine <b>en bas</b> : c'est ce qui sonne s&ucirc;r de soi. Les questions sans inversion (&laquo; Tu viens ? &raquo;) montent.</p></div>
+</div>
+
+<h2>Mettre en relief &mdash; le fran&ccedil;ais insiste avec la syntaxe</h2>
+<p>En anglais, on insiste en accentuant un mot (&laquo; I didn't say <b>she</b> took it &raquo;). En fran&ccedil;ais, on change plut&ocirc;t <b>la structure</b>.
+&Eacute;coutez et r&eacute;p&eacute;tez :</p>
+<div class="table-wrap"><table id="relief"></table></div>
+
+<h2>D&eacute;bit &mdash; le prompteur</h2>
+<p>Collez un texte, choisissez une vitesse, lisez &agrave; voix haute en suivant le surlignage. Les virgules et les points donnent des pauses plus longues.</p>
+<div class="quiz">
+<textarea id="ptext">Voici o&ugrave; nous en sommes. La migration est termin&eacute;e. Quarante formulaires, douze flux, aucune donn&eacute;e perdue. Il reste deux choses : la formation des utilisateurs, et l'arr&ecirc;t de l'ancien syst&egrave;me. J'ai besoin d'une d&eacute;cision aujourd'hui : peut-on couper l'ancien syst&egrave;me le trente ?</textarea>
+<div class="row" style="margin-top:8px"><label class="small">Vitesse <input type="range" id="wpm" min="80" max="200" value="130"> <b id="wpmv">130</b> mots/min</label>
+<button class="btn" id="pgo">D&eacute;marrer</button><button class="btn ghost" id="pstop">Arr&ecirc;ter</button></div>
+<div class="prompter" id="prompt" style="margin-top:10px"></div>
+</div>
+
+<h2>Les pauses &mdash; et les &laquo; euh &raquo;</h2>
+<div class="card"><ul>
+<li><b>Avant</b> l'id&eacute;e cl&eacute; : le silence annonce &laquo; c'est important &raquo;.</li>
+<li><b>Apr&egrave;s</b> l'id&eacute;e cl&eacute; : une ou deux secondes pour qu'elle s'installe.</li>
+<li><b>&Agrave; la place</b> de &laquo; euh, du coup, en fait, voil&agrave; &raquo; : fermez la bouche entre deux phrases.</li>
+<li><b>Apr&egrave;s une question</b> que vous posez : comptez jusqu'&agrave; cinq. Quelqu'un r&eacute;pondra.</li>
+</ul>
+<p class="small">&laquo; Voil&agrave; &raquo; et &laquo; du coup &raquo; sont les tics les plus fr&eacute;quents des r&eacute;unions fran&ccedil;aises. Un &laquo; voil&agrave; &raquo; final est acceptable ; trois par minute, non.</p></div>
+
+<h2>Virelangues</h2>
+<p class="small">Lent &times;3, puis normal &times;3. &Eacute;coutez le mod&egrave;le, enregistrez-vous, comparez.</p>
+<div class="grid" id="tw"></div>
+
+<h2>Glossaire</h2>
+<div class="table-wrap"><table id="glo"></table></div>
+</div>
+
+<script>
+L.nav("fr", "sexprimer.html");
+var F = "fr-FR";
+var bt = null, c = document.getElementById("circle");
+function boxRun() {
+  var ph = [["Inspirez", 1.35], ["Bloquez", 1.35], ["Expirez", 0.85], ["Bloquez", 0.85]], i = 0;
+  (function step() {
+    var p = ph[i % 4], n = 4; c.style.transform = "scale(" + p[1] + ")"; c.textContent = p[0] + " 4";
+    var cd = setInterval(function () { n--; if (n > 0) c.textContent = p[0] + " " + n; else clearInterval(cd); }, 1000);
+    i++; bt = setTimeout(step, 4000);
+  })();
+}
+document.getElementById("bstart").onclick = function () { clearTimeout(bt); boxRun(); };
+document.getElementById("bstop").onclick = function () { clearTimeout(bt); c.style.transform = "scale(1)"; c.textContent = "Prêt"; };
+
+var MEL = "Quand j'ai vérifié les journaux, ↗ j'ai vu que l'import, ↗ lancé à deux heures, ↗ s'était arrêté à mi-chemin. ↘";
+document.getElementById("melody").innerHTML = "<b>" + MEL + "</b> " + L.sayBtn(MEL.replace(/[↗↘]/g, ""), F);
+
+document.getElementById("relief").innerHTML = "<tr><th>Procédé</th><th>Phrase</th><th>Effet</th></tr>" + [
+  ["Neutre", "Le serveur pose problème.", "simple constat"],
+  ["C'est… qui", "C'est le serveur qui pose problème.", "le serveur, pas autre chose"],
+  ["Ce n'est pas… c'est…", "Ce n'est pas le réseau, c'est le serveur qui pose problème.", "corrige une idée fausse"],
+  ["Ce qui…, c'est…", "Ce qui pose problème, c'est le serveur.", "suspense, puis révélation"],
+  ["Détachement", "Le serveur, lui, pose problème.", "contraste avec le reste"],
+  ["Accent d'insistance", "C'est in-croyable.", "attaque forte de la 1re syllabe, émotion"]
+].map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + L.esc(r[1]) + " " + L.sayBtn(r[1].replace("in-", "in"), F) + '</td><td class="small">' + r[2] + "</td></tr>"; }).join("");
+
+var pt = null, wpm = document.getElementById("wpm");
+wpm.oninput = function () { document.getElementById("wpmv").textContent = wpm.value; };
+function renderPrompt() {
+  var words = document.getElementById("ptext").value.trim().split(/\s+/);
+  document.getElementById("prompt").innerHTML = words.map(function (w) { return "<span>" + L.esc(w) + "</span>"; }).join(" ");
+  return words;
+}
+renderPrompt();
+document.getElementById("ptext").oninput = renderPrompt;
+document.getElementById("pgo").onclick = function () {
+  clearTimeout(pt);
+  var words = renderPrompt(), spans = document.querySelectorAll("#prompt span"), i = 0, base = 60000 / +wpm.value;
+  (function next() {
+    if (i > 0) { spans[i - 1].classList.remove("on"); spans[i - 1].classList.add("done"); }
+    if (i >= spans.length) return;
+    spans[i].classList.add("on");
+    var w = words[i], d = base;
+    if (/[.!?:]$/.test(w) || w === ":" || w === "?") d = base * 2.6; else if (/[,;]$/.test(w)) d = base * 1.6;
+    i++; pt = setTimeout(next, d);
+  })();
+};
+document.getElementById("pstop").onclick = function () { clearTimeout(pt); };
+
+document.getElementById("tw").innerHTML = [
+  ["Les chaussettes de l'archiduchesse sont-elles sèches ? Archi-sèches !", "ch / s"],
+  ["Un chasseur sachant chasser doit savoir chasser sans son chien.", "ch / s"],
+  ["Si six scies scient six cyprès, six cent six scies scient six cent six cyprès.", "s / ss"],
+  ["Ton thé t'a-t-il ôté ta toux ?", "t / ou"],
+  ["Je veux et j'exige d'exquises excuses.", "x / z / j"],
+  ["Trois tortues trottaient sur un trottoir très étroit.", "tr / r"],
+  ["Combien sont ces six saucissons-ci ? Ces six saucissons-ci sont six sous.", "s / ou / on"],
+  ["Pruneau cuit, pruneau cru.", "r / u"],
+  ["Ta tante t'attend dans ta tente.", "t / an"],
+  ["Le réseau du serveur de recette répond rarement.", "r (phrase de travail)"]
+].map(function (t) { return '<div class="card"><b>' + L.esc(t[0]) + "</b><br>" + L.sayBtn(t[0], F) + '<div class="small">' + t[1] + "</div></div>"; }).join("");
+
+document.getElementById("glo").innerHTML = "<tr><th>Français</th><th>English</th></tr>" + [
+  ["le débit", "speaking rate"], ["le trac", "stage fright"], ["la mise en relief", "emphasis"], ["la mélodie / l'intonation", "intonation"], ["un virelangue", "a tongue twister"],
+  ["articuler", "to articulate"], ["un tic de langage", "a verbal tic"], ["un échauffement", "a warm-up"], ["fredonner", "to hum"], ["bâiller", "to yawn"]
+].map(function (g) { return "<tr><td><b>" + g[0] + "</b> " + L.sayBtn(g[0], F) + "</td><td>" + g[1] + "</td></tr>"; }).join("");
+</script>
+</body>
+</html>

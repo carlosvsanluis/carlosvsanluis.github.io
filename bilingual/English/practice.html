@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking Practice</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+<script src="../assets/coach.js"></script>
+</head>
+<body class="en">
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>Practice &mdash; daily drills</h1>
+<p class="lead">10 minutes a day: one impromptu answer, recorded, listened back once. Your words per minute and filler count are kept in this browser so you can watch them improve.</p>
+
+<h2>1. Impromptu speaking</h2>
+<div class="card" style="margin-bottom:10px">
+<div class="row"><button class="btn" id="draw">&#127922; New question</button>
+<select id="cat" class="field" style="width:auto"><option value="all">All topics</option><option value="work">Work</option><option value="explain">Explain simply</option><option value="opinion">Opinion</option><option value="hard">Hard moment</option></select></div>
+<p style="font-size:1.2rem;font-weight:600;margin:12px 0 4px" id="qtext"></p>
+<p class="small" id="qframe"></p>
+</div>
+<p class="small">Read the question &rarr; 10 seconds to pick your one sentence &rarr; Start &rarr; answer &rarr; stop cleanly.</p>
+<div id="lab"></div>
+
+<h2>2. One-sentence challenge</h2>
+<div class="quiz">
+<p class="small">Summarise the topic in <b>one sentence of 20 words or fewer</b> that a non-IT manager would understand.</p>
+<p><b id="ostopic"></b> <button class="btn ghost" id="osnew">Another</button></p>
+<textarea id="os" style="min-height:60px" placeholder="Your sentence"></textarea>
+<div id="osout" class="small" style="margin-top:6px"></div>
+</div>
+
+<h2>3. Which frame fits?</h2>
+<div id="q-frame"></div>
+
+<h2>Weekly plan</h2>
+<div class="table-wrap"><table>
+<tr><th>Day</th><th>10&ndash;15 minutes</th></tr>
+<tr><td>Mon</td><td>Impromptu &times;2 (Work) &middot; one rule from <a href="composition.html">Compose</a> applied to every message today</td></tr>
+<tr><td>Tue</td><td>Teleprompter at 140 wpm on <a href="delivery.html">Deliver</a> &middot; tongue twisters</td></tr>
+<tr><td>Wed</td><td>Impromptu &times;2 (Explain simply) &middot; one-sentence challenge</td></tr>
+<tr><td>Thu</td><td>Read one card on <a href="psychology.html">Psychology</a>, use it in a real conversation today</td></tr>
+<tr><td>Fri</td><td>Impromptu (Hard moment) &middot; clutter detector on one email you sent this week</td></tr>
+<tr><td>Weekend</td><td>One video or chapter from <a href="recommendations.html">Books, videos, films</a></td></tr>
+</table></div>
+</div>
+
+<script>
+L.nav("en", "practice.html");
+var FRAMES = ["PREP: Point → Reason → Example → Point", "What → So what → Now what", "SCQA: Situation → Complication → Question → Answer",
+  "Past → Present → Future", "Problem → Solution → Benefit", "STAR: Situation → Task → Action → Result"];
+var Q = {
+  work: [["Give a 60-second status update on your main project.", 1], ["Convince your manager to fund one tool you'd like.", 4], ["A release failed last night. Brief the team.", 1],
+    ["Propose a change to how your team handles tickets.", 2], ["Describe a problem you solved this month.", 5], ["Introduce yourself and your role to a new colleague.", 3]],
+  explain: [["Explain what a security role is to someone in sales.", 0], ["Explain the difference between DEV, UAT and production.", 3], ["Explain why we don't deploy on Fridays.", 0],
+    ["Explain what an API is, without the word “interface”.", 4], ["Explain what a backup is and why it matters to a non-technical manager.", 4], ["Explain what the cloud is to your grandmother.", 3]],
+  opinion: [["Is remote work better than office work?", 0], ["Should every developer write documentation?", 0], ["What's the most overrated technology?", 0],
+    ["Should meetings have a 30-minute maximum?", 0], ["What makes a good manager?", 0], ["Is AI good or bad for junior developers?", 0]],
+  hard: [["A colleague publicly blames you for an outage that wasn't your fault. Respond.", 1], ["Say no to an urgent request from a senior manager.", 2],
+    ["Tell a user their requested feature won't be built.", 2], ["You made a mistake that cost the team a day. Tell them.", 1], ["Disagree with your manager's plan in a meeting.", 0], ["A supplier missed a deadline for the third time. Call them.", 1]]
+};
+var cur;
+function draw() {
+  var c = document.getElementById("cat").value, pool = [];
+  Object.keys(Q).forEach(function (k) { if (c === "all" || c === k) pool = pool.concat(Q[k]); });
+  cur = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById("qtext").textContent = cur[0];
+  document.getElementById("qframe").innerHTML = "Suggested frame: <b>" + FRAMES[cur[1]] + "</b>";
+}
+document.getElementById("draw").onclick = draw; document.getElementById("cat").onchange = draw; draw();
+C.speakLab("lab");
+
+var OS = ["What Dataverse is", "Why we have a test environment", "What a security role does", "Why backups must be tested", "What an automated flow does",
+  "Why passwords shouldn't be shared", "What a deployment pipeline is", "Why documentation saves money"];
+function osNew() { document.getElementById("ostopic").textContent = OS[Math.floor(Math.random() * OS.length)]; document.getElementById("os").value = ""; document.getElementById("osout").textContent = ""; }
+document.getElementById("osnew").onclick = osNew; osNew();
+document.getElementById("os").oninput = function () {
+  var t = this.value.trim(), n = t ? t.split(/\s+/).length : 0, jargon = (t.match(/\b(API|CRM|Dataverse|pipeline|environment|instance|tenant|entity|schema|deploy\w*|config\w*)\b/gi) || []);
+  var sents = (t.match(/[.!?](\s|$)/g) || []).length;
+  document.getElementById("osout").innerHTML = n + " words" + (n > 20 ? " — too long, cut." : n ? " — good." : "") +
+    (sents > 1 ? " Two sentences? Make it one." : "") + (jargon.length ? " Jargon a manager may not know: <b>" + jargon.join(", ") + "</b>." : "") +
+    (t ? " " + L.sayBtn(t, "en-GB", "hear it") : "");
+};
+
+L.quiz({ id: "q-frame", title: "Pick the frame", kind: "mc", lang: "en-GB", questions: [
+  { q: "Your manager asks in the corridor: “How's the migration going?”", choices: ["What / So what / Now what", "STAR", "Rule of three"], a: 0, why: "Status → impact → next step." },
+  { q: "In a meeting: “What do you think about switching tools?”", choices: ["PREP", "SCQA", "STAR"], a: 0, why: "An opinion: Point, Reason, Example, Point." },
+  { q: "You're writing a one-page proposal for management.", choices: ["SCQA", "PREP", "Past – Present – Future"], a: 0, why: "Set up the shared situation, the problem, then your answer." },
+  { q: "An interviewer asks: “Tell me about a time you fixed a crisis.”", choices: ["STAR", "BLUF", "PREP"], a: 0 },
+  { q: "You need approval by 3 p.m. in a Teams message.", choices: ["BLUF", "STAR", "Past – Present – Future"], a: 0, why: "Ask first, details after." },
+  { q: "“Say a few words about the team” at a farewell lunch.", choices: ["Past – Present – Future", "SCQA", "BLUF"], a: 0 },
+  { q: "You want to pitch an automation idea.", choices: ["Problem – Solution – Benefit", "STAR", "What / So what / Now what"], a: 0 }
+] });
+</script>
+</body>
+</html>

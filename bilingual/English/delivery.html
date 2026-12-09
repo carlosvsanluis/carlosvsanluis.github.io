@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice and Delivery</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+<script src="../assets/coach.js"></script>
+</head>
+<body class="en">
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>3. Deliver &mdash; voice, pace, enunciation</h1>
+<p class="lead">Five controls: <b>pace</b>, <b>pause</b>, <b>emphasis</b>, <b>pitch</b>, <b>articulation</b>. You don't need a new voice;
+you need to use the range you already have on purpose. Record yourself on the <a href="practice.html">Practice</a> page to check.</p>
+
+<h2>Warm-up (3 minutes, before an important call)</h2>
+<div class="grid">
+  <div class="card"><h3>1. Breath</h3><p class="small">Breathe low: hand on your belly, it moves out on the in-breath, shoulders stay still. Speak on the out-breath.</p></div>
+  <div class="card"><h3>2. Lips &amp; jaw</h3><p class="small">Lip trills (motorboat sound) up and down your range, 20 s. Big slow yawn. Massage the jaw hinge.</p></div>
+  <div class="card"><h3>3. Resonance</h3><p class="small">Hum &ldquo;mmm&rdquo; until your lips buzz, then open into &ldquo;mmm-ah&rdquo;. That buzz is where a clear voice sits.</p></div>
+  <div class="card"><h3>4. Articulation</h3><p class="small">Three tongue twisters below: slow and exaggerated first, then at normal speed. Accuracy before speed.</p></div>
+</div>
+
+<h2>Calm the nerves: breathing</h2>
+<div class="grid">
+<div class="card">
+<h3>Box breathing <span class="ev practice">practice</span></h3>
+<p class="small">In 4 &middot; hold 4 &middot; out 4 &middot; hold 4. Three to five rounds before a meeting. Slow exhale is what calms you.</p>
+<div class="breath" id="circle">Ready</div>
+<div class="row" style="justify-content:center"><button class="btn" id="bstart">Start</button><button class="btn ghost" id="bstop">Stop</button></div>
+</div>
+<div class="card">
+<h3>Physiological sigh <span class="ev strong">evidence</span></h3>
+<p class="small">Two inhales through the nose (a full one, then a short top-up), one long slow exhale through the mouth. Repeat 2&ndash;3 times.
+In a 2023 Stanford study (Balban et al., <i>Cell Reports Medicine</i>), 5 minutes a day of exhale-focused breathing improved mood and lowered breathing rate
+more than mindfulness meditation did.</p>
+<p class="small"><b>Also true:</b> nervousness is far less visible than it feels &mdash; the <i>illusion of transparency</i> (Gilovich, Savitsky &amp; Medvec, 1998).
+Saying &ldquo;I'm excited&rdquo; instead of &ldquo;I'm calm&rdquo; works better before speaking (Brooks, 2014): reframe the adrenaline instead of fighting it.</p>
+</div>
+</div>
+
+<h2>Pace &mdash; teleprompter trainer</h2>
+<p>Conversational English is roughly 130&ndash;170 words per minute; a clear presentation is often 120&ndash;150. Paste a text, choose a speed,
+read aloud with the highlight. Commas and full stops get longer pauses &mdash; that's the habit to build.</p>
+<div class="quiz">
+<textarea id="ptext">Here's where we are. The migration is finished. Forty forms, twelve flows, zero data lost. Two things remain: the user training, and the old system's shutdown. I need one decision from you today: can we switch off the old system on the thirtieth?</textarea>
+<div class="row" style="margin-top:8px"><label class="small">Speed <input type="range" id="wpm" min="90" max="200" value="140"> <b id="wpmv">140</b> wpm</label>
+<button class="btn" id="pgo">Start</button><button class="btn ghost" id="pstop">Stop</button></div>
+<div class="prompter" id="prompt" style="margin-top:10px"></div>
+</div>
+
+<h2>Pause &mdash; the most underused tool</h2>
+<div class="card">
+<ul>
+<li><b>Before</b> the key point: the silence tells the room &ldquo;this matters&rdquo;.</li>
+<li><b>After</b> the key point: give it 1&ndash;2 seconds to land.</li>
+<li><b>Instead of</b> &ldquo;um / so / like&rdquo;: close your mouth between sentences. The filler happens when the mouth stays open while you think.</li>
+<li><b>After a question</b> you ask: count to five silently. Someone will answer.</li>
+</ul>
+<p class="small">A pause feels 3&times; longer to the speaker than to the listener.</p>
+</div>
+
+<h2>Emphasis &mdash; one sentence, seven meanings</h2>
+<p>Stress a different word each time and say the hidden meaning out loud after it. This trains you to choose emphasis instead of stressing at random.</p>
+<div class="table-wrap"><table id="emph"></table></div>
+
+<h2>Pitch &mdash; land your statements</h2>
+<div class="grid">
+<div class="card"><h3>Falling tone = certainty</h3><p class="small">End statements going <b>down</b>: &ldquo;The fix is ready.&#8600;&rdquo; Rising at the end of statements (&ldquo;uptalk&rdquo;) makes them sound like questions and asks for approval.</p></div>
+<div class="card"><h3>Rise only for real questions</h3><p class="small">Yes/no questions rise: &ldquo;Can we ship today?&#8599;&rdquo;. Wh- questions usually fall: &ldquo;When can we ship?&#8600;&rdquo;.</p></div>
+<div class="card"><h3>Don't fade out</h3><p class="small">Keep volume to the last word of the sentence. Non-native and tired speakers drop the end &mdash; and the end is where the new information is.</p></div>
+</div>
+
+<h2>Articulation &mdash; tongue twisters</h2>
+<p class="small">Slow &times;3, then normal &times;3. Listen to the model, record yourself on the Practice page, compare.</p>
+<div class="grid" id="tw"></div>
+
+<h2>Words people get wrong in IT meetings</h2>
+<div class="table-wrap"><table id="it"></table></div>
+</div>
+
+<script>
+L.nav("en", "delivery.html");
+// Box breathing
+var bt = null, c = document.getElementById("circle");
+function boxRun() {
+  var phases = [["Breathe in", 1.35], ["Hold", 1.35], ["Breathe out", 0.85], ["Hold", 0.85]], i = 0, n = 4;
+  function step() {
+    var p = phases[i % 4]; c.style.transform = "scale(" + p[1] + ")"; n = 4; c.textContent = p[0] + " 4";
+    var cd = setInterval(function () { n--; if (n > 0) c.textContent = p[0] + " " + n; else clearInterval(cd); }, 1000);
+    i++; bt = setTimeout(step, 4000);
+  }
+  step();
+}
+document.getElementById("bstart").onclick = function () { clearTimeout(bt); boxRun(); };
+document.getElementById("bstop").onclick = function () { clearTimeout(bt); c.style.transform = "scale(1)"; c.textContent = "Ready"; };
+
+// Teleprompter
+var pt = null, wpm = document.getElementById("wpm");
+wpm.oninput = function () { document.getElementById("wpmv").textContent = wpm.value; };
+function stopPrompt() { clearTimeout(pt); }
+function renderPrompt() {
+  var words = document.getElementById("ptext").value.trim().split(/\s+/);
+  document.getElementById("prompt").innerHTML = words.map(function (w, i) { return '<span data-i="' + i + '">' + L.esc(w) + "</span>"; }).join(" ");
+  return words;
+}
+renderPrompt();
+document.getElementById("ptext").oninput = renderPrompt;
+document.getElementById("pgo").onclick = function () {
+  stopPrompt();
+  var words = renderPrompt(), spans = document.querySelectorAll("#prompt span"), i = 0, base = 60000 / +wpm.value;
+  (function next() {
+    if (i > 0) { spans[i - 1].classList.remove("on"); spans[i - 1].classList.add("done"); }
+    if (i >= spans.length) return;
+    spans[i].classList.add("on");
+    var w = words[i], d = base;
+    if (/[.!?:]$/.test(w)) d = base * 2.6; else if (/[,;—-]$/.test(w)) d = base * 1.6;
+    i++; pt = setTimeout(next, d);
+  })();
+};
+document.getElementById("pstop").onclick = stopPrompt;
+
+// Emphasis
+var EM = [["I", "Someone else said it."], ["didn't", "I deny saying it."], ["say", "I implied it, I didn't say it."], ["she", "I said someone else did."],
+  ["took", "She borrowed it, maybe."], ["the", "Not THE report — a different one."], ["report", "She took something else."]];
+var base = ["I", "didn't", "say", "she", "took", "the", "report"];
+document.getElementById("emph").innerHTML = "<tr><th>Say it</th><th>Meaning</th></tr>" + EM.map(function (e, k) {
+  return "<tr><td>" + base.map(function (w, j) { return j === k ? '<b style="color:var(--accent-2);text-transform:uppercase">' + w + "</b>" : w; }).join(" ") + ".</td><td class=\"small\">" + e[1] + "</td></tr>";
+}).join("");
+
+var TW = [["Red lorry, yellow lorry.", "r / l / y"], ["Unique New York, unique New York, you know you need unique New York.", "y / n / u"],
+  ["Truly rural, truly rural.", "r / l — hard for French speakers"], ["Thirty-three thousand feathers on a thrush's throat.", "th"],
+  ["The sixth sick sheikh's sixth sheep's sick.", "s / sh / th / ks"], ["She sells seashells by the seashore.", "s / sh"],
+  ["Which wristwatches are Swiss wristwatches?", "w / r / s / tch"], ["Toy boat. Toy boat. Toy boat.", "speed + clarity"],
+  ["Good blood, bad blood.", "b / d / short vowels"], ["Thin sticks, thick bricks.", "th / s / k"]];
+document.getElementById("tw").innerHTML = TW.map(function (t) {
+  return '<div class="card"><b>' + L.esc(t[0]) + "</b><br>" + L.sayBtn(t[0], "en-GB") + " " + L.sayBtn(t[0], "en-US", "US") + '<div class="small">' + t[1] + "</div></div>";
+}).join("");
+
+document.getElementById("it").innerHTML = "<tr><th>Word</th><th>Say</th><th>Not</th></tr>" + [
+  ["Azure", "ˈæʒər", "a-ZURE (French style)"], ["cache", "kæʃ", "ca-SHAY (that's cachet)"], ["suite", "swiːt", "suit"],
+  ["data", "ˈdeɪtə / ˈdætə (US)", ""], ["router", "ˈruːtə (UK) / ˈraʊtər (US)", ""], ["queue", "kjuː", "kway"],
+  ["schedule", "ˈʃɛdjuːl (UK) / ˈskɛdʒuːl (US)", ""], ["determine", "dɪˈtɜːmɪn", "deter-MINE"], ["archive", "ˈɑːkaɪv", "ar-SHEEV"],
+  ["Linux", "ˈlɪnʊks", "LAI-nux"], ["epitome", "ɪˈpɪtəmi", "epi-tome"], ["hyperbole", "haɪˈpɜːbəli", "hyper-bowl"],
+  ["paradigm", "ˈpærədaɪm", "para-digm with a G"], ["segue", "ˈsɛɡweɪ", "seeg"]
+].map(function (r) { return "<tr><td><b>" + r[0] + "</b> " + L.sayBtn(r[0], "en-GB") + " " + L.sayBtn(r[0], "en-US", "US") + '</td><td class="ipa">/' + r[1] + '/</td><td class="small">' + r[2] + "</td></tr>"; }).join("");
+</script>
+</body>
+</html>

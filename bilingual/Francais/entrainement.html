@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entra&icirc;nement oral</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+<script src="../assets/coach.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>Entra&icirc;nement &mdash; prendre la parole en fran&ccedil;ais</h1>
+<p class="lead">10 minutes par jour : une r&eacute;ponse improvis&eacute;e, enregistr&eacute;e, r&eacute;&eacute;cout&eacute;e une fois. Votre d&eacute;bit et vos &laquo; euh / du coup / voil&agrave; &raquo;
+sont gard&eacute;s dans ce navigateur pour suivre vos progr&egrave;s.</p>
+<p class="small">&#127468;&#127463; Tip: the transcript is also a pronunciation test. If the recogniser writes the wrong word, the listener probably heard it too.</p>
+
+<h2>1. Improvisation</h2>
+<div class="card" style="margin-bottom:10px">
+<div class="row"><button class="btn" id="draw">&#127922; Nouvelle question</button>
+<select id="cat" class="field" style="width:auto"><option value="all">Tous les sujets</option><option value="work">Travail</option><option value="explain">Expliquer simplement</option><option value="opinion">Donner son avis</option><option value="hard">Moment délicat</option></select></div>
+<p style="font-size:1.2rem;font-weight:600;margin:12px 0 4px"><span id="qtext"></span> <span id="qsay"></span></p>
+<p class="small" id="qframe"></p>
+</div>
+<p class="small">Lisez la question &rarr; 10 secondes pour trouver votre phrase principale &rarr; D&eacute;marrer &rarr; r&eacute;pondez &rarr; concluez proprement.</p>
+<div id="lab"></div>
+
+<h2>2. Le d&eacute;fi d'une phrase</h2>
+<div class="quiz">
+<p class="small">R&eacute;sumez le sujet en <b>une phrase de 20 mots maximum</b>, compr&eacute;hensible par un manager non informaticien.</p>
+<p><b id="ostopic"></b> <button class="btn ghost" id="osnew">Un autre</button></p>
+<textarea id="os" style="min-height:60px" placeholder="Votre phrase"></textarea>
+<div id="osout" class="small" style="margin-top:6px"></div>
+</div>
+
+<h2>3. Quel cadre choisir ?</h2>
+<div id="q-frame"></div>
+
+<h2>Programme de la semaine</h2>
+<div class="table-wrap"><table>
+<tr><th>Jour</th><th>10&ndash;15 minutes</th></tr>
+<tr><td>Lundi</td><td>Improvisation &times;2 (Travail) &middot; une r&egrave;gle de <a href="rediger.html">R&eacute;diger</a> appliqu&eacute;e &agrave; tous vos messages du jour</td></tr>
+<tr><td>Mardi</td><td>Prompteur &agrave; 130 mots/min sur <a href="sexprimer.html">S'exprimer</a> &middot; virelangues</td></tr>
+<tr><td>Mercredi</td><td>Improvisation &times;2 (Expliquer simplement) &middot; d&eacute;fi d'une phrase</td></tr>
+<tr><td>Jeudi</td><td>Une carte de <a href="psychologie.html">Psychologie</a>, &agrave; utiliser dans une vraie conversation</td></tr>
+<tr><td>Vendredi</td><td>Improvisation (Moment d&eacute;licat) &middot; d&eacute;tecteur de lourdeurs sur un mail envoy&eacute; cette semaine</td></tr>
+<tr><td>Week-end</td><td>Une vid&eacute;o ou un chapitre de <a href="recommandations.html">Livres, vid&eacute;os, films</a></td></tr>
+</table></div>
+</div>
+
+<script>
+L.nav("fr", "entrainement.html");
+var F = "fr-FR";
+var FRAMES = ["Idée → Raison → Exemple → Idée", "Quoi ? → Et alors ? → Et maintenant ?", "Plan en deux parties : annonce → I → II → conclusion",
+  "Passé → Présent → Futur", "Problème → Solution → Bénéfice", "Thèse → Antithèse → Synthèse", "L'essentiel d'abord + 2 détails + échéance"];
+var Q = {
+  work: [["Faites un point d'avancement d'une minute sur votre projet principal.", 1], ["Convainquez votre manager de financer un outil.", 4], ["Une livraison a échoué cette nuit. Informez l'équipe.", 1],
+    ["Présentez-vous et votre rôle à un nouveau collègue.", 3], ["Racontez un problème que vous avez résolu ce mois-ci.", 3], ["Proposez une amélioration du traitement des tickets.", 2]],
+  explain: [["Expliquez ce qu'est un rôle de sécurité à un commercial.", 0], ["Expliquez la différence entre développement, recette et production.", 2], ["Expliquez pourquoi on ne livre pas le vendredi.", 0],
+    ["Expliquez ce qu'est le cloud à votre grand-mère.", 3], ["Expliquez pourquoi une sauvegarde doit être testée.", 4], ["Expliquez ce qu'est un flux automatisé.", 4]],
+  opinion: [["Le télétravail est-il meilleur que le bureau ?", 5], ["Faut-il limiter les réunions à 30 minutes ?", 0], ["Qu'est-ce qui fait un bon manager ?", 0],
+    ["L'IA est-elle une chance pour les développeurs débutants ?", 5], ["Faut-il tutoyer ses collègues ?", 0], ["La pause déjeuner française est-elle trop longue ?", 5]],
+  hard: [["Un collègue vous accuse en public d'une panne qui n'est pas de votre fait. Répondez.", 1], ["Dites non à une demande urgente d'un directeur.", 6],
+    ["Annoncez à un utilisateur que sa fonctionnalité ne sera pas développée.", 6], ["Vous avez fait une erreur qui a coûté une journée à l'équipe. Dites-le.", 1],
+    ["Exprimez votre désaccord avec le plan de votre manager en réunion.", 0], ["Un fournisseur rate une échéance pour la troisième fois. Appelez-le.", 1]]
+};
+function draw() {
+  var c = document.getElementById("cat").value, pool = [];
+  Object.keys(Q).forEach(function (k) { if (c === "all" || c === k) pool = pool.concat(Q[k]); });
+  var q = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById("qtext").textContent = q[0];
+  document.getElementById("qsay").innerHTML = L.sayBtn(q[0], F);
+  document.getElementById("qframe").innerHTML = "Cadre conseillé : <b>" + FRAMES[q[1]] + "</b>";
+}
+document.getElementById("draw").onclick = draw; document.getElementById("cat").onchange = draw; draw();
+C.speakLab("lab", { lang: "fr-FR" });
+
+var OS = ["Ce qu'est Dataverse", "Pourquoi on a un environnement de recette", "À quoi sert un rôle de sécurité", "Pourquoi il faut tester les sauvegardes",
+  "Ce que fait un flux automatisé", "Pourquoi on ne partage pas son mot de passe", "Ce qu'est une chaîne de déploiement", "Pourquoi la documentation fait économiser de l'argent"];
+function osNew() { document.getElementById("ostopic").textContent = OS[Math.floor(Math.random() * OS.length)]; document.getElementById("os").value = ""; document.getElementById("osout").textContent = ""; }
+document.getElementById("osnew").onclick = osNew; osNew();
+document.getElementById("os").oninput = function () {
+  var t = this.value.trim(), n = t ? t.split(/\s+/).length : 0;
+  var jargon = t.match(/(?<![\p{L}])(API|CRM|Dataverse|pipeline|environnement|instance|tenant|entité|schéma|déploy\p{L}*|paramétr\p{L}*|workflow)(?![\p{L}])/giu) || [];
+  var sents = (t.match(/[.!?](\s|$)/g) || []).length;
+  document.getElementById("osout").innerHTML = n + " mots" + (n > 20 ? " — trop long, coupez." : n ? " — bien." : "") + (sents > 1 ? " Deux phrases ? N'en gardez qu'une." : "") +
+    (jargon.length ? " Jargon qu'un manager peut ne pas connaître : <b>" + L.esc(jargon.join(", ")) + "</b>." : "") + (t ? " " + L.sayBtn(t, F, "écouter") : "");
+};
+
+L.quiz({ id: "q-frame", title: "Choisir le cadre", kind: "mc", questions: [
+  { q: "Votre manager vous croise : « Où en est la migration ? »", choices: ["Quoi ? Et alors ? Et maintenant ?", "Thèse – Antithèse – Synthèse", "Plan en deux parties"], a: 0, why: "Faits → impact → suite." },
+  { q: "En réunion : « Que pensez-vous de changer d'outil ? »", choices: ["Idée – Raison – Exemple – Idée", "Passé – Présent – Futur", "L'essentiel d'abord"], a: 0 },
+  { q: "Vous présentez une analyse à un comité français.", choices: ["Plan en deux parties", "Quoi ? Et alors ?", "Problème – Solution – Bénéfice"], a: 0, why: "Le classique français : annoncer le plan, deux parties, conclure." },
+  { q: "Un message Teams : vous avez besoin d'un accord avant 15 h.", choices: ["L'essentiel d'abord", "Thèse – Antithèse – Synthèse", "Passé – Présent – Futur"], a: 0 },
+  { q: "On vous demande de débattre d'un choix d'organisation.", choices: ["Thèse – Antithèse – Synthèse", "L'essentiel d'abord", "Quoi ? Et alors ?"], a: 0 },
+  { q: "« Dites quelques mots sur l'équipe » lors d'un pot de départ.", choices: ["Passé – Présent – Futur", "Plan en deux parties", "L'essentiel d'abord"], a: 0 },
+  { q: "Vous proposez d'automatiser une tâche.", choices: ["Problème – Solution – Bénéfice", "Thèse – Antithèse – Synthèse", "Quoi ? Et alors ?"], a: 0 }
+] });
+</script>
+</body>
+</html>

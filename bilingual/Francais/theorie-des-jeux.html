@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Th&eacute;orie des jeux</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>5. Th&eacute;orie des jeux &mdash; pourquoi la coop&eacute;ration gagne au travail</h1>
+<p class="lead">La th&eacute;orie des jeux &eacute;tudie les d&eacute;cisions o&ugrave; votre r&eacute;sultat d&eacute;pend de ce que font les autres. L'id&eacute;e cl&eacute; pour communiquer :
+<b>le travail est un jeu r&eacute;p&eacute;t&eacute;</b>. Vous reverrez les m&ecirc;mes coll&egrave;gues, fournisseurs et managers la semaine prochaine : la r&eacute;putation vaut plus qu'une victoire ponctuelle.</p>
+
+<h2>Le dilemme du prisonnier</h2>
+<div class="grid">
+<div class="card">
+<p class="small">Deux joueurs choisissent en m&ecirc;me temps : <b>coop&eacute;rer</b> (partager l'information, aider, tenir parole) ou <b>trahir</b> (garder l'info, accuser, b&acirc;cler). Points (vous, l'autre) :</p>
+<div class="table-wrap"><table class="matrix">
+<tr><th></th><th>L'autre coop&egrave;re</th><th>L'autre trahit</th></tr>
+<tr><th>Vous coop&eacute;rez</th><td>3, 3</td><td>0, 5</td></tr>
+<tr><th>Vous trahissez</th><td>5, 0</td><td>1, 1</td></tr>
+</table></div>
+</div>
+<div class="card">
+<p class="small"><b>En une seule partie</b>, trahir rapporte toujours plus individuellement. Donc les deux trahissent et gagnent 1 chacun, alors que coop&eacute;rer rapporterait 3. C'est le dilemme : rationnel pour chacun, mauvais pour tous.</p>
+<p class="small"><b>En parties r&eacute;p&eacute;t&eacute;es</b>, tout change : la trahison d'aujourd'hui est m&eacute;moris&eacute;e demain. C'est la situation de presque toute relation de travail.</p>
+</div>
+</div>
+
+<h2>Jouez : 10 tours contre une strat&eacute;gie cach&eacute;e</h2>
+<div class="quiz" id="game"></div>
+
+<h2>Les tournois d'Axelrod &mdash; et la le&ccedil;on pour communiquer</h2>
+<div class="card">
+<p>En 1980, le politologue Robert Axelrod organise un tournoi de programmes jouant au dilemme du prisonnier r&eacute;p&eacute;t&eacute;. Le gagnant est le plus simple :
+<b>donnant-donnant</b> (<i>Tit for Tat</i>, propos&eacute; par Anatol Rapoport) &mdash; coop&eacute;rer au premier tour, puis copier le dernier coup de l'autre.
+Il gagne aussi un second tournoi, plus grand. Les strat&eacute;gies gagnantes partagent quatre qualit&eacute;s :</p>
+<div class="table-wrap"><table>
+<tr><th>Qualit&eacute;</th><th>Dans le jeu</th><th>En communication</th></tr>
+<tr><td><b>Bienveillante</b></td><td>Ne jamais trahir la premi&egrave;re.</td><td>Commencer avec bonne volont&eacute;. Supposer de bonnes intentions au premier &eacute;change.</td></tr>
+<tr><td><b>R&eacute;active</b></td><td>R&eacute;pondre tout de suite &agrave; une trahison.</td><td>Traiter vite et calmement un engagement non tenu &mdash; ne pas accumuler puis exploser.</td></tr>
+<tr><td><b>Indulgente</b></td><td>Revenir &agrave; la coop&eacute;ration d&egrave;s que l'autre le fait.</td><td>Pas de rancune. Une fois r&eacute;gl&eacute;, c'est r&eacute;gl&eacute;.</td></tr>
+<tr><td><b>Claire</b></td><td>Facile &agrave; lire pour l'autre.</td><td>&Ecirc;tre pr&eacute;visible : les autres savent comment vous r&eacute;agirez.</td></tr>
+</table></div>
+<p class="small"><b>Le bruit :</b> quand les coups sont parfois mal compris (un mail lu comme agressif, une r&eacute;ponse tardive prise pour du m&eacute;pris), donnant-donnant
+peut tomber dans des cycles de repr&eacute;sailles. Le <b>donnant-donnant g&eacute;n&eacute;reux</b>, qui pardonne de temps en temps, fait mieux dans ce cas (Nowak &amp; Sigmund, 1992).
+L'&eacute;crit est bruyant : soyez g&eacute;n&eacute;reux avec les messages ambigus.</p>
+</div>
+
+<h2>Lancez un tournoi</h2>
+<p>Chaque strat&eacute;gie affronte toutes les autres (et une copie d'elle-m&ecirc;me), 200 tours par match. Augmentez le bruit &mdash; la probabilit&eacute; qu'un coup soit mal compris &mdash; et regardez le classement changer.</p>
+<div class="quiz">
+<div class="row"><label class="small">Bruit <input type="range" id="noise" min="0" max="20" value="0"> <b id="nv">0</b> %</label>
+<button class="btn" id="run">Lancer le tournoi</button></div>
+<div class="table-wrap" style="margin-top:10px"><table id="tour"></table></div>
+<p class="small" id="tourNote"></p>
+</div>
+
+<h2>D'autres jeux que vous jouez chaque semaine</h2>
+<div class="grid" id="games"></div>
+
+<h2>Glossaire</h2>
+<div class="table-wrap"><table id="glo"></table></div>
+</div>
+
+<script>
+L.nav("fr", "theorie-des-jeux.html");
+var F = "fr-FR";
+var PAY = { CC: [3, 3], CD: [0, 5], DC: [5, 0], DD: [1, 1] };
+var S = {
+  "Donnant-donnant": { d: "Coopère au début, puis copie votre dernier coup.", f: function (me, op) { return op.length ? op[op.length - 1] : "C"; } },
+  "Donnant-donnant généreux": { d: "Comme donnant-donnant, mais pardonne une trahison sur trois.", f: function (me, op) { if (!op.length) return "C"; var l = op[op.length - 1]; return l === "D" && Math.random() < 1 / 3 ? "C" : l; } },
+  "Rancunier": { d: "Coopère jusqu'à votre première trahison — puis trahit pour toujours.", f: function (me, op) { return op.indexOf("D") >= 0 ? "D" : "C"; } },
+  "Toujours trahir": { d: "Trahit à chaque tour.", f: function () { return "D"; } },
+  "Toujours coopérer": { d: "Coopère à chaque tour.", f: function () { return "C"; } },
+  "Aléatoire": { d: "Pile ou face.", f: function () { return Math.random() < .5 ? "C" : "D"; } }
+};
+var NAMES = Object.keys(S);
+
+var game = document.getElementById("game"), bot, my, their, sc;
+function newGame() {
+  var pool = NAMES.slice(0, 5);
+  bot = pool[Math.floor(Math.random() * pool.length)]; my = []; their = []; sc = [0, 0]; drawGame();
+}
+function ico(x) { return x === "C" ? "&#129309;" : "&#9876;"; }
+function drawGame() {
+  var done = my.length >= 10;
+  game.innerHTML = '<div class="quiz-top"><span>Tour ' + Math.min(my.length + 1, 10) + "/10</span><span>Vous " + sc[0] + " &middot; L'autre " + sc[1] + "</span></div>" +
+    '<div class="row">' + (done ? "" : '<button class="btn" data-m="C">&#129309; Coopérer</button><button class="btn ghost" data-m="D">&#9876; Trahir</button>') + "</div>" +
+    '<div class="table-wrap" style="margin-top:10px"><table class="matrix"><tr><th></th>' + my.map(function (x, i) { return "<th>" + (i + 1) + "</th>"; }).join("") + "</tr>" +
+    "<tr><th>Vous</th>" + my.map(function (x) { return "<td>" + ico(x) + "</td>"; }).join("") + "</tr>" +
+    "<tr><th>L'autre</th>" + their.map(function (x) { return "<td>" + ico(x) + "</td>"; }).join("") + "</tr></table></div>" +
+    (done ? '<div class="feedback show"><b>Adversaire : ' + bot + ".</b> " + S[bot].d + "<br>" + lesson() + '</div><div class="quiz-actions"><button class="btn" id="again">Nouvel adversaire</button></div>' : "");
+  game.querySelectorAll("[data-m]").forEach(function (b) {
+    b.onclick = function () {
+      var m = b.getAttribute("data-m"), t = S[bot].f(their, my), p = PAY[m + t];
+      my.push(m); their.push(t); sc[0] += p[0]; sc[1] += p[1]; drawGame();
+    };
+  });
+  var a = document.getElementById("again"); if (a) a.onclick = newGame;
+}
+function lesson() {
+  if (bot === "Toujours trahir") return "Face à quelqu'un qui trahit toujours, coopérer ne fait que le nourrir. Protégez-vous — et au travail, escaladez ou limitez les échanges.";
+  if (bot === "Toujours coopérer") return "Vous pouviez l'exploiter — mais au travail, exploiter le collègue serviable détruit votre réputation auprès de tous ceux qui regardent.";
+  if (bot === "Rancunier") return "Une trahison et la relation est finie. Certains collègues et clients fonctionnent vraiment ainsi : la première trahison coûte très cher.";
+  return "Coopérer à chaque tour = 30 points chacun, plus que ce qu'une exploitation peut durablement rapporter. Votre score : " + sc[0] + ".";
+}
+newGame();
+
+var noise = document.getElementById("noise");
+noise.oninput = function () { document.getElementById("nv").textContent = noise.value; };
+function play(a, b, rounds, nz) {
+  var ha = [], hb = [], sa = 0, sb = 0;
+  for (var i = 0; i < rounds; i++) {
+    var ma = S[a].f(ha, hb), mb = S[b].f(hb, ha);
+    if (Math.random() < nz) ma = ma === "C" ? "D" : "C";
+    if (Math.random() < nz) mb = mb === "C" ? "D" : "C";
+    ha.push(ma); hb.push(mb); var p = PAY[ma + mb]; sa += p[0]; sb += p[1];
+  }
+  return [sa, sb];
+}
+document.getElementById("run").onclick = function () {
+  var nz = +noise.value / 100, tot = {}, games = {};
+  NAMES.forEach(function (n) { tot[n] = 0; games[n] = 0; });
+  for (var rep = 0; rep < 5; rep++) for (var i = 0; i < NAMES.length; i++) for (var j = i; j < NAMES.length; j++) {
+    var r = play(NAMES[i], NAMES[j], 200, nz);
+    tot[NAMES[i]] += r[0]; games[NAMES[i]]++;
+    if (i !== j) { tot[NAMES[j]] += r[1]; games[NAMES[j]]++; }
+  }
+  var rank = NAMES.map(function (n) { return [n, tot[n] / games[n] / 200]; }).sort(function (a, b) { return b[1] - a[1]; });
+  document.getElementById("tour").innerHTML = "<tr><th>#</th><th>Stratégie</th><th>Points moyens / tour</th><th>Comment elle joue</th></tr>" + rank.map(function (r, k) {
+    return "<tr><td>" + (k + 1) + "</td><td><b>" + r[0] + "</b></td><td>" + r[1].toFixed(2).replace(".", ",") + '</td><td class="small">' + S[r[0]].d + "</td></tr>";
+  }).join("");
+  document.getElementById("tourNote").textContent = "Les résultats varient un peu à chaque lancement (coups aléatoires). Maximum en coopération totale : 3,00. Comparez donnant-donnant et donnant-donnant généreux à 0 % puis à 10 % de bruit.";
+};
+document.getElementById("run").click();
+
+document.getElementById("games").innerHTML = [
+  ["Somme nulle ou somme positive", "À somme nulle, ce que je gagne, vous le perdez. La plupart des négociations au travail en ont seulement l'air. Cherchez des échanges sur ce que chacun valorise différemment.", "« Si tu peux attendre le 20 pour le rapport, j'ajoute le filtre que tu voulais. »"],
+  ["Le jeu de l'ultimatum", "Un joueur partage une somme, l'autre accepte ou les deux n'ont rien. La logique dit d'accepter tout ; en expérience, les offres sous 20–30 % sont souvent refusées. L'équité a une vraie valeur.", "Une offre jugée injuste est rejetée même quand l'accepter serait rationnel. Montrez pourquoi votre proposition est juste."],
+  ["Le jeu de la poule mouillée", "Deux voitures foncent l'une vers l'autre ; celui qui dévie perd la face. Si personne ne dévie : catastrophe.", "Dans une escalade, offrez à l'autre une sortie honorable — un « pont d'or » (Ury). Qu'il puisse accepter sans perdre la face."],
+  ["Les points focaux", "Thomas Schelling : sans pouvoir se parler, les gens choisissent l'option évidente (« midi, à la gare »).", "Dans une discussion floue, proposez un choix clair : « Mardi 10 h, salle B. » La première proposition concrète gagne souvent."],
+  ["Les signaux", "Les paroles ne coûtent rien ; un signal coûteux est crédible.", "Montrer le prototype que vous avez construit vaut mieux que dire « c'est facile »."],
+  ["La chasse au cerf (confiance)", "Chasser le cerf ensemble rapporte le plus, mais seulement si chacun s'engage ; le lièvre seul est sûr. L'échec vient du doute, pas de l'avidité.", "Rassurez tôt et souvent : « Je suis engagé, voici ma partie, déjà faite. »"],
+  ["S'engager publiquement", "Limiter ses propres options rend une promesse crédible.", "Un engagement inscrit au compte rendu a plus de chances d'être tenu — par vous et par eux."],
+  ["L'équilibre de Nash", "Une situation où personne ne gagne à changer seul de stratégie. Anecdote : la scène du bar dans <i>Un homme d'exception</i> ne montre pas un équilibre de Nash.", "Les mauvaises habitudes d'équipe sont souvent des équilibres : changez les incitations, pas seulement le discours."]
+].map(function (g) { return '<div class="card"><h3>' + g[0] + '</h3><p class="small">' + g[1] + '</p><p class="small"><b>Au travail :</b> ' + g[2] + "</p></div>"; }).join("");
+
+document.getElementById("glo").innerHTML = "<tr><th>Français</th><th>English</th></tr>" + [
+  ["la théorie des jeux", "game theory"], ["le dilemme du prisonnier", "the prisoner's dilemma"], ["donnant-donnant", "tit for tat"], ["trahir", "to defect, betray"],
+  ["rancunier", "grudge-holding"], ["une somme nulle", "zero-sum"], ["perdre la face", "to lose face"], ["une sortie honorable", "a face-saving exit"],
+  ["l'équilibre de Nash", "Nash equilibrium"], ["la poule mouillée", "chicken (game) / a wimp"]
+].map(function (g) { return "<tr><td><b>" + g[0] + "</b> " + L.sayBtn(g[0], F) + "</td><td>" + g[1] + "</td></tr>"; }).join("");
+</script>
+</body>
+</html>

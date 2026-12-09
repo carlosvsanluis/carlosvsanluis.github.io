@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R&eacute;diger clairement</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+<h1>2. R&eacute;diger &mdash; des phrases qui portent</h1>
+<p class="lead">Une phrase claire se construit. Ces r&egrave;gles valent pour un message Teams, un mail, une documentation ou une phrase dite &agrave; l'oral :
+le cerveau de celui qui &eacute;coute ne garde qu'une id&eacute;e &agrave; la fois.</p>
+
+<div class="tip"><b>&#127467;&#127479; Culture :</b> l'&eacute;crit professionnel fran&ccedil;ais est plus formel que l'anglais. Les formules de politesse
+(&laquo; Bonjour Madame, &raquo;, &laquo; Bien cordialement &raquo;) sont attendues : ne les supprimez pas. Ce qu'il faut couper, c'est le <b>remplissage
+au milieu</b> : &laquo; au niveau de &raquo;, &laquo; dans le cadre de &raquo;, &laquo; proc&eacute;der &agrave; &raquo;. Voir les formules sur la page <a href="expressions.html">Expressions</a>.</div>
+
+<h2>Dix r&egrave;gles, avant &rarr; apr&egrave;s</h2>
+<div id="rules"></div>
+
+<h2>D&eacute;tecteur de lourdeurs</h2>
+<p>Collez un mail, un commentaire de ticket ou un texte &agrave; dire. Il surligne les <span class="hl-filler">mots de remplissage et tournures lourdes</span>,
+les <span class="hl-hedge">pr&eacute;cautions</span>, les <span class="hl-passive">passifs possibles</span> et les <span class="hl-long">phrases de plus de 25 mots</span>.</p>
+<textarea id="src" style="min-height:140px">Je me permets de revenir vers vous afin de vous informer que, dans le cadre de la mise en production, il a été procédé à une vérification au niveau de la base de données. Suite à cette vérification, il me semble qu'il serait peut-être judicieux de prendre une décision concernant la date. N'hésitez pas à revenir vers moi.</textarea>
+<div class="quiz-actions"><button class="btn" id="go">Analyser</button></div>
+<div id="stats"></div>
+<div id="out" class="transcript" style="line-height:1.8"></div>
+<div id="tips" class="small" style="margin-top:8px"></div>
+
+<h2>Exercices de r&eacute;&eacute;criture</h2>
+<p>&Eacute;crivez votre version, puis comparez. Visez moins de mots et un sujet qui agit.</p>
+<div id="drills"></div>
+
+<h2>Glossaire</h2>
+<div class="table-wrap"><table id="glo"></table></div>
+</div>
+
+<script>
+L.nav("fr", "rediger.html");
+var F = "fr-FR";
+var RULES = [
+  ["L'essentiel en tête", "La conclusion ou la demande dans la première phrase.", "Après analyse des journaux de cette nuit et discussion avec l'équipe, il nous semble que la synchronisation devrait être relancée.", "Relançons la synchronisation : les journaux montrent qu'elle s'est arrêtée à mi-chemin."],
+  ["Une idée par phrase", "15 à 20 mots en moyenne. Deux idées ? Deux phrases.", "L'import a échoué parce que la référence de connexion manquait car elle avait été supprimée de la solution lors du nettoyage de la semaine dernière.", "L'import a échoué : une référence de connexion manquait. Elle a été supprimée lors du nettoyage de la semaine dernière."],
+  ["Un sujet qui agit (voix active)", "Le passif cache qui a fait quoi.", "Des erreurs ont été commises et les données ont été écrasées.", "Le script a écrasé les données."],
+  ["Des verbes, pas des noms", "« Procéder à la vérification » → « vérifier ». Le français administratif adore les noms.", "Nous allons procéder à la réalisation d'une analyse d'impact avant la prise de décision.", "Nous analyserons l'impact avant de décider."],
+  ["Supprimer « au niveau de »", "L'expression la plus surutilisée des réunions françaises. Remplacez-la par une préposition précise.", "Au niveau de la base de données, on a un problème au niveau des performances.", "La base de données est lente."],
+  ["Moins de précautions", "« Je me permets juste de… peut-être… éventuellement » : une politesse suffit.", "Je me permettrais juste éventuellement de suggérer qu'on pourrait peut-être décaler un peu la date.", "Je propose de décaler la date."],
+  ["Du concret", "Des chiffres, des noms, des exemples.", "Des problèmes significatifs de performance impactent les utilisateurs.", "Les formulaires mettent 12 secondes à s'ouvrir pour 300 commerciaux."],
+  ["Le connu avant le nouveau", "Commencez par ce que le lecteur connaît, finissez par l'information nouvelle.", "Une nouvelle règle de validation, c'est ce qu'on a ajouté sur le formulaire Compte.", "Sur le formulaire Compte, nous avons ajouté une nouvelle règle de validation."],
+  ["Des listes parallèles", "Même forme grammaticale pour chaque élément.", "Le plan : tester l'import, ensuite le déploiement et puis on documente.", "Le plan : tester l'import, déployer, documenter."],
+  ["Varier le rythme", "Plusieurs phrases longues, puis une courte. La courte frappe.", "La migration a duré trois semaines et a nécessité la modification de quarante formulaires et de douze flux, et elle s'est terminée hier.", "La migration a duré trois semaines. Quarante formulaires, douze flux. C'est fini."]
+];
+document.getElementById("rules").innerHTML = RULES.map(function (r, i) {
+  return '<div class="card" style="margin:10px 0"><h3>' + (i + 1) + ". " + r[0] + '</h3><p class="small">' + r[1] + '</p><div class="before-after">' +
+    '<div class="b4">&#10007; ' + L.esc(r[2]) + '</div><div class="af">&#10003; ' + L.esc(r[3]) + " " + L.sayBtn(r[3], F) + "</div></div></div>";
+}).join("");
+
+// Detector (French). Word boundaries must understand accents, so no \b.
+function re(w, flags) { return new RegExp("(?<![\\p{L}])(" + w + ")(?![\\p{L}])(?![^<]*</span>)", flags || "giu"); }
+var WORDY = [["afin de", "pour"], ["dans le but de", "pour"], ["en raison du fait que", "parce que"], ["du fait que", "parce que"], ["à l'heure actuelle", "aujourd'hui"],
+  ["au jour d'aujourd'hui", "aujourd'hui"], ["à ce jour", "aujourd'hui"], ["au niveau de", "(préposition précise : sur, dans, pour…)"], ["au niveau des", "(préposition précise)"],
+  ["dans le cadre de", "pour / lors de"], ["suite à", "après"], ["en termes de", "pour / en"], ["procéder à", "(le verbe direct)"], ["il a été procédé à", "nous avons + verbe"],
+  ["effectuer une", "(le verbe direct)"], ["prendre une décision", "décider"], ["être en mesure de", "pouvoir"], ["faire en sorte que", "veiller à ce que"],
+  ["il est important de noter que", "(supprimer)"], ["je me permets de revenir vers vous", "(supprimer ou : Je reviens vers vous)"], ["concernant", "sur"], ["à savoir", "(souvent inutile)"]];
+var FILL = ["juste", "vraiment", "très", "assez", "plutôt", "simplement", "rapidement", "en fait", "du coup", "effectivement", "clairement", "absolument", "globalement"];
+var HEDGE = ["je pense", "il me semble", "peut-être", "éventuellement", "a priori", "je me permets", "si possible", "un peu", "je crois", "il serait judicieux", "il conviendrait"];
+document.getElementById("go").onclick = function () {
+  var text = document.getElementById("src").value.trim();
+  if (!text) return;
+  var sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
+  var words = text.split(/\s+/).filter(Boolean).length, found = { f: 0, h: 0, p: 0, l: 0, w: [] };
+  var html = sentences.map(function (s) {
+    var n = s.trim().split(/\s+/).length, h = L.esc(s).replace(/&#39;/g, "'");
+    WORDY.forEach(function (w) { var r = re(w[0]); if (r.test(h)) { found.w.push(w); h = h.replace(re(w[0]), '<span class="hl-filler" title="→ ' + w[1] + '">$1</span>'); } });
+    FILL.forEach(function (w) { h = h.replace(re(w), function (m) { found.f++; return '<span class="hl-filler">' + m + "</span>"; }); });
+    HEDGE.forEach(function (w) { h = h.replace(re(w), function (m) { found.h++; return '<span class="hl-hedge">' + m + "</span>"; }); });
+    h = h.replace(re("(?:est|sont|était|étaient|sera|seront|a été|ont été|avait été)\\s+\\p{L}+(?:é|ée|és|ées|is|ise|ises|u|ue|us|ues|t|te|ts|tes)"), function (m) { found.p++; return '<span class="hl-passive">' + m + "</span>"; });
+    if (n > 25) { found.l++; h = '<span class="hl-long" title="' + n + ' mots">' + h + "</span>"; }
+    return h;
+  }).join(" ");
+  var avg = Math.round(words / sentences.length);
+  document.getElementById("stats").innerHTML = '<div class="stats">' + [[words, "mots"], [sentences.length, "phrases"], [avg, "mots / phrase"], [found.f, "remplissage"], [found.h, "précautions"], [found.p, "passifs possibles"], [found.l, "phrases longues"]]
+    .map(function (s) { return '<div class="stat"><div class="v">' + s[0] + '</div><div class="k">' + s[1] + "</div></div>"; }).join("") + "</div>";
+  document.getElementById("out").innerHTML = html;
+  var seen = {};
+  document.getElementById("tips").innerHTML = (found.w.length ? "<b>Plus court :</b> " + found.w.filter(function (w) { if (seen[w[0]]) return false; seen[w[0]] = 1; return true; })
+    .map(function (w) { return "<i>" + w[0] + "</i> &rarr; <b>" + w[1] + "</b>"; }).join(" &middot; ") + "<br>" : "") +
+    (avg > 20 ? "Phrases longues en moyenne : coupez les plus longues. " : "Longueur des phrases correcte. ") +
+    (found.p ? "Pour chaque passif : qui a fait l'action ? Nommez-le. " : "") + "Enfin : l'essentiel est-il dans la première phrase ?";
+};
+document.getElementById("go").click();
+
+var DR = [
+  ["Je me demandais s'il serait éventuellement possible que tu jettes un œil au ticket quand tu auras un moment.", "Peux-tu regarder le ticket 4821 d'ici jeudi ?"],
+  ["La décision a été prise de reporter la livraison en raison du fait qu'un certain nombre d'anomalies ont été identifiées.", "Nous avons reporté la livraison : la recette a trouvé trois bugs bloquants."],
+  ["Au niveau de la sécurité, il est important de noter que les utilisateurs ne doivent en aucun cas partager leur mot de passe.", "Ne partagez jamais votre mot de passe."],
+  ["Nous sommes actuellement en train de procéder à l'évaluation des différentes options qui s'offrent à nous.", "Nous évaluons trois options."],
+  ["Désolé de te déranger, je sais que tu es débordé, mais j'aurais juste une petite question si tu as deux minutes.", "Petite question : je teste dans quel environnement ?"]
+];
+document.getElementById("drills").innerHTML = DR.map(function (d, i) {
+  return '<div class="card" style="margin:10px 0"><div class="small">À réécrire :</div><p><b>' + L.esc(d[0]) + '</b></p><textarea data-i="' + i + '" style="min-height:60px" placeholder="Votre version"></textarea>' +
+    '<div class="quiz-actions"><button class="btn ghost" data-show="' + i + '">Comparer</button></div><div class="feedback" id="dr' + i + '"></div></div>';
+}).join("");
+document.getElementById("drills").addEventListener("click", function (e) {
+  var i = e.target.getAttribute("data-show"); if (i === null) return;
+  var mine = document.querySelector('textarea[data-i="' + i + '"]').value.trim();
+  var a = DR[i][0].split(/\s+/).length, b = mine ? mine.split(/\s+/).length : 0, m = DR[i][1].split(/\s+/).length, fb = document.getElementById("dr" + i);
+  fb.innerHTML = "<b>Une bonne version :</b> " + L.esc(DR[i][1]) + " " + L.sayBtn(DR[i][1], F) + '<br><span class="small">Original ' + a + " mots &middot; vous " + b + " &middot; modèle " + m + ".</span>";
+  fb.classList.add("show");
+});
+
+document.getElementById("glo").innerHTML = "<tr><th>Français</th><th>English</th></tr>" + [
+  ["une lourdeur", "clumsy, heavy wording"], ["une précaution oratoire", "a hedge"], ["la voix passive", "passive voice"], ["rédiger", "to write, draft"],
+  ["une tournure", "a turn of phrase"], ["écraser", "to overwrite"], ["une anomalie", "a defect, bug (formal)"], ["déborder / être débordé", "to be swamped"]
+].map(function (g) { return "<tr><td><b>" + g[0] + "</b> " + L.sayBtn(g[0], F) + "</td><td>" + g[1] + "</td></tr>"; }).join("");
+</script>
+</body>
+</html>
